@@ -25,10 +25,10 @@
     );
 
     const config = {
-        host: "10.172.52.11",
-        port: "22",
-        username: "prime",
-        password: "NeoPay@NewWorld_2026"
+        host: "",
+        port: "",
+        username: "",
+        password: ""
     };
 
     const downloadFile = async () => {
