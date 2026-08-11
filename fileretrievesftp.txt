@@ -1,0 +1,86 @@
+(async function (page, reqElement, xpathval, testdata, timeoutsec) {
+    const { Client } = require('ssh2');
+    const fs = require('fs');
+    const path = require('path');
+    const outputFolderPath = path.join(path.resolve("."), "terminalinformationfile");
+    if (fs.existsSync(outputFolderPath)) {
+        fs.rmSync(outputFolderPath, { recursive: true, force: true });
+    }
+    fs.mkdirSync(outputFolderPath, { recursive: true });
+    const epochTime = new Date().getTime();
+    const lastSlashIndex = testdata.lastIndexOf('/');
+    const remoteDir = testdata.substring(0, lastSlashIndex);
+    const filePattern = testdata.substring(lastSlashIndex + 1).replace(/\*/g, '');
+    const config = {
+        host: "10.172.52.11",
+        port: "22",
+        username: "prime",
+        password: "NeoPay@NewWorld_2026"
+    };
+    const downloadFiles = () => {
+        const conn = new Client();
+        return new Promise((resolve, reject) => {
+            conn.on("ready", () => {
+                conn.sftp((err, sftp) => {
+                    if (err) {
+                        conn.end();
+                        return reject(err);
+                    }
+                    sftp.readdir(remoteDir, (err, list) => {
+                        if (err) {
+                            conn.end();
+                            return reject(err);
+                        }
+                        const matchedFiles = list
+                            .filter(item => item.filename.includes(filePattern))
+                            .sort((a, b) => b.attrs.mtime - a.attrs.mtime)
+                            .slice(0, 20); // most recently modified file only
+                        if (matchedFiles.length === 0) {
+                            conn.end();
+                            return reject(No files found containing: ${filePattern} in ${remoteDir});
+                        }
+                        const downloadPromises = matchedFiles.map(file => {
+                            const exactRemoteFile = ${remoteDir}/${file.filename};
+                            const localFilePath = path.join(outputFolderPath, ${epochTime}_${file.filename});
+                            return new Promise((res) => {
+                                sftp.fastGet(exactRemoteFile, localFilePath, {}, (err) => {
+                                    if (err) {
+                                        console.error("Failed to download: " + file.filename);
+                                        res(null);
+                                    } else {
+                                        res(localFilePath);
+                                    }
+                                });
+                            });
+                        });
+                        Promise.all(downloadPromises).then((results) => {
+                            conn.end();
+                            const downloadedPaths = results.filter(Boolean);
+                            if (downloadedPaths.length > 0) {
+                                resolve(downloadedPaths);
+                            } else {
+                                reject("Files were found, but all failed to download.");
+                            }
+                        });
+                    });
+                });
+            });
+            conn.on("error", reject);
+            conn.connect(config);
+        });
+    };
+    try {
+        const downloadedFiles = await downloadFiles();
+        global.retvalue = downloadedFiles.join(" , ");
+        return "Success. Files downloaded successfully to: " + global.retvalue;
+    } catch (err) {
+        return "Failure. File download failed: " + (err.message || err);
+    }
+});
+
+input= '/primefs/0351_mashu/interfaces_outgoing/*Merchant_info_*'
+
+but foldername hardcode makes conflict for diff types of file retrieve .. so 
+like 'foldername|||/primefs/0351_mashu/interfaces_outgoing/*Merchant_info_*'
+
+would allow us to define name let multiple files againts folders to retrieved
