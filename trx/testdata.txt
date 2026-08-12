@@ -1,0 +1,23 @@
+{
+  "BUSINESS_DATE": "2026-08-11",
+  "OUTPUT_PATH": "C:\\TransactionFiles\\MyTxnFile.txt",
+
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "05",
+      "CARD_NO": "0419868247060698800",
+      "DES_AMOUNT": "1000.00",
+      "SRC_AMOUNT": "1000.00",
+      "DES_CURRENCY": "784",
+      "SRC_CURRENCY": "784"
+    },
+    {
+      "TRANSACTION_TYPE": "07",
+      "CARD_NO": "0419868247060698801",
+      "DES_AMOUNT": "500.00",
+      "SRC_AMOUNT": "500.00",
+      "DES_CURRENCY": "784",
+      "SRC_CURRENCY": "784"
+    }
+  ]
+}
