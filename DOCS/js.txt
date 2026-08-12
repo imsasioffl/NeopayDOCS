@@ -1,0 +1,22 @@
+TS_MRB_004_TC_004 -> Verify user is able to create a complex Merchant
+(Customer →Multi  Accounts →Multi Locations(MID) → Multi Terminals)"
+TS_MRB_004_TC_005 -> Verify that the system generates unique Account IDs for multiple accounts, unique MIDs for multiple merchants/locations, and allocates unique TIDs for multiple terminals.
+TS_MRB_004_TC_006 -> Verify user can view details at each level of hierarchy
+ (Customer →Multi  Accounts →Multi Locations(MID) → Multi Terminals)"
+TS_MRB_004_TC_007 -> Verify tree structure is visible in PRIME with correct linkage of Locations (MIDs) and Terminals (TIDs)
+
+TS_MRB_009_TC_022 -> Verify the user is able to board the ATM merchant in PRIME - Product Type – ATM"
+
+
+TS_MRB_015_TC_004	Verify the generation of MIF files generated after EOD batch 
+TS_MRB_015_TC_005	Verify the generation of MIF files contaning below Terminal data  after EOD batch 
+
+TS_MRB_016_TC_001	Verify the user is able to board the new merchant customer entity in PRIME 
+TS_MRB_016_TC_002	Verify the user able to board Merchant account entity  , location entity
+TS_MRB_016_TC_003	Verify the new customer ID , Merchant ID(Location) & account ID are  automatically generated successfully in the Prime
+TS_MRB_016_TC_004	Verify the new Terminal ID is Created successfully and the same is linked to the Merchant ID in the Prime
+
+
+TS_MRB_001_TC_004	Verify user is able view  customer details under the customer service screen  
+TS_MRB_002_TC_004	Verify user is able view  account details under the customer service screen  
+TS_MRB_003_TC_004	Verify user is able view Merchant Location details (MID) under the locations details page 
