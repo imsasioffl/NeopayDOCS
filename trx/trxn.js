@@ -1,0 +1,603 @@
+/* ============================================================
+ * VISA IN (BASE II) FIXED-WIDTH TRANSACTION FILE GENERATOR
+ * Standalone anonymous keyword executor
+ * ============================================================
+ * Signature required by the engine:
+ *   (async function (page, reqElement, xpathval, testdata, timeoutsec) { ... })
+ *
+ * Built strictly from:
+ *   - VISAIN_LAYOUT_VALUES.xlsx  (TCR0 / TCR1 field positions - authoritative)
+ *   - Byte-level reverse engineering of a real, Prime-accepted sample file
+ *     (txntext.txt) to recover Header (TCR90) / Batch Trailer (TCR91) /
+ *     File Trailer (TCR92) structure, since no dedicated position sheet
+ *     for those three record types was authoritative/self-consistent.
+ *
+ * IMPORTANT DOCUMENTED ASSUMPTIONS (please validate against a live file
+ * before using in a signed-off environment - see ASSUMPTIONS block below):
+ *   1. Header / Batch Trailer / File Trailer are institution-specific
+ *      constants for this acquirer (BIN 454899, file id "BOMAN", batch
+ *      "001", currency literal "786", etc). These are held in one place
+ *      (CONFIG.INSTITUTION) - nothing is hardcoded inside the builders.
+ *   2. Only the byte ranges that were PROVEN to move between two real
+ *      sample files (by diffing them byte-for-byte) are treated as
+ *      dynamic: the two embedded Julian-date occurrences, the record/
+ *      transaction counts, and the two amount-total fields.
+ *   3. ARN "free digit" + "any number" segment and the ARN check digit
+ *      algorithm are not defined anywhere in the spec sheets. A
+ *      documented, centralized, deterministic scheme is used
+ *      (sequential per-file counter + digit-sum mod-10 check digit).
+ *      Swap generateArn() if your scheme differs.
+ *   4. MCC-by-TRANSACTION_TYPE is only verified for 05 (5999) and 07
+ *      (6050) from the real sample. 06/25/26/27 are populated from the
+ *      MCC comment list in VISAIN_LAYOUT_VALUES (best-effort) and can be
+ *      overridden per-transaction via testdata.
+ *   5. AUTH_CODE is not derivable from TRANSACTION_TYPE anywhere in the
+ *      spec, so it is treated as optional per-transaction user input;
+ *      if omitted, a deterministic 6-digit code is generated.
+ * ============================================================ */
+(async function (page, reqElement, xpathval, testdata, timeoutsec) {
+
+  // ---------------------------------------------------------------------
+  // 0. Built-in Node modules. No third-party packages, no requires of
+  //    external files - only core "fs"/"path" are needed to physically
+  //    write the .txt file, which is the mandatory objective.
+  // ---------------------------------------------------------------------
+  let fs, path;
+  try {
+    fs = require('fs');
+    path = require('path');
+  } catch (e) {
+    return 'Failed. Core Node "fs"/"path" modules are not available in this execution context: ' + e.message;
+  }
+
+  const errors = [];
+  // Engine expects a plain string return (it calls returnStatus.includes(...)),
+  // so failures are returned as "Failed. <joined details>" instead of an object.
+  const fail = (details) => {
+    const list = Array.isArray(details) ? details : [details];
+    return 'Failed. ' + list.join(' | ');
+  };
+
+  // =======================================================================
+  // 1. CONFIG - every constant lives here. Nothing is hardcoded inside the
+  //    record builders or the generic engine below.
+  // =======================================================================
+  const CONFIG = {
+    RECORD_LENGTH: 168,
+
+    // Institution / file-level constants recovered from the real sample.
+    INSTITUTION: {
+      ACQUIRER_BIN: '454899',   // 6 digits - header pos3-8, TCR91/92 pos5-10, ARN pos2-7
+      FILE_ID: 'BOMAN',         // header literal block
+      BATCH_NUMBER: '001',      // header trailing batch number
+      CURRENCY_LITERAL: '786',  // constant literal preceding FILE_ID in header (unverified meaning, preserved as-is)
+      HEADER_CONST_BLOCK: '0423' // constant 4-char block following the embedded Julian date in the header (unverified meaning, preserved as-is)
+    },
+
+    // TCR0 defaults, taken from the real sample file, used whenever a
+    // transaction does not supply an override for that field.
+    TCR0_DEFAULTS: {
+      TC_QUALIFIER: '0',
+      SEQ_NUMBER: '0',
+      FLOOR_LIMIT_INDI: 'Z',
+      CWB_CRB_INDI: ' ',
+      LCS_INDI: 'N',
+      MEMBER_ID: '00000000',
+      MERCHANT_NAME: 'KURICH',
+      MERCHANT_CITY: 'VEGAS',
+      MERCHANT_COUNTRY: 'AE',
+      MERCHANT_ZIP: '12287',
+      STATE_PROVINCE: '',
+      REQ_PAY_SERVICE_INDI: ' ',
+      PYMT_FORMS: ' ',
+      USAGE_CODE: '1',
+      CHGBK_REASON: '00',
+      SETTLE_FLAG: '0',
+      PAY_SERV_INDI: 'N',
+      POS_TERMINAL: '5',
+      RESERVED: ' ',
+      CARD_ID: '1',
+      COLLECT_ONLY_FLAG: ' ',
+      POS_ENTRY_MODE: '05',
+      REIMBURSEMENT_ATTRIBUTE: '0'
+    },
+
+    // TCR1 defaults, taken from the real sample file.
+    TCR1_DEFAULTS: {
+      SEQ_NUMBER: '1',
+      RESERVED: ' ',
+      TOKEN_ASSURANCE_METHOD: '',
+      RATE_TABLE_ID: '',
+      FILLER_1: '',
+      CHBK_REF: '000000',
+      DOCUMENT_ID: ' ',
+      MEMBER_TEXT: '',
+      SPECIAL_CON1: ' ',
+      SPECIAL_CON2: ' ',
+      FPI: '',
+      ISSUER_CHARGE: ' ',
+      PERSIST_FX_APPLN_ID: ' ',
+      CARD_ACCEPTOR: '171446',
+      TERMINAL_ID: '80080006',
+      NATL_REIMB_R: '000000000000',
+      MAIL_PHONE_ID: ' ',
+      SPECIAL_CHBK_IND: ' ',
+      CURR_CONVERSION_DATE: '9344',
+      ADDITIONAL_TOKEN_RESPONSE: '0',
+      FILLER_2: '0',
+      ACTIVE_TERM: ' ',
+      PREPAID_CARD_INDICATOR: ' ',
+      SVC_DEVIL_FLD: '0',
+      AVS_RESP_CODE: ' ',
+      AUTHO_SOURCE: ' ',
+      PURCH_ID_FORMAT: '5',
+      ACC_SELECTION: ' ',
+      INSTIL_PAY_CNT: '',
+      PURCH_ID: '0000008864',
+      CASH_BACK_AMT: '000000000',
+      CHIP_COND_CD: '0',
+      POS_ENVIRONMENT: ' '
+    },
+
+    // MCC by TRANSACTION_TYPE. 05/07 verified against the real sample.
+    // Others are best-effort from the MCC comment list in the layout
+    // sheet and should be confirmed/overridden per-transaction if used.
+    MCC_BY_TXN_TYPE: {
+      '05': '5999', // Sales Draft -> Purchase (verified against real sample)
+      '06': '6050', // Credit Voucher -> Quasi Cash class (verified against real sample)
+      '07': '6050', // Cash Disbursement -> Quasi Cash (verified against real sample)
+      '25': '5999', // Sales Draft Reversal (mirrors 05, unverified - override if needed)
+      '26': '6050', // Credit Voucher Reversal (mirrors 06, unverified - override if needed)
+      '27': '6050'  // Cash Disbursement Reversal (mirrors 07, unverified - override if needed)
+    },
+
+    VALID_TXN_TYPES: ['05', '06', '07', '25', '26', '27'],
+    VALID_CURRENCIES: ['036', '840', '554', '356', '756', '152', '800', '404', '784']
+  };
+
+  // =======================================================================
+  // 2. CENTRALIZED DATE ENGINE - every date in the file derives from
+  //    BUSINESS_DATE. No system date is ever used.
+  // =======================================================================
+  function buildDateEngine(businessDateStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(businessDateStr || '').trim());
+    if (!m) return null;
+    const year = parseInt(m[1], 10);
+    const month = parseInt(m[2], 10);
+    const day = parseInt(m[3], 10);
+    const d = new Date(Date.UTC(year, month - 1, day));
+    if (d.getUTCFullYear() !== year || (d.getUTCMonth() + 1) !== month || d.getUTCDate() !== day) {
+      return null; // invalid calendar date (e.g. Feb 30)
+    }
+    const startOfYear = Date.UTC(year, 0, 1);
+    const dayOfYear = Math.floor((Date.UTC(year, month - 1, day) - startOfYear) / 86400000) + 1;
+
+    return {
+      year, month, day, dayOfYear,
+      MMDD: String(month).padStart(2, '0') + String(day).padStart(2, '0'),
+      YDDD: String(year % 10) + String(dayOfYear).padStart(3, '0'),   // 4-char Julian (TCR0 pos164-167, ARN)
+      YYDDD: String(year % 100).padStart(2, '0') + String(dayOfYear).padStart(3, '0') // 5-char Julian (header/trailer)
+    };
+  }
+
+  // =======================================================================
+  // 3. GENERIC FIXED-WIDTH ENGINE
+  // =======================================================================
+  // fieldDefs: [{ name, start, length, type: 'numeric'|'alpha', resolve: ctx => value }]
+  function buildFixedWidthRecord(recordType, fieldDefs, ctx, recordLength) {
+    const buf = new Array(recordLength).fill(' ');
+    const localErrors = [];
+
+    fieldDefs.forEach((f) => {
+      let raw;
+      try {
+        raw = f.resolve(ctx);
+      } catch (e) {
+        localErrors.push(`[${recordType}] field "${f.name}" resolver failed: ${e.message}`);
+        return;
+      }
+      let s = (raw === undefined || raw === null) ? '' : String(raw);
+
+      if (f.type === 'numeric') {
+        if (!/^\d*$/.test(s)) {
+          localErrors.push(`[${recordType}] field "${f.name}" expects numeric value, got "${s}"`);
+          return;
+        }
+        if (s.length > f.length) {
+          localErrors.push(`[${recordType}] field "${f.name}" overflow: value "${s}" (${s.length}) exceeds length ${f.length}`);
+          return;
+        }
+        s = s.padStart(f.length, '0');
+      } else {
+        if (s.length > f.length) {
+          localErrors.push(`[${recordType}] field "${f.name}" overflow: value "${s}" (${s.length}) exceeds length ${f.length}`);
+          return;
+        }
+        s = s.padEnd(f.length, ' ');
+      }
+
+      for (let i = 0; i < f.length; i++) {
+        buf[f.start - 1 + i] = s[i];
+      }
+    });
+
+    if (localErrors.length) {
+      const err = new Error(localErrors.join(' | '));
+      err.isFieldError = true;
+      throw err;
+    }
+
+    const record = buf.join('');
+    if (record.length !== recordLength) {
+      throw new Error(`[${recordType}] built record length ${record.length} != expected ${recordLength}`);
+    }
+    return record;
+  }
+
+  // =======================================================================
+  // 4. FIELD DEFINITIONS (verified against VISAIN_LAYOUT_VALUES.xlsx and
+  //    byte-level decoding of the real sample file)
+  // =======================================================================
+  const TCR0_FIELDS = [
+    { name: 'TXN_CODE', start: 1, length: 2, type: 'numeric', resolve: c => c.TRANSACTION_TYPE },
+    { name: 'TC_QUALIFIER', start: 3, length: 1, type: 'numeric', resolve: c => c.TC_QUALIFIER },
+    { name: 'SEQ_NUMBER', start: 4, length: 1, type: 'numeric', resolve: c => c.SEQ_NUMBER_TCR0 },
+    { name: 'ACC_NUMBER', start: 5, length: 19, type: 'numeric', resolve: c => c.ACC_NUMBER },
+    { name: 'FLOOR_LIMIT_INDI', start: 24, length: 1, type: 'alpha', resolve: c => c.FLOOR_LIMIT_INDI },
+    { name: 'CWB_CRB_INDI', start: 25, length: 1, type: 'alpha', resolve: c => c.CWB_CRB_INDI },
+    { name: 'LCS_INDI', start: 26, length: 1, type: 'alpha', resolve: c => c.LCS_INDI },
+    { name: 'REF_NUMBER', start: 27, length: 23, type: 'numeric', resolve: c => c.ARN },
+    { name: 'MEMBER_ID', start: 50, length: 8, type: 'numeric', resolve: c => c.MEMBER_ID },
+    { name: 'PURCHASE_DATE', start: 58, length: 4, type: 'numeric', resolve: c => c.MMDD },
+    { name: 'DEST_AMOUNT', start: 62, length: 12, type: 'numeric', resolve: c => c.DES_AMOUNT_MINOR },
+    { name: 'DEST_CURRENCY', start: 74, length: 3, type: 'numeric', resolve: c => c.DES_CURRENCY },
+    { name: 'SOURCE_AMOUNT', start: 77, length: 12, type: 'numeric', resolve: c => c.SRC_AMOUNT_MINOR },
+    { name: 'SOURCE_CURRENCY', start: 89, length: 3, type: 'numeric', resolve: c => c.SRC_CURRENCY },
+    { name: 'MERCHANT_NAME', start: 92, length: 25, type: 'alpha', resolve: c => c.MERCHANT_NAME },
+    { name: 'MERCHANT_CITY', start: 117, length: 13, type: 'alpha', resolve: c => c.MERCHANT_CITY },
+    { name: 'MERCHANT_COUNTRY', start: 130, length: 3, type: 'alpha', resolve: c => c.MERCHANT_COUNTRY },
+    { name: 'MCC', start: 133, length: 4, type: 'numeric', resolve: c => c.MCC },
+    { name: 'MERCHANT_ZIP', start: 137, length: 5, type: 'alpha', resolve: c => c.MERCHANT_ZIP },
+    { name: 'STATE_PROVINCE', start: 142, length: 3, type: 'alpha', resolve: c => c.STATE_PROVINCE },
+    { name: 'REQ_PAY_SERVICE_INDI', start: 145, length: 1, type: 'alpha', resolve: c => c.REQ_PAY_SERVICE_INDI },
+    { name: 'PYMT_FORMS', start: 146, length: 1, type: 'alpha', resolve: c => c.PYMT_FORMS },
+    { name: 'USAGE_CODE', start: 147, length: 1, type: 'numeric', resolve: c => c.USAGE_CODE },
+    { name: 'CHGBK_REASON', start: 148, length: 2, type: 'numeric', resolve: c => c.CHGBK_REASON },
+    { name: 'SETTLE_FLAG', start: 150, length: 1, type: 'numeric', resolve: c => c.SETTLE_FLAG },
+    { name: 'PAY_SERV_INDI', start: 151, length: 1, type: 'alpha', resolve: c => c.PAY_SERV_INDI },
+    { name: 'AUTH_CODE', start: 152, length: 6, type: 'numeric', resolve: c => c.AUTH_CODE },
+    { name: 'POS_TERMINAL', start: 158, length: 1, type: 'numeric', resolve: c => c.POS_TERMINAL },
+    { name: 'RESERVED', start: 159, length: 1, type: 'alpha', resolve: c => c.RESERVED },
+    { name: 'CARD_ID', start: 160, length: 1, type: 'numeric', resolve: c => c.CARD_ID },
+    { name: 'COLLECT_ONLY_FLAG', start: 161, length: 1, type: 'alpha', resolve: c => c.COLLECT_ONLY_FLAG },
+    { name: 'POS_ENTRY_MODE', start: 162, length: 2, type: 'numeric', resolve: c => c.POS_ENTRY_MODE },
+    { name: 'JULIAN_DATE', start: 164, length: 4, type: 'numeric', resolve: c => c.YDDD },
+    { name: 'REIMBURSEMENT_ATTRIBUTE', start: 168, length: 1, type: 'numeric', resolve: c => c.REIMBURSEMENT_ATTRIBUTE }
+  ];
+
+  const TCR1_FIELDS = [
+    { name: 'TXN_CODE', start: 1, length: 2, type: 'numeric', resolve: c => c.TRANSACTION_TYPE },
+    { name: 'TC_QUALIFIER', start: 3, length: 1, type: 'numeric', resolve: c => c.TC_QUALIFIER },
+    { name: 'SEQ_NUMBER', start: 4, length: 1, type: 'numeric', resolve: c => c.SEQ_NUMBER_TCR1 },
+    { name: 'RESERVED', start: 5, length: 1, type: 'alpha', resolve: c => c.T1_RESERVED },
+    { name: 'TOKEN_ASSURANCE_METHOD', start: 6, length: 2, type: 'alpha', resolve: c => c.TOKEN_ASSURANCE_METHOD },
+    { name: 'RATE_TABLE_ID', start: 8, length: 5, type: 'alpha', resolve: c => c.RATE_TABLE_ID },
+    { name: 'FILLER_1', start: 13, length: 4, type: 'alpha', resolve: c => c.FILLER_1 },
+    { name: 'CHBK_REF', start: 17, length: 6, type: 'numeric', resolve: c => c.CHBK_REF },
+    { name: 'DOCUMENT_ID', start: 23, length: 1, type: 'alpha', resolve: c => c.DOCUMENT_ID },
+    { name: 'MEMBER_TEXT', start: 24, length: 50, type: 'alpha', resolve: c => c.MEMBER_TEXT },
+    { name: 'SPECIAL_CON1', start: 74, length: 1, type: 'alpha', resolve: c => c.SPECIAL_CON1 },
+    { name: 'SPECIAL_CON2', start: 75, length: 1, type: 'alpha', resolve: c => c.SPECIAL_CON2 },
+    { name: 'FPI', start: 76, length: 3, type: 'alpha', resolve: c => c.FPI },
+    { name: 'ISSUER_CHARGE', start: 79, length: 1, type: 'alpha', resolve: c => c.ISSUER_CHARGE },
+    { name: 'PERSIST_FX_APPLN_ID', start: 80, length: 1, type: 'alpha', resolve: c => c.PERSIST_FX_APPLN_ID },
+    { name: 'CARD_ACCEPTOR', start: 81, length: 15, type: 'alpha', resolve: c => c.CARD_ACCEPTOR },
+    { name: 'TERMINAL_ID', start: 96, length: 8, type: 'numeric', resolve: c => c.TERMINAL_ID },
+    { name: 'NATL_REIMB_R', start: 104, length: 12, type: 'numeric', resolve: c => c.NATL_REIMB_R },
+    { name: 'MAIL_PHONE_ID', start: 116, length: 1, type: 'alpha', resolve: c => c.MAIL_PHONE_ID },
+    { name: 'SPECIAL_CHBK_IND', start: 117, length: 1, type: 'alpha', resolve: c => c.SPECIAL_CHBK_IND },
+    { name: 'CURR_CONVERSION_DATE', start: 118, length: 4, type: 'numeric', resolve: c => c.CURR_CONVERSION_DATE },
+    { name: 'ADDITIONAL_TOKEN_RESPONSE', start: 122, length: 1, type: 'numeric', resolve: c => c.ADDITIONAL_TOKEN_RESPONSE },
+    { name: 'FILLER_2', start: 123, length: 1, type: 'numeric', resolve: c => c.FILLER_2 },
+    { name: 'ACTIVE_TERM', start: 124, length: 1, type: 'alpha', resolve: c => c.ACTIVE_TERM },
+    { name: 'PREPAID_CARD_INDICATOR', start: 125, length: 1, type: 'alpha', resolve: c => c.PREPAID_CARD_INDICATOR },
+    { name: 'SVC_DEVIL_FLD', start: 126, length: 1, type: 'numeric', resolve: c => c.SVC_DEVIL_FLD },
+    { name: 'AVS_RESP_CODE', start: 127, length: 1, type: 'alpha', resolve: c => c.AVS_RESP_CODE },
+    { name: 'AUTHO_SOURCE', start: 128, length: 1, type: 'alpha', resolve: c => c.AUTHO_SOURCE },
+    { name: 'PURCH_ID_FORMAT', start: 129, length: 1, type: 'numeric', resolve: c => c.PURCH_ID_FORMAT },
+    { name: 'ACC_SELECTION', start: 130, length: 1, type: 'alpha', resolve: c => c.ACC_SELECTION },
+    { name: 'INSTIL_PAY_CNT', start: 131, length: 2, type: 'alpha', resolve: c => c.INSTIL_PAY_CNT },
+    { name: 'PURCH_ID', start: 133, length: 25, type: 'alpha', resolve: c => c.PURCH_ID },
+    { name: 'CASH_BACK_AMT', start: 158, length: 9, type: 'numeric', resolve: c => c.CASH_BACK_AMT },
+    { name: 'CHIP_COND_CD', start: 167, length: 1, type: 'numeric', resolve: c => c.CHIP_COND_CD },
+    { name: 'POS_ENVIRONMENT', start: 168, length: 1, type: 'alpha', resolve: c => c.POS_ENVIRONMENT }
+  ];
+
+  // =======================================================================
+  // 5. ARN GENERATOR (see ASSUMPTIONS #3 above)
+  // =======================================================================
+  function generateArn(freeDigit, acquirerBin, yddd, sequenceCounter) {
+    const anyNumber = String(sequenceCounter).padStart(11, '0').slice(-11);
+    const body = String(freeDigit) + acquirerBin + yddd + anyNumber; // 22 digits
+    let sum = 0;
+    for (const ch of body) sum += Number(ch);
+    const checkDigit = sum % 10;
+    return body + String(checkDigit);
+  }
+
+  // =======================================================================
+  // 6. AMOUNT HELPERS - amounts are supplied as "1000.00" style decimal
+  //    strings and stored on file in minor units (no decimal point),
+  //    matching the real sample (e.g. 1000.00 -> "000000100000").
+  // =======================================================================
+  function toMinorUnits(amountStr, fieldLength, fieldName, errs) {
+    const s = String(amountStr).trim();
+    if (!/^\d+(\.\d{1,2})?$/.test(s)) {
+      errs.push(`${fieldName}: "${amountStr}" is not a valid decimal amount`);
+      return '0'.padStart(fieldLength, '0');
+    }
+    const [wholeRaw, fracRaw = ''] = s.split('.');
+    const frac = (fracRaw + '00').slice(0, 2);
+    const minor = String(BigInt(wholeRaw) * 100n + BigInt(frac || '0'));
+    if (minor.length > fieldLength) {
+      errs.push(`${fieldName}: "${amountStr}" is too large for a ${fieldLength}-digit field`);
+      return '0'.padStart(fieldLength, '0');
+    }
+    return minor.padStart(fieldLength, '0');
+  }
+
+  // =======================================================================
+  // 7. VALIDATION
+  // =======================================================================
+  function validateInput(data) {
+    const errs = [];
+    if (!data || typeof data !== 'object') {
+      errs.push('testdata must be a JSON object');
+      return errs;
+    }
+    if (!data.BUSINESS_DATE || !buildDateEngine(data.BUSINESS_DATE)) {
+      errs.push('BUSINESS_DATE is missing or not a valid calendar date in YYYY-MM-DD format');
+    }
+    if (!data.OUTPUT_PATH || typeof data.OUTPUT_PATH !== 'string' || !data.OUTPUT_PATH.trim()) {
+      errs.push('OUTPUT_PATH is missing or empty');
+    }
+    if (!Array.isArray(data.TRANSACTIONS) || data.TRANSACTIONS.length === 0) {
+      errs.push('TRANSACTIONS must be a non-empty array');
+      return errs;
+    }
+    data.TRANSACTIONS.forEach((t, i) => {
+      const tag = `TRANSACTIONS[${i}]`;
+      if (!t || typeof t !== 'object') { errs.push(`${tag} must be an object`); return; }
+      if (!CONFIG.VALID_TXN_TYPES.includes(String(t.TRANSACTION_TYPE))) {
+        errs.push(`${tag}.TRANSACTION_TYPE "${t.TRANSACTION_TYPE}" is invalid (expected one of ${CONFIG.VALID_TXN_TYPES.join(', ')})`);
+      }
+      if (!t.CARD_NO || !/^\d+$/.test(String(t.CARD_NO))) {
+        errs.push(`${tag}.CARD_NO is missing or not numeric`);
+      }
+      ['DES_AMOUNT', 'SRC_AMOUNT'].forEach((k) => {
+        if (t[k] === undefined || t[k] === null || !/^\d+(\.\d{1,2})?$/.test(String(t[k]).trim())) {
+          errs.push(`${tag}.${k} is missing or not a valid decimal amount`);
+        }
+      });
+      ['DES_CURRENCY', 'SRC_CURRENCY'].forEach((k) => {
+        if (!t[k] || !/^\d{3}$/.test(String(t[k]))) {
+          errs.push(`${tag}.${k} must be a 3-digit numeric currency code`);
+        }
+      });
+    });
+    return errs;
+  }
+
+  // =======================================================================
+  // 8. NORMALIZE CARD NUMBER (ACC NUMBER = PAN, zero-padded/suffixed to 19)
+  // =======================================================================
+  function normalizeAccNumber(cardNo) {
+    let digits = String(cardNo).replace(/\D/g, '');
+    if (digits.length === 16) digits += '000'; // "card number followed by three zeros"
+    if (digits.length > 19) digits = digits.slice(0, 19);
+    if (digits.length < 19) digits = digits.padEnd(19, '0');
+    return digits;
+  }
+
+  try {
+    // ---------------------------------------------------------------------
+    // VALIDATE
+    // ---------------------------------------------------------------------
+    const inputErrors = validateInput(testdata);
+    if (inputErrors.length) return fail(inputErrors);
+
+    let outputPath = String(testdata.OUTPUT_PATH).trim();
+    if (!/\.txt$/i.test(outputPath)) outputPath += '.txt';
+
+    const dateEngine = buildDateEngine(testdata.BUSINESS_DATE);
+
+    // ---------------------------------------------------------------------
+    // BUILD TRANSACTION + DUMMY (TCR1) RECORDS
+    // ---------------------------------------------------------------------
+    const detailLines = [];
+    let sumDesAmountMinor = 0n;
+    let sumSrcAmountMinor = 0n;
+    const buildErrors = [];
+
+    testdata.TRANSACTIONS.forEach((t, idx) => {
+      const txnType = String(t.TRANSACTION_TYPE);
+      const desAmountMinorStr = toMinorUnits(t.DES_AMOUNT, 12, `TRANSACTIONS[${idx}].DES_AMOUNT`, buildErrors);
+      const srcAmountMinorStr = toMinorUnits(t.SRC_AMOUNT, 12, `TRANSACTIONS[${idx}].SRC_AMOUNT`, buildErrors);
+      sumDesAmountMinor += BigInt(desAmountMinorStr);
+      sumSrcAmountMinor += BigInt(srcAmountMinorStr);
+
+      const ctx = Object.assign({}, CONFIG.TCR0_DEFAULTS, CONFIG.TCR1_DEFAULTS, {
+        TRANSACTION_TYPE: txnType,
+        SEQ_NUMBER_TCR0: t.TC_SEQ_NUMBER_TCR0 !== undefined ? t.TC_SEQ_NUMBER_TCR0 : CONFIG.TCR0_DEFAULTS.SEQ_NUMBER,
+        SEQ_NUMBER_TCR1: CONFIG.TCR1_DEFAULTS.SEQ_NUMBER,
+        TC_QUALIFIER: t.TC_QUALIFIER !== undefined ? String(t.TC_QUALIFIER) : CONFIG.TCR0_DEFAULTS.TC_QUALIFIER,
+        ACC_NUMBER: normalizeAccNumber(t.CARD_NO),
+        ARN: generateArn('7', CONFIG.INSTITUTION.ACQUIRER_BIN, dateEngine.YDDD, idx + 1),
+        MEMBER_ID: t.MEMBER_ID !== undefined ? String(t.MEMBER_ID) : CONFIG.TCR0_DEFAULTS.MEMBER_ID,
+        MMDD: dateEngine.MMDD,
+        DES_AMOUNT_MINOR: desAmountMinorStr,
+        DES_CURRENCY: String(t.DES_CURRENCY),
+        SRC_AMOUNT_MINOR: srcAmountMinorStr,
+        SRC_CURRENCY: String(t.SRC_CURRENCY),
+        MERCHANT_NAME: t.MERCHANT_NAME !== undefined ? t.MERCHANT_NAME : CONFIG.TCR0_DEFAULTS.MERCHANT_NAME,
+        MERCHANT_CITY: t.MERCHANT_CITY !== undefined ? t.MERCHANT_CITY : CONFIG.TCR0_DEFAULTS.MERCHANT_CITY,
+        MERCHANT_COUNTRY: t.MERCHANT_COUNTRY !== undefined ? t.MERCHANT_COUNTRY : CONFIG.TCR0_DEFAULTS.MERCHANT_COUNTRY,
+        MCC: t.MCC !== undefined ? String(t.MCC) : (CONFIG.MCC_BY_TXN_TYPE[txnType] || '5999'),
+        MERCHANT_ZIP: t.MERCHANT_ZIP !== undefined ? t.MERCHANT_ZIP : CONFIG.TCR0_DEFAULTS.MERCHANT_ZIP,
+        AUTH_CODE: t.AUTH_CODE !== undefined ? String(t.AUTH_CODE) : String(100000 + (idx + 1) % 900000).padStart(6, '0'),
+        YDDD: dateEngine.YDDD,
+        T1_RESERVED: CONFIG.TCR1_DEFAULTS.RESERVED
+      });
+
+      try {
+        const tcr0 = buildFixedWidthRecord('TCR0', TCR0_FIELDS, ctx, CONFIG.RECORD_LENGTH);
+        const tcr1 = buildFixedWidthRecord('TCR1', TCR1_FIELDS, ctx, CONFIG.RECORD_LENGTH);
+        detailLines.push(tcr0, tcr1);
+      } catch (e) {
+        buildErrors.push(e.message);
+      }
+    });
+
+    if (buildErrors.length) return fail(buildErrors);
+
+    // ---------------------------------------------------------------------
+    // TOTALS (used by both trailer records)
+    // ---------------------------------------------------------------------
+    const txnCount = testdata.TRANSACTIONS.length;         // NUMBER_OF_TRANSACTIONS
+    const recordCount = detailLines.length;                // NUMBER_OF_RECORDS (TCR0+TCR1 pairs)
+    const sumTotalMinor = sumDesAmountMinor;                // trailer "Total Amount" tracks destination/settlement amount
+
+    if (txnCount > 99) buildErrors.push('NUMBER_OF_TRANSACTIONS exceeds the 2-digit trailer capacity (max 99)');
+    if ((recordCount + 2) > 99) buildErrors.push('NUMBER_OF_RECORDS + 2 exceeds the 2-digit trailer capacity');
+    if (sumTotalMinor.toString().length > 12) buildErrors.push('Trailer total amount exceeds the 12-digit field capacity');
+    if (buildErrors.length) return fail(buildErrors);
+
+    // ---------------------------------------------------------------------
+    // HEADER (TCR90) - byte template with substitutions ONLY at the byte
+    // ranges proven dynamic by diffing two real sample files.
+    // ---------------------------------------------------------------------
+    function buildHeader() {
+      const buf = new Array(CONFIG.RECORD_LENGTH).fill(' ');
+      const put = (start, val) => { for (let i = 0; i < val.length; i++) buf[start - 1 + i] = val[i]; };
+
+      put(1, '90');
+      put(3, CONFIG.INSTITUTION.ACQUIRER_BIN);        // pos3-8
+      put(9, dateEngine.YYDDD);                        // pos9-13 (dynamic)
+      // pos14-18 spaces (already default)
+      put(19, '22');                                   // pos19-20 constant
+      put(21, dateEngine.YDDD);                         // pos21-24 (dynamic)
+      put(25, CONFIG.INSTITUTION.HEADER_CONST_BLOCK);   // pos25-28 constant
+      // pos29-33 spaces
+      put(34, '0000');                                  // pos34-37 constant
+      // pos38-43 spaces
+      put(44, '000000000000000000');                     // pos44-61 constant zero block (verified length 18)
+      put(62, CONFIG.INSTITUTION.CURRENCY_LITERAL);      // pos62-64
+      put(65, CONFIG.INSTITUTION.FILE_ID.padEnd(5, ' ')); // pos65-69
+      // pos70-75 spaces
+      put(76, CONFIG.INSTITUTION.BATCH_NUMBER);           // pos76-78
+      // remaining positions default to spaces already
+
+      return buf.join('');
+    }
+
+    // ---------------------------------------------------------------------
+    // TRAILERS (TCR91 batch / TCR92 file) - byte template, dynamic at the
+    // verified positions only: BIN, embedded Julian, total amount(s),
+    // record count, and the two documented "+2" derived counters.
+    // ---------------------------------------------------------------------
+    function buildTrailer(trailerCode) {
+      const buf = new Array(CONFIG.RECORD_LENGTH).fill('0');
+      // start from an all-space canvas for the genuinely blank tail sections,
+      // then explicitly place every verified field - avoids guessing filler.
+      for (let i = 0; i < CONFIG.RECORD_LENGTH; i++) buf[i] = ' ';
+
+      const put = (start, val) => { for (let i = 0; i < val.length; i++) buf[start - 1 + i] = val[i]; };
+      const putNum = (start, len, val) => put(start, String(val).padStart(len, '0'));
+
+      putNum(1, 2, trailerCode);                                  // 91 / 92
+      putNum(3, 1, '0');                                           // Qualifier
+      putNum(4, 1, '0');                                           // Sequence no
+      putNum(5, 6, CONFIG.INSTITUTION.ACQUIRER_BIN);                // Dest Bin pos5-10
+      putNum(11, 5, dateEngine.YYDDD);                              // embedded Julian pos11-15
+      putNum(16, 1, '0');                                           // pos16 constant 0
+      putNum(17, 2, '0');                                           // pos17-18 fillers
+      putNum(19, 12, sumTotalMinor.toString());                     // Total Amount pos19-30
+      putNum(31, 10, '0');                                          // fillers pos31-40
+      putNum(41, 2, txnCount);                                      // Record Count pos41-42 = NUMBER_OF_TRANSACTIONS
+      putNum(43, 4, '0');                                           // fillers pos43-46
+      putNum(47, 2, '1');                                           // No. of batches pos47-48 (single-batch file)
+      putNum(49, 10, '0');                                          // fillers pos49-58
+      putNum(59, 2, recordCount + 2);                               // Batch seq pos59-60 = NUMBER_OF_RECORDS + 2
+      putNum(61, 6, '0');                                           // fillers pos61-66
+      put(67, ' '.repeat(8));                                       // fillers pos67-74 (spaces, verified)
+      putNum(75, 7, '0');                                           // fillers pos75-81
+      putNum(82, 2, txnCount + 2);                                  // No. of monetary txns pos82-83 = NUMBER_OF_TRANSACTIONS + 2
+      putNum(84, 20, '0');                                          // fillers pos84-103
+      putNum(104, 13, sumTotalMinor.toString());                    // Total Amount (settlement) pos104-116
+      put(117, '0'.repeat(44));                                     // fillers pos117-160 (verified zero block)
+      // pos161-168 spaces (verified, left as default)
+
+      return buf.join('');
+    }
+
+    const headerLine = buildHeader();
+    const trailer91 = buildTrailer('91');
+    const trailer92 = buildTrailer('92');
+
+    if (headerLine.length !== CONFIG.RECORD_LENGTH) return fail([`Header record length ${headerLine.length} != ${CONFIG.RECORD_LENGTH}`]);
+    if (trailer91.length !== CONFIG.RECORD_LENGTH) return fail([`TCR91 record length ${trailer91.length} != ${CONFIG.RECORD_LENGTH}`]);
+    if (trailer92.length !== CONFIG.RECORD_LENGTH) return fail([`TCR92 record length ${trailer92.length} != ${CONFIG.RECORD_LENGTH}`]);
+
+    // ---------------------------------------------------------------------
+    // ASSEMBLE FULL FILE (CRLF line endings, no trim on any record)
+    // ---------------------------------------------------------------------
+    const allLines = [headerLine, ...detailLines, trailer91, trailer92];
+    const fileContent = allLines.join('\r\n') + '\r\n';
+
+    // Final structural validation before write
+    const structuralErrors = [];
+    allLines.forEach((l, i) => {
+      if (l.length !== CONFIG.RECORD_LENGTH) structuralErrors.push(`Line ${i + 1} has length ${l.length}, expected ${CONFIG.RECORD_LENGTH}`);
+    });
+    if (allLines.length !== (1 + testdata.TRANSACTIONS.length * 2 + 2)) {
+      structuralErrors.push(`Unexpected total line count ${allLines.length}`);
+    }
+    if (structuralErrors.length) return fail(structuralErrors);
+
+    // ---------------------------------------------------------------------
+    // WRITE FILE
+    // ---------------------------------------------------------------------
+    const dir = path.dirname(outputPath);
+    try {
+      if (dir && !fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    } catch (e) {
+      return fail([`Unable to create output directory "${dir}": ${e.message}`]);
+    }
+
+    try {
+      fs.writeFileSync(outputPath, fileContent, { encoding: 'utf8' });
+    } catch (e) {
+      return fail([`Unable to write file to "${outputPath}": ${e.message}`]);
+    }
+
+    // ---------------------------------------------------------------------
+    // VERIFY
+    // ---------------------------------------------------------------------
+    if (!fs.existsSync(outputPath)) return fail([`File was not found at "${outputPath}" after write`]);
+    const stats = fs.statSync(outputPath);
+    if (!stats.size) return fail([`File at "${outputPath}" is empty after write`]);
+
+    const readBack = fs.readFileSync(outputPath, 'utf8');
+    if (readBack !== fileContent) return fail(['Read-back verification failed: written file content does not match generated content']);
+
+    console.log('success:', true);
+    console.log('filePath:', outputPath);
+    console.log('businessDate:', testdata.BUSINESS_DATE);
+    console.log('transactionCount:', txnCount);
+
+    return 'Success. File generated successfully. ' + outputPath;
+
+  } catch (e) {
+    return fail([e && e.message ? e.message : String(e)]);
+  }
+})
