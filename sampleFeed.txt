@@ -1,0 +1,146 @@
+POS 5.3 — SALE
+
+{
+  SOURCE: "POS 5.3",
+  TRANSACTION: "SALE",
+  NO_OF_RECORDS: 2,
+  MerchantId: "001000304319",
+  TerminalId: "10128601",
+  Amount: "25.50",
+  BusinessDate: "2026-06-26"   // also accepts "26/06/2026" or "20260626"
+}
+
+
+# ===
+
+POS 5.3 — REFUND
+
+{
+  SOURCE: "POS 5.3",
+  TRANSACTION: "REFUND",
+  NO_OF_RECORDS: 1,
+  MerchantId: "001000304319",
+  OriginalTxn: "99887",
+  RefundAmount: "38.00",
+  BusinessDate: "2026-06-26"
+}
+
+# ===
+POS 5.3 — ATM / CASH WITHDRAWAL (same shape as SALE)
+
+{
+  SOURCE: "POS 5.3",
+  TRANSACTION: "ATM / CASH WITHDRAWAL",   // "ATM" or "CASH WITHDRAWAL" also accepted
+  NO_OF_RECORDS: 1,
+  MerchantId: "10009920",
+  TerminalId: "SDU9920",
+  Amount: "50.26",
+  BusinessDate: "2026-11-26"
+}
+
+# ===
+CC Avenue — identical shape to POS 5.3 SALE/REFUND, just SOURCE: "CC Avenue".
+
+DCF and Etisalat — identical shape too (SOURCE: "DCF" or "Etisalat"), SALE/REFUND only (no ATM):
+
+{
+  SOURCE: "DCF",
+  TRANSACTION: "SALE",
+  NO_OF_RECORDS: 3,
+  MerchantId: "000008186751",
+  TerminalId: "12345",
+  Amount: "5.00",
+  BusinessDate: "2026-06-04"
+}
+
+# ===
+
+
+Cybersource
+
+{
+  SOURCE: "Cybersource",
+  TRANSACTION: "SALE",           // or "REFUND"
+  NO_OF_RECORDS: 1,
+  MerchantId: "454899",
+  Amount: "1.00",                // or RefundAmount + OriginalTxn for REFUND
+  BusinessDate: "2026-11-19"
+}
+
+# =========================================================
+
+
+The `testdata` parameter is a plain JS object — matching the SOURCE/TRANSACTION/NO_OF_RECORDS + field pattern from your original spec. The function reads keys flexibly (it accepts a few common variants of each name via `getField`), but here's the canonical shape to feed for each combination:
+
+**POS 5.3 — SALE**
+```js
+{
+  SOURCE: "POS 5.3",
+  TRANSACTION: "SALE",
+  NO_OF_RECORDS: 2,
+  MerchantId: "001000304319",
+  TerminalId: "10128601",
+  Amount: "25.50",
+  BusinessDate: "2026-06-26"   // also accepts "26/06/2026" or "20260626"
+}
+```
+
+**POS 5.3 — REFUND**
+```js
+{
+  SOURCE: "POS 5.3",
+  TRANSACTION: "REFUND",
+  NO_OF_RECORDS: 1,
+  MerchantId: "001000304319",
+  OriginalTxn: "99887",
+  RefundAmount: "38.00",
+  BusinessDate: "2026-06-26"
+}
+```
+
+**POS 5.3 — ATM / CASH WITHDRAWAL** (same shape as SALE)
+```js
+{
+  SOURCE: "POS 5.3",
+  TRANSACTION: "ATM / CASH WITHDRAWAL",   // "ATM" or "CASH WITHDRAWAL" also accepted
+  NO_OF_RECORDS: 1,
+  MerchantId: "10009920",
+  TerminalId: "SDU9920",
+  Amount: "50.26",
+  BusinessDate: "2026-11-26"
+}
+```
+
+**CC Avenue** — identical shape to POS 5.3 SALE/REFUND, just `SOURCE: "CC Avenue"`.
+
+**DCF** and **Etisalat** — identical shape too (`SOURCE: "DCF"` or `"Etisalat"`), SALE/REFUND only (no ATM):
+```js
+{
+  SOURCE: "DCF",
+  TRANSACTION: "SALE",
+  NO_OF_RECORDS: 3,
+  MerchantId: "000008186751",
+  TerminalId: "12345",
+  Amount: "5.00",
+  BusinessDate: "2026-06-04"
+}
+```
+
+**Cybersource**
+```js
+{
+  SOURCE: "Cybersource",
+  TRANSACTION: "SALE",           // or "REFUND"
+  NO_OF_RECORDS: 1,
+  MerchantId: "454899",
+  Amount: "1.00",                // or RefundAmount + OriginalTxn for REFUND
+  BusinessDate: "2026-11-19"
+}
+```
+
+**Key-name flexibility** — each field also accepts a couple of natural variants, e.g. `Merchant ID` / `MerchantID` / `merchantId` all resolve to the same value, so you don't need to match casing exactly if your Terra-Agent data sheet uses spaced labels like the ones in your original input examples (`Merchant ID`, `Terminal ID`, `Business Date`, `Original Txn`, `Refund Amount`).
+
+**Optional overrides** (not in your original schema, but supported if present — otherwise sensible defaults/template values are used): `CardNumber`, `MCC`, `MerchantName`, `MerchantCity`, `MerchantCountry`, `AcquirerICA`.
+
+If your BaseScript keyword layer passes `testdata` as a row from an Excel/JSON sheet with different exact header names than these, let me know the actual column headers and I'll wire up the aliases to match rather than you having to rename columns.
+
