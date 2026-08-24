@@ -1,0 +1,713 @@
+Sample data:
+
+    Date|Amount                        20/08/2026|600.00
+    Date|Amount|Type                   20/08/2026|1,200.00|0220 Db
+    Date|Amount|Type|#Occurrence       20/08/2026|400.00|0220 Cr|#2
+
+    Tokens 3..n are optional row filters, matched against ANY cell of the
+    row (Type / Source / Currency / Payment System).
+    A token of the form #N selects the Nth match, for the case where the
+    grid genuinely contains two identical rows.
+
+    xpathval (optional) = locator of the grid table.
+    If blank, //table[contains(@id,'TrxnGrid')] is used.
+
+
+(async function (page, reqElement, xpathval, testdata, timeoutsec, expect) {
+
+    /* =====================================================================
+     * Grid under test (confirmed from DevTools):
+     *
+     *   table#ctl00_col_TrxnGrid.grid
+     *     tbody
+     *       tr                 <- header  (Type | Trxn Date | Source | ...)
+     *       tr / tr.grid-alt   <- 10 data rows, alternating class
+     *       tr.grid-pager
+     *         td colspan="8"
+     *           <span><</span>                               <- PREV, disabled
+     *           &nbsp;
+     *           <a href="javascript:__doPostBack(...)">></a>  <- NEXT
+     *
+     * colspan="8" means the grid has EIGHT columns, not the seven that are
+     * normally listed (View | Type | Trxn Date | Source | Currency |
+     * Trxn Amount | Payment System). There is a narrow unlabelled column
+     * in front of the View column, which shifts every hardcoded td index
+     * by one. Column positions are therefore resolved from the HEADER TEXT
+     * at runtime instead of being hardcoded.
+     * ===================================================================== */
+
+    const MAX_PAGES    = 20;
+    const STEP_TIMEOUT = (Number(timeoutsec) > 0 ? Number(timeoutsec) : 30) * 1000;
+
+    try {
+
+        // -----------------------------------------------------------------
+        // HELPERS
+        // -----------------------------------------------------------------
+
+        function clean(value) {
+            return String(value === null || value === undefined ? "" : value)
+                .replace(/ /g, " ")     // &nbsp;
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        // 5/8/2026 and 05/08/2026 must compare equal
+        function normalizeDate(value) {
+            const text = clean(value);
+            const m = text.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+            if (!m) {
+                return text.toLowerCase();
+            }
+            return ("0" + m[1]).slice(-2) + "/" + ("0" + m[2]).slice(-2) + "/" + m[3];
+        }
+
+        // "600.00" / "2,000.00" / "1,200.00" / "(600.00)" / "600"
+        function toNumber(value) {
+
+            let text = clean(value);
+
+            if (!text) {
+                return null;
+            }
+
+            const bracketed = /^\(.*\)$/.test(text);
+
+            text = text.replace(/[()]/g, "")
+                       .replace(/,/g, "")
+                       .replace(/[^0-9.\-]/g, "");
+
+            if (text === "" || text === "-" || text === ".") {
+                return null;
+            }
+
+            const n = Number(text);
+
+            if (!isFinite(n)) {
+                return null;
+            }
+
+            return bracketed ? -Math.abs(n) : n;
+        }
+
+        function amountsEqual(actual, expected) {
+
+            const a = toNumber(actual);
+            const b = toNumber(expected);
+
+            if (a === null || b === null) {
+                return false;
+            }
+
+            return Math.abs(a - b) < 0.005;
+        }
+
+
+        // -----------------------------------------------------------------
+        // TESTDATA
+        // -----------------------------------------------------------------
+
+        const parts = String(testdata === null || testdata === undefined ? "" : testdata).split("|");
+
+        if (parts.length < 2) {
+            return "Failed : Testdata must be Date|Amount (example 20/08/2026|600.00)";
+        }
+
+        const expectedDate   = clean(parts[0]);
+        const expectedAmount = clean(parts[1]);
+
+        if (!expectedDate || !expectedAmount) {
+            return "Failed : Testdata must be Date|Amount (example 20/08/2026|600.00)";
+        }
+
+        if (toNumber(expectedAmount) === null) {
+            return "Failed : Amount '" + expectedAmount + "' is not a valid number";
+        }
+
+        let wantedOccurrence = 1;
+        const extraFilters   = [];
+
+        for (let i = 2; i < parts.length; i++) {
+
+            const token = clean(parts[i]);
+
+            if (!token) {
+                continue;
+            }
+
+            const occ = token.match(/^#(\d+)$/);
+
+            if (occ) {
+                wantedOccurrence = Number(occ[1]) > 0 ? Number(occ[1]) : 1;
+                continue;
+            }
+
+            extraFilters.push(token.toLowerCase());
+        }
+
+        console.log("Expected Date      : " + expectedDate);
+        console.log("Expected Amount    : " + expectedAmount);
+        console.log("Extra row filters  : " + (extraFilters.length ? extraFilters.join(" , ") : "(none)"));
+        console.log("Wanted occurrence  : " + wantedOccurrence);
+
+
+        // -----------------------------------------------------------------
+        // DYNAMIC FRAME DETECTION  (existing behaviour preserved)
+        //
+        // Preserved : the first <iframe> on the page, then the LAST <frame>
+        // inside it. The other frames are only tried as a fallback, if the
+        // grid is not in that one.
+        // -----------------------------------------------------------------
+
+        const defaultGridSelector = "//table[contains(@id,'TrxnGrid')]";
+
+        const gridCandidates = [];
+
+        if (xpathval && String(xpathval).trim()) {
+            gridCandidates.push(String(xpathval).trim());
+        }
+
+        gridCandidates.push(defaultGridSelector);
+
+        async function resolveGrid() {
+
+            const dynamicIframe = page.locator("iframe").first();
+
+            await dynamicIframe.waitFor({ state: "attached", timeout: STEP_TIMEOUT });
+
+            const iframeId   = await dynamicIframe.getAttribute("id");
+            const iframeName = await dynamicIframe.getAttribute("name");
+
+            // Attribute selectors instead of #id : no CSS escaping problems
+            // with ASP.NET generated ids.
+            let topFrameSelector;
+
+            if (iframeId) {
+                topFrameSelector = 'iframe[id="' + iframeId + '"]';
+            } else if (iframeName) {
+                topFrameSelector = 'iframe[name="' + iframeName + '"]';
+            } else {
+                topFrameSelector = "iframe";
+            }
+
+            const topFrame = page.frameLocator(topFrameSelector);
+
+            const frameCandidates = [];
+
+            const innerFrames = topFrame.locator("frame");
+
+            let innerCount = 0;
+
+            try {
+                innerCount = await innerFrames.count();
+            } catch (e) {
+                innerCount = 0;
+            }
+
+            // last() first, so the existing behaviour wins when it is correct
+            for (let i = innerCount - 1; i >= 0; i--) {
+
+                const f  = innerFrames.nth(i);
+                const nm = await f.getAttribute("name");
+                const id = await f.getAttribute("id");
+
+                if (nm) {
+                    frameCandidates.push({
+                        label: 'frame[name="' + nm + '"]',
+                        frame: topFrame.frameLocator('frame[name="' + nm + '"]')
+                    });
+                } else if (id) {
+                    frameCandidates.push({
+                        label: 'frame[id="' + id + '"]',
+                        frame: topFrame.frameLocator('frame[id="' + id + '"]')
+                    });
+                }
+            }
+
+            // the grid may also sit directly inside the outer iframe
+            frameCandidates.push({ label: topFrameSelector, frame: topFrame });
+
+            for (const candidate of frameCandidates) {
+
+                for (const selector of gridCandidates) {
+
+                    try {
+
+                        const grid = candidate.frame.locator(selector).first();
+
+                        if (await grid.count() > 0) {
+                            console.log("Grid located in " + candidate.label + " using " + selector);
+                            return { frame: candidate.frame, selector: selector };
+                        }
+
+                    } catch (e) {
+                        // invalid selector in this context - try the next one
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        let context = await resolveGrid();
+
+        if (!context) {
+            return "Failed : Transaction grid not found in any frame (looked for "
+                 + gridCandidates.join(" , ") + ")";
+        }
+
+
+        // -----------------------------------------------------------------
+        // READ THE WHOLE GRID IN ONE ROUND TRIP
+        // -----------------------------------------------------------------
+
+        function gridLocator() {
+            return context.frame.locator(context.selector).first();
+        }
+
+        function rowsLocator() {
+            return gridLocator().locator("xpath=./tbody/tr");
+        }
+
+        async function readRows() {
+
+            const rows = rowsLocator();
+
+            try {
+
+                return await rows.evaluateAll(function (trs) {
+
+                    return trs.map(function (tr) {
+
+                        const cells = [];
+
+                        for (let i = 0; i < tr.children.length; i++) {
+
+                            const c = tr.children[i];
+
+                            if (c.tagName === "TD" || c.tagName === "TH") {
+                                cells.push(
+                                    (c.innerText || c.textContent || "")
+                                        .replace(/ /g, " ")
+                                        .replace(/\s+/g, " ")
+                                        .trim()
+                                );
+                            }
+                        }
+
+                        return { cls: tr.className || "", cells: cells };
+                    });
+                });
+
+            } catch (e) {
+
+                // Fallback : read row by row
+                const out   = [];
+                const count = await rows.count();
+
+                for (let i = 0; i < count; i++) {
+
+                    const row   = rows.nth(i);
+                    const cells = await row.locator("xpath=./*[self::td or self::th]").allInnerTexts();
+
+                    out.push({
+                        cls: (await row.getAttribute("class")) || "",
+                        cells: cells.map(clean)
+                    });
+                }
+
+                return out;
+            }
+        }
+
+        // Cheap single-call fingerprint, used to prove a pager click landed.
+        async function gridSignature() {
+            try {
+                return clean(await gridLocator().innerText());
+            } catch (e) {
+                return "";
+            }
+        }
+
+
+        // -----------------------------------------------------------------
+        // COLUMN POSITIONS FROM THE HEADER ROW (no hardcoded indexes)
+        // -----------------------------------------------------------------
+
+        function findHeader(snapshot) {
+
+            const limit = Math.min(snapshot.length, 3);
+
+            for (let i = 0; i < limit; i++) {
+
+                const cells = snapshot[i].cells.map(function (c) {
+                    return c.toLowerCase();
+                });
+
+                const dateIdx = cells.findIndex(function (c) {
+                    return c === "trxn date" || c === "transaction date"
+                        || (c.indexOf("date") > -1
+                            && (c.indexOf("trxn") > -1 || c.indexOf("transaction") > -1));
+                });
+
+                const amountIdx = cells.findIndex(function (c) {
+                    return c === "trxn amount" || c === "transaction amount"
+                        || (c.indexOf("amount") > -1
+                            && (c.indexOf("trxn") > -1 || c.indexOf("transaction") > -1));
+                });
+
+                if (dateIdx > -1 && amountIdx > -1) {
+                    return {
+                        headerIndex: i,
+                        dateIdx: dateIdx,
+                        amountIdx: amountIdx,
+                        width: snapshot[i].cells.length
+                    };
+                }
+            }
+
+            return null;
+        }
+
+        function isPagerRow(row) {
+            return /grid-pager|pager/i.test(row.cls);
+        }
+
+
+        // -----------------------------------------------------------------
+        // NEXT PAGE
+        //
+        // The disabled arrow is rendered as <span>, the enabled one as <a>.
+        // So the pager holds ONE anchor on the first page (next), ONE on the
+        // last page (prev) and TWO in between. Picking a[1] by position
+        // therefore clicks PREV on every page after the first. The arrow is
+        // selected by its TEXT, never by index and never by its href.
+        // -----------------------------------------------------------------
+
+        async function pickForward(anchors, count) {
+
+            for (let i = 0; i < count; i++) {
+
+                const anchor = anchors.nth(i);
+
+                let text = "";
+
+                try {
+                    text = clean(await anchor.innerText());
+                } catch (e) {
+                    text = "";
+                }
+
+                const title = clean((await anchor.getAttribute("title")) || "");
+                const alt   = clean((await anchor.getAttribute("alt")) || "");
+
+                let imgInfo = "";
+
+                try {
+                    const img = anchor.locator("img").first();
+                    if (await img.count() > 0) {
+                        imgInfo = clean((await img.getAttribute("alt")) || "")
+                                + " " + clean((await img.getAttribute("src")) || "");
+                    }
+                } catch (e) {
+                    imgInfo = "";
+                }
+
+                const isForward =
+                       text === ">" || text === ">>" || text === "»"
+                    || text.toLowerCase() === "next"
+                    || /next|forward/i.test(title + " " + alt + " " + imgInfo);
+
+                if (isForward) {
+                    await anchor.click({ timeout: STEP_TIMEOUT });
+                    return {
+                        clicked: true,
+                        reason: "clicked forward arrow '" + (text || title || alt) + "'"
+                    };
+                }
+            }
+
+            return { clicked: false, reason: "forward arrow is not a link (last page)" };
+        }
+
+        async function clickNextPage() {
+
+            const pagerAnchors = gridLocator().locator(
+                "xpath=./tbody/tr[contains(@class,'grid-pager') or contains(@class,'pager')]//a"
+            );
+
+            let count = 0;
+
+            try {
+                count = await pagerAnchors.count();
+            } catch (e) {
+                count = 0;
+            }
+
+            if (count > 0) {
+                return await pickForward(pagerAnchors, count);
+            }
+
+            // fallback : a full width pager cell without the expected class
+            const wideAnchors = gridLocator().locator("xpath=./tbody/tr/td[@colspan]//a");
+
+            try {
+                count = await wideAnchors.count();
+            } catch (e) {
+                count = 0;
+            }
+
+            if (count === 0) {
+                return { clicked: false, reason: "no pager anchors present" };
+            }
+
+            return await pickForward(wideAnchors, count);
+        }
+
+
+        // -----------------------------------------------------------------
+        // SEARCH
+        // -----------------------------------------------------------------
+
+        let matchesSeen       = 0;
+        let totalDataRowsSeen = 0;
+
+        const seenSignatures = [];
+
+        for (let pageNo = 1; pageNo <= MAX_PAGES; pageNo++) {
+
+            console.log("------------------------------------------------");
+            console.log("Transaction grid page : " + pageNo);
+
+            // A postback can rebuild the frameset - re-resolve if the grid vanished
+            if (await gridLocator().count() === 0) {
+
+                console.log("Grid not reachable, re-detecting frames...");
+
+                context = await resolveGrid();
+
+                if (!context) {
+                    return "Failed : Transaction grid disappeared on page " + pageNo;
+                }
+            }
+
+            const signature = await gridSignature();
+
+            if (signature && seenSignatures.indexOf(signature) > -1) {
+                console.log("This page was already searched - pagination is looping. Stopping.");
+                break;
+            }
+
+            if (signature) {
+                seenSignatures.push(signature);
+            }
+
+            const snapshot = await readRows();
+
+            const header = findHeader(snapshot);
+
+            if (!header) {
+                return "Failed : Could not find the 'Trxn Date' / 'Trxn Amount' header row in the grid";
+            }
+
+            if (pageNo === 1) {
+                console.log("Header row index   : " + header.headerIndex);
+                console.log("Columns in grid    : " + header.width);
+                console.log("Trxn Date column   : td index " + header.dateIdx);
+                console.log("Trxn Amount column : td index " + header.amountIdx);
+            }
+
+            const pageMatches = [];
+
+            for (let r = 0; r < snapshot.length; r++) {
+
+                const row = snapshot[r];
+
+                if (r === header.headerIndex) {
+                    continue;
+                }
+
+                if (isPagerRow(row)) {
+                    continue;
+                }
+
+                if (row.cells.length !== header.width) {
+                    continue;   // pager / message / spacer row
+                }
+
+                totalDataRowsSeen++;
+
+                const actualDate   = row.cells[header.dateIdx];
+                const actualAmount = row.cells[header.amountIdx];
+
+                const dateOk   = normalizeDate(actualDate) === normalizeDate(expectedDate);
+                const amountOk = amountsEqual(actualAmount, expectedAmount);
+
+                let filtersOk = true;
+
+                if (extraFilters.length) {
+
+                    const lowerCells = row.cells.map(function (c) {
+                        return c.toLowerCase();
+                    });
+
+                    for (const f of extraFilters) {
+
+                        const hit = lowerCells.some(function (c) {
+                            return c === f || c.indexOf(f) > -1;
+                        });
+
+                        if (!hit) {
+                            filtersOk = false;
+                            break;
+                        }
+                    }
+                }
+
+                console.log("  row " + r
+                          + " | date=" + actualDate
+                          + " | amount=" + actualAmount
+                          + (dateOk && amountOk && filtersOk ? "   <== MATCH" : ""));
+
+                if (dateOk && amountOk && filtersOk) {
+                    pageMatches.push({ domIndex: r, cells: row.cells });
+                }
+            }
+
+            if (pageMatches.length > 1) {
+                console.log("WARNING : " + pageMatches.length
+                          + " rows on this page match Date + Amount. "
+                          + "Date + Amount is not unique in this grid - add the Type "
+                          + "(0220 Cr / 0220 Db) or a #N occurrence to the testdata.");
+            }
+
+            for (const match of pageMatches) {
+
+                matchesSeen++;
+
+                if (matchesSeen < wantedOccurrence) {
+                    console.log("  skipping match " + matchesSeen
+                              + " (waiting for occurrence " + wantedOccurrence + ")");
+                    continue;
+                }
+
+                // ---------------------------------------------------------
+                // The matched <tr>, then the View <a> INSIDE that same <tr>
+                // ---------------------------------------------------------
+
+                const targetRow = rowsLocator().nth(match.domIndex);
+
+                // Re-read the row immediately before clicking : proves the
+                // grid did not re-render or re-sort between snapshot and click
+                let recheck;
+
+                try {
+                    recheck = (await targetRow.locator("xpath=./*[self::td or self::th]").allInnerTexts())
+                                  .map(clean);
+                } catch (e) {
+                    recheck = [];
+                }
+
+                const stillDate   = recheck.length > header.dateIdx   ? recheck[header.dateIdx]   : "";
+                const stillAmount = recheck.length > header.amountIdx ? recheck[header.amountIdx] : "";
+
+                if (normalizeDate(stillDate) !== normalizeDate(expectedDate)
+                    || !amountsEqual(stillAmount, expectedAmount)) {
+
+                    return "Failed : The grid changed while the matching row was being selected "
+                         + "(row now shows Date=" + stillDate + " Amount=" + stillAmount + ")";
+                }
+
+                // The View link, by its own text, scoped to this row only.
+                // No dependency on the row's __doPostBack href.
+                let viewLink = targetRow.locator(
+                    "xpath=.//a[normalize-space(translate(.,'VIEW','view'))='view']"
+                );
+
+                let viewCount = await viewLink.count();
+
+                if (viewCount === 0) {
+                    // any anchor in the row - only the View column has one
+                    viewLink  = targetRow.locator("xpath=.//a");
+                    viewCount = await viewLink.count();
+                }
+
+                if (viewCount === 0) {
+                    return "Failed : Matching transaction found on page " + pageNo
+                         + " (Date=" + expectedDate + " Amount=" + expectedAmount
+                         + ") but the row contains no View link";
+                }
+
+                console.log("Clicking View for : " + match.cells.join(" | "));
+
+                await viewLink.first().click({ timeout: STEP_TIMEOUT });
+
+                return "Success";
+            }
+
+
+            // -------------------------------------------------------------
+            // NEXT PAGE
+            // -------------------------------------------------------------
+
+            if (pageNo === MAX_PAGES) {
+                console.log("Reached the page limit of " + MAX_PAGES);
+                break;
+            }
+
+            const before = signature;
+            const next   = await clickNextPage();
+
+            if (!next.clicked) {
+                console.log("No further pages : " + next.reason);
+                break;
+            }
+
+            console.log(next.reason + " - waiting for the grid to reload");
+
+            // __doPostBack : wait for the content to actually change,
+            // instead of a blind fixed sleep
+            let reloaded = false;
+
+            const deadline = Date.now() + STEP_TIMEOUT;
+
+            while (Date.now() < deadline) {
+
+                await page.waitForTimeout(200);
+
+                const now = await gridSignature();
+
+                if (now && now !== before) {
+                    reloaded = true;
+                    break;
+                }
+            }
+
+            if (!reloaded) {
+                console.log("The grid did not change after clicking forward. Stopping.");
+                break;
+            }
+        }
+
+
+        // -----------------------------------------------------------------
+        // NOT FOUND
+        // -----------------------------------------------------------------
+
+        if (matchesSeen > 0 && matchesSeen < wantedOccurrence) {
+            return "Failed : Only " + matchesSeen + " row(s) matched Date = " + expectedDate
+                 + " and Amount = " + expectedAmount
+                 + ", but occurrence #" + wantedOccurrence + " was requested";
+        }
+
+        return "Failed : Transaction not found. Date = " + expectedDate
+             + ", Amount = " + expectedAmount
+             + (extraFilters.length ? ", Filters = " + extraFilters.join(" / ") : "")
+             + " (searched " + totalDataRowsSeen + " data row(s) across "
+             + seenSignatures.length + " page(s))";
+
+    } catch (err) {
+        return "Failed : " + err.message;
+    }
+
+});
