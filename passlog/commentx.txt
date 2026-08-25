@@ -1,0 +1,13 @@
+001000352664|10120125|789956|JAYWAN|38.00
+MerchantID|TerminalID|Authcode|cardtype|amount
+
+this will be my input testdata and based on this auth code the row will be uniquely identified and validated 
+
+code style template 
+(async function (page, reqElement, xpathval, testdata, timeoutsec) {
+try {
+  //code goes here 
+} catch (e) {
+    return 'Failed.'+ e.message;
+}
+});
