@@ -1,0 +1,376 @@
+# Prompt — Create New Apple Pay Transaction File Generator Keyword
+
+I will provide the existing **VISA-IN transaction file generator** as a reference.
+
+Your task is to create a **NEW, standalone Apple Pay Transaction File Generator keyword**.
+
+This is a **new keyword** and must not modify or overwrite the existing VISA-IN keyword.
+
+The VISA-IN implementation is provided only as a **reference** for common transaction handling, transaction-type mapping, file-generation structure, fixed-width formatting, and trailer logic.
+
+The final keyword must specifically generate an **Apple Pay transaction file**.
+
+---
+
+## 1. TRANSACTION TYPE AND TRANSACTION CODE
+
+The **Transaction Type and its corresponding Transaction Code must follow the same logic as VISA-IN**.
+
+Reuse the VISA-IN transaction-type → transaction-code mapping.
+
+For example, if VISA-IN determines:
+
+```text
+Transaction Type → Transaction Code
+```
+
+then the new Apple Pay keyword must use the same mapping.
+
+Do **not** create a new or different mapping.
+
+The user should provide **Transaction Type**, not Transaction Code, if the VISA-IN implementation already derives the code from Transaction Type.
+
+The Apple Pay keyword must independently perform this mapping without changing the existing VISA-IN keyword.
+
+---
+
+# 2. INPUTS
+
+The new Apple Pay keyword should use the required common transaction inputs from VISA-IN.
+
+Common inputs may include:
+
+* Transaction Type
+* Card Number
+* Transaction Date
+* Destination Amount
+* Destination Currency
+* Source Amount
+* Source Currency
+* Business Date / File Date
+* Output Path
+
+### New Apple Pay-specific input
+
+Add:
+
+* **Token ID**
+
+Token ID is unique to Apple Pay and must be supplied as an additional input.
+
+Token ID:
+
+* Start position: **149**
+* Length: **11**
+
+Therefore, conceptually:
+
+**Apple Pay Inputs = VISA-IN common transaction inputs + Token ID**
+
+Do not unnecessarily create duplicate inputs.
+
+---
+
+# 3. APPLE PAY FILE LAYOUT
+
+The generated file must follow the following Apple Pay-specific layout.
+
+## HEADER
+
+### Julian Date
+
+* Start: **9**
+* Length: **5**
+* Format: **YYDDD**
+
+Reuse the VISA-IN Julian-date calculation logic where applicable.
+
+---
+
+# RECORD 1 — TRANSACTION RECORD
+
+## Transaction Code
+
+* Start: **1**
+* Length: **2**
+* Value: Derived from Transaction Type using the **same VISA-IN mapping**.
+* Expected transaction codes include:
+
+  * `05`
+  * `07`
+
+Do not hard-code a new Apple Pay mapping if the VISA-IN mapping already exists.
+
+---
+
+## Card Number
+
+* Start: **5**
+* Length: **19**
+
+Use the same card-number formatting approach as VISA-IN.
+
+---
+
+## DDMM
+
+* Start: **58**
+* Length: **4**
+* Format: **DDMM**
+
+Derive this from the transaction date.
+
+Example:
+
+```text
+29/08/2026 → 2908
+```
+
+---
+
+## Destination Amount
+
+* Start: **62**
+* Length: **12**
+* Format: amount with **2 decimal places**
+
+Example:
+
+```text
+38.00
+```
+
+Use the same amount-formatting approach as VISA-IN unless the Apple Pay specification requires otherwise.
+
+---
+
+## Destination Currency
+
+* Start: **74**
+* Length: **3**
+
+Use the supplied destination currency.
+
+---
+
+## Source Amount
+
+* Start: **77**
+* Length: **12**
+* Format: amount with **2 decimal places**
+
+Example:
+
+```text
+38.00
+```
+
+Use the same amount-formatting approach as VISA-IN.
+
+---
+
+## Source Currency
+
+* Start: **89**
+* Length: **3**
+
+Use the supplied source currency.
+
+---
+
+# RECORD 2
+
+Generate a **dummy record**.
+
+No transaction-specific input is required.
+
+---
+
+# RECORD 3
+
+Generate a **dummy record**.
+
+No transaction-specific input is required.
+
+---
+
+# RECORD 4
+
+Generate a **dummy record**.
+
+No transaction-specific input is required.
+
+---
+
+# RECORD 5 — APPLE PAY TOKEN RECORD
+
+This record contains the Apple Pay-specific Token ID.
+
+### Token ID
+
+* Start: **149**
+* Length: **11**
+
+The Token ID must be supplied as an input to the new keyword.
+
+Ensure it is written at the exact required position without disturbing other fields.
+
+---
+
+# 4. BATCH TRAILER
+
+The **Batch Trailer must follow the same implementation as VISA-IN**.
+
+Reuse the VISA-IN Batch Trailer logic in the new Apple Pay keyword.
+
+Do not modify the existing VISA-IN keyword.
+
+---
+
+# 5. FILE TRAILER
+
+The **File Trailer must follow the same implementation as VISA-IN**.
+
+Reuse the VISA-IN File Trailer logic in the new Apple Pay keyword.
+
+Do not modify the existing VISA-IN keyword.
+
+---
+
+# 6. WHAT TO REUSE FROM VISA-IN
+
+Use VISA-IN as a reference for:
+
+* Transaction Type → Transaction Code mapping
+* Input handling pattern
+* Date handling
+* Julian date calculation
+* Amount formatting
+* Currency formatting
+* Card number formatting
+* Fixed-width record creation
+* Dummy-record construction where applicable
+* Batch Trailer
+* File Trailer
+* File-writing mechanism
+* Output-path handling
+* File naming
+* Error handling
+* Logging
+* Async execution structure
+* Terra keyword structure
+
+However, copy/adapt the logic into the **new Apple Pay keyword**.
+
+Do not modify the existing VISA-IN keyword.
+
+---
+
+# 7. APPLE PAY-SPECIFIC CHANGES
+
+The new keyword must implement the following Apple Pay layout:
+
+| Component            | Requirement                 |
+| -------------------- | --------------------------- |
+| Header Julian Date   | Position 9, length 5, YYDDD |
+| Transaction Code     | Position 1, length 2        |
+| Card Number          | Position 5, length 19       |
+| DDMM                 | Position 58, length 4       |
+| Destination Amount   | Position 62, length 12      |
+| Destination Currency | Position 74, length 3       |
+| Source Amount        | Position 77, length 12      |
+| Source Currency      | Position 89, length 3       |
+| Record 2             | Dummy                       |
+| Record 3             | Dummy                       |
+| Record 4             | Dummy                       |
+| Token ID             | Position 149, length 11     |
+| Batch Trailer        | Same as VISA-IN             |
+| File Trailer         | Same as VISA-IN             |
+
+---
+
+# 8. FIXED-WIDTH REQUIREMENT
+
+All positions are **1-based**.
+
+For every field:
+
+```text
+End Position = Start Position + Length - 1
+```
+
+Ensure that:
+
+* No fields overlap.
+* Exact field lengths are maintained.
+* Required padding is applied.
+* Amounts contain two decimal places.
+* Token ID occupies the required 11-character field.
+* The generated records maintain the required fixed-width structure.
+
+Do not invent field positions or values that are not provided in this specification.
+
+---
+
+# 9. OUTPUT PATH AND FILE GENERATION
+
+This is a **new keyword**, but the file-generation mechanism should follow the existing VISA-IN implementation.
+
+Reuse the existing approach for:
+
+* Output path handling
+* File naming
+* File creation
+* File writing
+* Async execution
+
+Do not change the existing VISA-IN output-path generator.
+
+The new Apple Pay keyword must have its own execution and generate its own Apple Pay transaction file.
+
+---
+
+# 10. IMPORTANT IMPLEMENTATION RULE
+
+Do not modify the existing VISA-IN keyword.
+
+Create a **separate Apple Pay keyword**.
+
+Use VISA-IN only as the reference implementation.
+
+The logic should be:
+
+```text
+Existing VISA-IN Keyword
+        │
+        │ Reference only
+        ▼
+New Apple Pay Keyword
+        │
+        ├── Same Transaction Type mapping
+        ├── Same common transaction handling
+        ├── Same trailer logic
+        └── Apple Pay-specific record layout
+              │
+              └── Token ID
+```
+
+The Apple Pay keyword must be independently executable and must generate an Apple Pay-specific transaction file.
+
+---
+
+# 11. EXPECTED RESPONSE
+
+Provide:
+
+1. Complete standalone Apple Pay keyword code.
+2. Required input parameters in the exact order/format expected by the keyword.
+3. Example input.
+4. Example generated record structure.
+5. Clear explanation of the Apple Pay-specific fields.
+6. Confirmation that the VISA-IN keyword itself is not modified.
+7. Confirmation that Transaction Type → Transaction Code mapping is reused from VISA-IN.
+8. Confirmation that Batch Trailer and File Trailer follow VISA-IN.
+9. Confirmation that Token ID is the only newly introduced transaction-specific input unless the reference implementation requires another Apple Pay-specific input.
+
+Do not return only a partial snippet. Return the complete new Apple Pay keyword.
