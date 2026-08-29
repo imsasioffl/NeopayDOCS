@@ -1,0 +1,35 @@
+{
+  "BUSINESS_DATE": "2026-08-29",
+  "OUTPUT_PATH": "C:\\Program Files (x86)\\Terra-Agent\\transaction_Out\\",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "{{MDMDRF.Prime_Issuing.global.TRANSACTION_TYPE.TS_PRI_ISS_DomesticSale_input}}",
+      "CARD_NO": "{{MDMDRF.Prime_Issuing.global.CardNo.TS_PRI_ISS_DomesticSale_retrieve}}",
+      "DES_AMOUNT": "{{MDMDRF.Prime_Issuing.global.AMOUNT.TS_PRI_ISS_DomesticSale_retrieve}}",
+      "SRC_AMOUNT": "{{MDMDRF.Prime_Issuing.global.AMOUNT.TS_PRI_ISS_DomesticSale_retrieve}}",
+      "DES_CURRENCY": "{{MDMDRF.Prime_Issuing.global.DES_CURRENCY.TS_PRI_ISS_DomesticSale_input}}",
+      "SRC_CURRENCY": "{{MDMDRF.Prime_Issuing.global.SRC_CURRENCY.TS_PRI_ISS_DomesticSale_input}}"
+    },
+    {
+      "TRANSACTION_TYPE": "{{MDMDRF.Prime_Issuing.global.TRANSACTION_TYPE.TS_PRI_ISS_DomesticCash_input}}",
+      "TRANSACTION_MODE": "{{MDMDRF.Prime_Issuing.global.TRANSACTION_MODE.TS_PRI_ISS_DomesticCash_input}}",
+      "CARD_NO": "{{MDMDRF.Prime_Issuing.global.CardNo.TS_PRI_ISS_DomesticCash_retrieve}}",
+      "DES_AMOUNT": "{{MDMDRF.Prime_Issuing.global.AMOUNT.TS_PRI_ISS_DomesticCash_retrieve}}",
+      "SRC_AMOUNT": "{{MDMDRF.Prime_Issuing.global.AMOUNT.TS_PRI_ISS_DomesticCash_retrieve}}",
+      "DES_CURRENCY": "{{MDMDRF.Prime_Issuing.global.DES_CURRENCY.TS_PRI_ISS_DomesticCash_input}}",
+      "SRC_CURRENCY": "{{MDMDRF.Prime_Issuing.global.SRC_CURRENCY.TS_PRI_ISS_DomesticCash_input}}"
+    },
+    {
+      "TRANSACTION_TYPE": "{{MDMDRF.Prime_Issuing.global.TRANSACTION_TYPE.TS_PRI_ISS_InternationalATM_input}}",
+      "TRANSACTION_MODE": "{{MDMDRF.Prime_Issuing.global.TRANSACTION_MODE.TS_PRI_ISS_InternationalATM_input}}",
+      "CARD_NO": "{{MDMDRF.Prime_Issuing.global.CardNo.TS_PRI_ISS_InternationalATM_retrieve}}",
+      "DES_AMOUNT": "{{MDMDRF.Prime_Issuing.global.DES_AMOUNT.TS_PRI_ISS_InternationalATM_retrieve}}",
+      "SRC_AMOUNT": "{{MDMDRF.Prime_Issuing.global.SRC_AMOUNT.TS_PRI_ISS_InternationalATM_retrieve}}",
+      "DES_CURRENCY": "{{MDMDRF.Prime_Issuing.global.DES_CURRENCY.TS_PRI_ISS_InternationalATM_input}}",
+      "SRC_CURRENCY": "{{MDMDRF.Prime_Issuing.global.SRC_CURRENCY.TS_PRI_ISS_InternationalATM_input}}"
+    }
+  ]
+}
+
+
+{{currentPath}}|/primefs/0351_mashu/visa_incoming_files
