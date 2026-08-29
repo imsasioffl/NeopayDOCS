@@ -1,0 +1,758 @@
+## VISA BASE II Transaction File Generator and Reversal File Generator
+
+Modify the existing VISA IN (BASE II) fixed-width transaction file keyword to support both **original transaction file generation** and **reversal file generation**.
+
+The existing 168-character TCR90/TCR0/TCR1/TCR91/TCR92 structure must be retained.
+
+There are two modes.
+
+---
+
+# MODE 1 – ORIGINAL VISA TRANSACTION FILE GENERATION
+
+When the input contains:
+
+```json
+{
+  "BUSINESS_DATE": "2026-08-29",
+  "OUTPUT_PATH": "C:\\Program Files (x86)\\Terra-Agent\\transaction_Out\\",
+  "TRANSACTIONS": [...]
+}
+```
+
+use the existing VISA transaction-generation logic.
+
+The existing logic for:
+
+* TCR90 Header
+* TCR0
+* TCR1
+* TCR91
+* TCR92
+* ARN generation
+* Business date / Julian date
+* MCC resolution
+* Amount conversion
+* Currency
+* Authorization code
+* Transaction-specific input
+* 168-character fixed-width records
+* Trailer totals and counts
+
+must continue to work as it currently does.
+
+## Single Transaction Rule
+
+If:
+
+```javascript
+data.TRANSACTIONS.length === 1
+```
+
+then generate the requested transaction **plus one additional dummy/duplicate transaction record**.
+
+The dummy record must be a duplicate of the original transaction record using the same transaction data.
+
+Therefore, for one input transaction:
+
+```text
+Input:
+1 transaction
+
+Generated:
+TCR90
+TCR0 - Transaction 1
+TCR1 - Transaction 1
+TCR0 - Dummy Transaction
+TCR1 - Dummy Transaction
+TCR91
+TCR92
+```
+
+The dummy transaction must follow the same 168-byte structure.
+
+Do not create an unrelated/random transaction.
+
+The dummy transaction should use the same transaction details as the supplied transaction unless an existing requirement in the current generator specifically requires a different sequence/unique field.
+
+The generated file must still have valid trailer counts and totals according to the existing VISA file rules.
+
+## Multiple Transaction Rule
+
+If:
+
+```javascript
+data.TRANSACTIONS.length > 1
+```
+
+do NOT add an additional dummy transaction.
+
+Generate the transactions exactly according to the existing logic:
+
+```text
+TCR90
+TCR0 - Transaction 1
+TCR1 - Transaction 1
+TCR0 - Transaction 2
+TCR1 - Transaction 2
+TCR0 - Transaction 3
+TCR1 - Transaction 3
+...
+TCR91
+TCR92
+```
+
+The number of transactions supplied in `TRANSACTIONS` must determine the number of generated transaction pairs.
+
+---
+
+# MODE 2 – VISA REVERSAL FILE GENERATION
+
+When the input contains:
+
+```json
+{
+  "SOURCE_FILE_PATH": "C:\\VISA\\Posted\\VISA_Transaction_20260829.txt",
+  "OUTPUT_PATH": "C:\\VISA\\Reversal\\VISA_Reversal_20260829.txt",
+  "TRANSACTION_TYPE": "27"
+}
+```
+
+the keyword must operate in **REVERSAL MODE**.
+
+Do NOT use the normal transaction-generation logic.
+
+Do NOT create a new transaction from PAN, amount, currency, MCC, etc.
+
+The source posted VISA file is the source of truth.
+
+---
+
+## 2.1 Read the Source File
+
+Read:
+
+```javascript
+data.SOURCE_FILE_PATH
+```
+
+using:
+
+```javascript
+fs.readFileSync()
+```
+
+Validate that:
+
+* SOURCE_FILE_PATH is present.
+* The file exists.
+* The file is not empty.
+* The file is a valid VISA fixed-width file.
+* Each record is 168 characters excluding the line-ending characters.
+
+Do not modify the original source file.
+
+The original posted file must remain untouched.
+
+---
+
+# 2.2 Detect Transactions Dynamically
+
+Do not assume that the source file contains one transaction.
+
+Read the complete file and identify the records dynamically.
+
+The expected structure is:
+
+```text
+TCR90
+TCR0
+TCR1
+TCR0
+TCR1
+...
+TCR91
+TCR92
+```
+
+Identify each TCR0/TCR1 transaction pair.
+
+Do not determine the transaction count from testdata.
+
+The transaction count must be determined from the actual source file.
+
+For example, if the source file contains:
+
+```text
+TCR90
+TCR0
+TCR1
+TCR91
+TCR92
+```
+
+then it contains one transaction.
+
+If it contains:
+
+```text
+TCR90
+TCR0
+TCR1
+TCR0
+TCR1
+TCR0
+TCR1
+TCR91
+TCR92
+```
+
+then it contains three transactions.
+
+---
+
+# 2.3 Extract Existing Transaction Type
+
+For every TCR0 record:
+
+```javascript
+const originalTransactionType = tcr0.slice(0, 2);
+```
+
+The transaction type is located at:
+
+```text
+Position 1–2
+```
+
+Do not reconstruct the TCR0 record to determine the type.
+
+Read it directly from the source record.
+
+The corresponding TCR1 must belong to the same transaction pair.
+
+---
+
+# 2.4 Reversal Transaction Type
+
+The reversal transaction type must come directly from:
+
+```json
+"TRANSACTION_TYPE": "27"
+```
+
+This value is the transaction type that must be written into the reversal transaction records.
+
+Validate that:
+
+```javascript
+data.TRANSACTION_TYPE
+```
+
+is exactly two numeric characters.
+
+Example:
+
+```text
+05
+06
+07
+25
+26
+27
+```
+
+Do not automatically derive the reversal type from the original type unless explicitly required.
+
+The supplied reversal type is the value to apply.
+
+---
+
+# 2.5 Modify ONLY Transaction Type
+
+This is the most important requirement.
+
+For every transaction selected for reversal:
+
+```text
+Original TCR0:
+05XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX...
+
+Reversal TCR0:
+27XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX...
+```
+
+Only positions:
+
+```text
+1–2
+```
+
+may change.
+
+Everything from:
+
+```text
+position 3 → position 168
+```
+
+must remain exactly identical.
+
+Use:
+
+```javascript
+const reversalTcr0 =
+    reversalTransactionType + originalTcr0.slice(2);
+```
+
+For the corresponding TCR1:
+
+```javascript
+const reversalTcr1 =
+    reversalTransactionType + originalTcr1.slice(2);
+```
+
+Do not rebuild either record.
+
+---
+
+# 2.6 No Regeneration of Existing Transaction Data
+
+When creating the reversal file, NEVER regenerate:
+
+```text
+PAN
+ARN
+Reference Number
+Purchase Date
+Destination Amount
+Source Amount
+Currency
+Merchant Name
+Merchant City
+Merchant Country
+MCC
+Merchant ZIP
+Authorization Code
+POS Terminal
+POS Entry Mode
+Julian Date
+Member ID
+Terminal ID
+Card Acceptor
+Purchase ID
+Any TCR0 field
+Any TCR1 field
+Reserved fields
+Filler fields
+```
+
+Do not call:
+
+```javascript
+generateArn()
+```
+
+Do not call:
+
+```javascript
+normalizeAccNumber()
+```
+
+Do not call:
+
+```javascript
+resolveMcc()
+```
+
+Do not call:
+
+```javascript
+toMinorUnits()
+```
+
+Do not generate a new date.
+
+Do not generate a new authorization code.
+
+Do not generate a new amount.
+
+Do not generate a new ARN.
+
+Do not create a new transaction.
+
+The source record must simply be copied and have its transaction code replaced.
+
+---
+
+# 2.7 Preserve Header and Trailer
+
+Copy the original TCR90 header exactly.
+
+Copy the original TCR91 trailer exactly.
+
+Copy the original TCR92 trailer exactly.
+
+Do not rebuild them using:
+
+```javascript
+buildHeader()
+buildTrailer()
+```
+
+unless a specific VISA reversal requirement is later provided.
+
+For the current requirement:
+
+```text
+TCR90 = unchanged
+TCR91 = unchanged
+TCR92 = unchanged
+```
+
+Only TCR0/TCR1 transaction-code positions may change.
+
+---
+
+# 2.8 Preserve Transaction Count
+
+The reversal file must contain exactly the same number of transaction pairs as the source file.
+
+Example:
+
+```text
+Source:
+3 transactions
+
+Reversal:
+3 transactions
+```
+
+Never add a dummy transaction in reversal mode.
+
+Never remove a transaction.
+
+Never create an additional transaction.
+
+Never merge transactions.
+
+---
+
+# 2.9 Preserve Record Order
+
+If the source file contains:
+
+```text
+TCR90
+Transaction 1 TCR0
+Transaction 1 TCR1
+Transaction 2 TCR0
+Transaction 2 TCR1
+Transaction 3 TCR0
+Transaction 3 TCR1
+TCR91
+TCR92
+```
+
+the reversal file must maintain exactly the same order:
+
+```text
+TCR90
+Transaction 1 Reversal TCR0
+Transaction 1 Reversal TCR1
+Transaction 2 Reversal TCR0
+Transaction 2 Reversal TCR1
+Transaction 3 Reversal TCR0
+Transaction 3 Reversal TCR1
+TCR91
+TCR92
+```
+
+---
+
+# 2.10 Byte-Level Validation
+
+After creating each reversal record, compare it against the original record.
+
+For TCR0:
+
+```javascript
+if (originalTcr0.slice(2) !== reversalTcr0.slice(2)) {
+    throw new Error(
+        `TCR0 modified outside transaction type at transaction ${index + 1}`
+    );
+}
+```
+
+For TCR1:
+
+```javascript
+if (originalTcr1.slice(2) !== reversalTcr1.slice(2)) {
+    throw new Error(
+        `TCR1 modified outside transaction type at transaction ${index + 1}`
+    );
+}
+```
+
+Also verify:
+
+```javascript
+originalTcr0.length === reversalTcr0.length
+originalTcr1.length === reversalTcr1.length
+```
+
+and both must equal:
+
+```text
+168
+```
+
+---
+
+# 2.11 Validate the Entire File
+
+Before writing the reversal file, validate:
+
+1. Source file exists.
+2. Source file is not empty.
+3. All records are 168 characters.
+4. Header exists.
+5. Trailer 91 exists.
+6. Trailer 92 exists.
+7. Every TCR0 has a corresponding TCR1.
+8. Number of TCR0 records equals number of TCR1 records.
+9. Number of transactions in output equals number in source.
+10. Record ordering is unchanged.
+11. Header is unchanged.
+12. Trailer 91 is unchanged.
+13. Trailer 92 is unchanged.
+14. Only transaction type positions 1–2 have changed.
+15. Original source file remains untouched.
+
+---
+
+# 2.12 Output
+
+Write the transformed content to:
+
+```javascript
+data.OUTPUT_PATH
+```
+
+Create the output directory if it does not exist.
+
+Do not overwrite SOURCE_FILE_PATH.
+
+After writing:
+
+```javascript
+const readBack = fs.readFileSync(data.OUTPUT_PATH, 'utf8');
+```
+
+perform the same validation against the generated content.
+
+Return:
+
+```text
+Success. VISA reversal file generated successfully. <OUTPUT_PATH>
+```
+
+---
+
+# 3. Mode Detection
+
+The keyword must determine the mode based on the input.
+
+### Original generation
+
+If:
+
+```javascript
+data.TRANSACTIONS
+```
+
+exists and is a non-empty array, execute the existing original transaction generation logic.
+
+Example:
+
+```json
+{
+  "BUSINESS_DATE": "2026-08-29",
+  "OUTPUT_PATH": "C:\\Program Files (x86)\\Terra-Agent\\transaction_Out\\",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "...",
+      "CARD_NO": "...",
+      "DES_AMOUNT": "...",
+      "SRC_AMOUNT": "...",
+      "DES_CURRENCY": "...",
+      "SRC_CURRENCY": "..."
+    }
+  ]
+}
+```
+
+### Reversal generation
+
+If:
+
+```javascript
+data.SOURCE_FILE_PATH
+```
+
+is provided, execute reversal mode.
+
+Example:
+
+```json
+{
+  "SOURCE_FILE_PATH": "C:\\VISA\\Posted\\VISA_Transaction_20260829.txt",
+  "OUTPUT_PATH": "C:\\VISA\\Reversal\\VISA_Reversal_20260829.txt",
+  "TRANSACTION_TYPE": "27"
+}
+```
+
+Reversal mode must take priority when `SOURCE_FILE_PATH` is supplied.
+
+---
+
+# 4. Final Behavioral Summary
+
+## Original file – one transaction
+
+Input:
+
+```text
+1 transaction
+```
+
+Output:
+
+```text
+TCR90
+Transaction 1
+Dummy Transaction 1
+TCR91
+TCR92
+```
+
+## Original file – multiple transactions
+
+Input:
+
+```text
+3 transactions
+```
+
+Output:
+
+```text
+TCR90
+Transaction 1
+Transaction 2
+Transaction 3
+TCR91
+TCR92
+```
+
+No dummy transaction.
+
+## Reversal file – one transaction
+
+Source:
+
+```text
+TCR90
+05 + original transaction data
+05 + original TCR1 data
+TCR91
+TCR92
+```
+
+Input:
+
+```json
+{
+  "SOURCE_FILE_PATH": "...",
+  "OUTPUT_PATH": "...",
+  "TRANSACTION_TYPE": "25"
+}
+```
+
+Output:
+
+```text
+TCR90
+25 + EXACT original transaction data
+25 + EXACT original TCR1 data
+TCR91
+TCR92
+```
+
+## Reversal file – multiple transactions
+
+Source:
+
+```text
+TCR90
+05 + transaction 1
+05 + transaction 1 TCR1
+07 + transaction 2
+07 + transaction 2 TCR1
+06 + transaction 3
+06 + transaction 3 TCR1
+TCR91
+TCR92
+```
+
+Input:
+
+```json
+{
+  "SOURCE_FILE_PATH": "...",
+  "OUTPUT_PATH": "...",
+  "TRANSACTION_TYPE": "27"
+}
+```
+
+Output:
+
+```text
+TCR90
+27 + EXACT transaction 1 data
+27 + EXACT transaction 1 TCR1 data
+27 + EXACT transaction 2 data
+27 + EXACT transaction 2 TCR1 data
+27 + EXACT transaction 3 data
+27 + EXACT transaction 3 TCR1 data
+TCR91
+TCR92
+```
+
+The source file is never modified.
+
+The reversal operation is strictly:
+
+```text
+READ EXISTING FILE
+        ↓
+IDENTIFY TCR0/TCR1 PAIRS
+        ↓
+READ EXISTING TRANSACTION DATA
+        ↓
+READ REVERSAL TYPE FROM TESTDATA
+        ↓
+CHANGE ONLY POSITIONS 1–2
+        ↓
+PRESERVE POSITIONS 3–168 EXACTLY
+        ↓
+PRESERVE HEADER
+        ↓
+PRESERVE TRAILERS
+        ↓
+VALIDATE BYTE-BY-BYTE
+        ↓
+WRITE NEW REVERSAL FILE
+```
+
+**Do not rebuild the source transaction records. Copy the original 168-character records and replace only the first two characters.**
