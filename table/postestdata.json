@@ -1,0 +1,11 @@
+{
+  "txn_mode": "POS5.3",
+  "tyx_type": "01",
+  "amount": "500.00",
+  "merchantID": "00100736483",
+  "terminalID": "10126374",
+  "auth": "",
+  "rrn": "",
+  "stan": "",
+  "outputPath": "C:\\Terra\\GeneratedFiles"
+}
