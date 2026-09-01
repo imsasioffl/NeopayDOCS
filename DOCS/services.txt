@@ -5,3 +5,7 @@ powershell "Get-CimInstance Win32_Process -Filter 'ProcessId=29352' | Select-Obj
 
 
 taskkill /IM Terra-Agent.exe /F
+
+taskkill /IM rethinkdb.exe /F
+
+tasklist | findstr /I "terra rethinkdb"
