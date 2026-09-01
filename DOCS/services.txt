@@ -1,0 +1,1 @@
+powershell "Get-CimInstance Win32_Process -Filter 'ProcessId=7584' | Select-Object ProcessId,ParentProcessId,ExecutablePath,CommandLine | Format-List"
