@@ -5,200 +5,877 @@
         const fs = require("fs");
 
         // ============================================================
-        // INPUT
+        // 1. INPUT PARSING
         // ============================================================
 
         let data;
 
         try {
-            data = typeof testdata === "string"
+            data = (typeof testdata === "string")
                 ? JSON.parse(testdata)
                 : testdata;
-        } catch (e) {
-            return "Failed : Invalid testdata JSON - " + e.message;
+        } catch (err) {
+            return "Failed : Invalid testdata JSON - " + err.message;
         }
 
-        const filePath = data.FILE_PATH;
-        const authCode = String(data.AUTH_CODE || "").trim();
-
-        if (!filePath) {
-            return "Failed : FILE_PATH is mandatory";
+        if (!data || typeof data !== "object") {
+            return "Failed : Testdata is empty or invalid";
         }
 
-        if (!authCode) {
-            return "Failed : AUTH_CODE is mandatory";
-        }
 
         // ============================================================
-        // CHECK FILE
+        // 2. REQUIRED INPUTS
+        // ============================================================
+
+        const requiredInputs = [
+            "FILE_PATH",
+            "AUTH_CODE",
+            "MERCHANT_ID",
+            "TERMINAL_ID",
+            "CARD_TYPE",
+            "AMOUNT",
+            "PAYMENT_TYPE"
+        ];
+
+        const missingInputs = [];
+
+        for (const key of requiredInputs) {
+
+            if (
+                data[key] === undefined ||
+                data[key] === null ||
+                String(data[key]).trim() === ""
+            ) {
+                missingInputs.push(key);
+            }
+        }
+
+        if (missingInputs.length > 0) {
+            return "Failed : Mandatory input missing - " +
+                missingInputs.join(", ");
+        }
+
+
+        // ============================================================
+        // 3. INPUT VALUES
+        // ============================================================
+
+        const filePath = String(data.FILE_PATH).trim();
+
+        const expected = {
+            AUTH_CODE: String(data.AUTH_CODE).trim(),
+            MERCHANT_ID: String(data.MERCHANT_ID).trim(),
+            TERMINAL_ID: String(data.TERMINAL_ID).trim(),
+            CARD_TYPE: String(data.CARD_TYPE).trim(),
+            AMOUNT: String(data.AMOUNT).trim(),
+            PAYMENT_TYPE: String(data.PAYMENT_TYPE).trim()
+        };
+
+
+        // ============================================================
+        // 4. FILE VALIDATION
         // ============================================================
 
         if (!fs.existsSync(filePath)) {
             return "Failed : CSV file not found - " + filePath;
         }
 
-        const fileContent = fs.readFileSync(filePath, "utf8");
+        const stat = fs.statSync(filePath);
+
+        if (!stat.isFile()) {
+            return "Failed : Provided FILE_PATH is not a file - " + filePath;
+        }
+
+        let fileContent;
+
+        try {
+            fileContent = fs.readFileSync(filePath, "utf8");
+        } catch (err) {
+            return "Failed : Unable to read CSV file - " + err.message;
+        }
+
+        // Remove UTF-8 BOM if present
+        fileContent = fileContent.replace(/^\uFEFF/, "");
 
         if (!fileContent.trim()) {
-            return "Failed : CSV file is empty";
+            return "Failed : CSV file is empty - " + filePath;
         }
 
-        // ============================================================
-        // READ CSV
-        // ============================================================
-
-        const lines = fileContent
-            .split(/\r?\n/)
-            .map(line => line.trim())
-            .filter(Boolean);
-
-        if (lines.length < 2) {
-            return "Failed : CSV does not contain transaction records";
-        }
 
         // ============================================================
-        // FIND HEADER
+        // 5. CSV PARSER
         //
-        // File can contain HD record before actual column header.
-        // So search for the row containing AUTH CD.
+        // Does NOT simply use split(",").
+        // Supports:
+        //   - quoted fields
+        //   - commas inside quoted values
+        //   - escaped quotes ""
+        //   - CRLF / LF
         // ============================================================
 
-        let headerIndex = -1;
-        let headers = [];
+        function parseCSV(content) {
 
-        for (let i = 0; i < lines.length; i++) {
+            const rows = [];
 
-            const cols = lines[i]
-                .split(",")
-                .map(v => v.trim());
+            let row = [];
+            let value = "";
+            let insideQuotes = false;
 
-            if (cols.some(v => v.toUpperCase() === "AUTH CD")) {
-                headerIndex = i;
-                headers = cols;
-                break;
-            }
-        }
+            for (let i = 0; i < content.length; i++) {
 
-        if (headerIndex === -1) {
-            return "Failed : CSV header containing AUTH CD not found";
-        }
+                const char = content[i];
 
-        // ============================================================
-        // NORMALIZE HEADER NAMES
-        // ============================================================
+                if (char === '"') {
 
-        const normalizedHeaders = headers.map(h =>
-            h.trim()
-             .toUpperCase()
-             .replace(/\s+/g, "_")
-        );
+                    if (
+                        insideQuotes &&
+                        content[i + 1] === '"'
+                    ) {
+                        value += '"';
+                        i++;
+                    } else {
+                        insideQuotes = !insideQuotes;
+                    }
 
-        const authIndex = normalizedHeaders.indexOf("AUTH_CD");
+                } else if (
+                    char === "," &&
+                    !insideQuotes
+                ) {
 
-        if (authIndex === -1) {
-            return "Failed : AUTH CD column not found";
-        }
+                    row.push(value.trim());
+                    value = "";
 
-        // ============================================================
-        // SEARCH TRANSACTION BY AUTH CODE
-        // ============================================================
+                } else if (
+                    (char === "\n" || char === "\r") &&
+                    !insideQuotes
+                ) {
 
-        let matchedRow = null;
+                    if (
+                        char === "\r" &&
+                        content[i + 1] === "\n"
+                    ) {
+                        i++;
+                    }
 
-        for (let i = headerIndex + 1; i < lines.length; i++) {
+                    row.push(value.trim());
+                    value = "";
 
-            const columns = lines[i]
-                .split(",")
-                .map(v => v.trim());
+                    // Ignore completely blank rows
+                    if (
+                        row.some(cell =>
+                            String(cell).trim() !== ""
+                        )
+                    ) {
+                        rows.push(row);
+                    }
 
-            if (columns.length <= authIndex) {
-                continue;
-            }
+                    row = [];
 
-            const rowAuthCode = String(columns[authIndex] || "").trim();
+                } else {
 
-            if (rowAuthCode === authCode) {
-
-                matchedRow = {};
-
-                for (let j = 0; j < normalizedHeaders.length; j++) {
-                    matchedRow[normalizedHeaders[j]] =
-                        columns[j] !== undefined
-                            ? columns[j].trim()
-                            : "";
+                    value += char;
                 }
-
-                break;
             }
+
+            // Last row
+            if (
+                value.length > 0 ||
+                row.length > 0
+            ) {
+
+                row.push(value.trim());
+
+                if (
+                    row.some(cell =>
+                        String(cell).trim() !== ""
+                    )
+                ) {
+                    rows.push(row);
+                }
+            }
+
+            return rows;
         }
 
-        // ============================================================
-        // AUTH NOT FOUND
-        // ============================================================
 
-        if (!matchedRow) {
-            return "Failed : Transaction not found for AUTH_CODE = " + authCode;
+        const rows = parseCSV(fileContent);
+
+        if (!rows || rows.length === 0) {
+            return "Failed : No readable records found in CSV";
         }
 
+
         // ============================================================
-        // OPTIONAL FIELD VALIDATION
-        //
-        // Any field supplied inside EXPECTED will be validated.
-        // Fields not supplied are ignored.
+        // 6. NORMALIZATION HELPERS
         // ============================================================
 
-        const expectedValues = data.EXPECTED || {};
+        function normalizeHeader(value) {
 
-        const mismatches = [];
-
-        for (const key in expectedValues) {
-
-            const normalizedKey = key
+            return String(value || "")
+                .replace(/^\uFEFF/, "")
                 .trim()
                 .toUpperCase()
-                .replace(/\s+/g, "_");
+                .replace(/[\s\-\/]+/g, "_")
+                .replace(/[^A-Z0-9_]/g, "")
+                .replace(/_+/g, "_")
+                .replace(/^_|_$/g, "");
+        }
 
-            const expectedValue = String(expectedValues[key]).trim();
 
-            if (!(normalizedKey in matchedRow)) {
+        function normalizeText(value) {
 
-                mismatches.push(
-                    key + " column not found in CSV"
-                );
+            return String(value ?? "")
+                .trim()
+                .replace(/\s+/g, " ")
+                .toUpperCase();
+        }
 
-                continue;
+
+        function normalizeIdentifier(value) {
+
+            // Important:
+            // Do NOT convert MID / TID / AUTH to number.
+            // Leading zeroes must be preserved.
+
+            return String(value ?? "").trim();
+        }
+
+
+        function normalizeAmount(value) {
+
+            let val = String(value ?? "")
+                .trim()
+                .replace(/,/g, "")
+                .replace(/\s/g, "");
+
+            // Remove currency symbols while keeping
+            // digits, decimal point and minus sign.
+            val = val.replace(/[^\d.\-]/g, "");
+
+            if (val === "") {
+                return null;
             }
 
-            const actualValue =
-                String(matchedRow[normalizedKey] || "").trim();
+            const number = Number(val);
 
-            if (actualValue !== expectedValue) {
+            if (!Number.isFinite(number)) {
+                return null;
+            }
+
+            return number;
+        }
+
+
+        function normalizePaymentType(value) {
+
+            const val = normalizeText(value);
+
+            const mapping = {
+
+                "PURCHASE": "PRCH",
+                "SALE": "PRCH",
+                "PRCH": "PRCH",
+
+                "REFUND": "RFND",
+                "RFND": "RFND",
+
+                "REVERSAL": "RVSL",
+                "RVSL": "RVSL",
+
+                "CASH": "CASH",
+                "WITHDRAWAL": "CASH"
+            };
+
+            return mapping[val] || val;
+        }
+
+
+        // ============================================================
+        // 7. COLUMN ALIASES
+        //
+        // Allows minor differences in CSV headers without changing
+        // automation testdata.
+        // ============================================================
+
+        const aliases = {
+
+            AUTH_CODE: [
+                "AUTH_CD",
+                "AUTH_CODE",
+                "AUTHCODE",
+                "AUTHORIZATION_CODE",
+                "AUTHORISATION_CODE",
+                "AUTH"
+            ],
+
+            MERCHANT_ID: [
+                "MERCH_ID",
+                "MERCHANT_ID",
+                "MERCHANTID",
+                "MERCHID",
+                "MID"
+            ],
+
+            TERMINAL_ID: [
+                "TERMINAL_ID",
+                "TERM_ID",
+                "TERMINALID",
+                "TERMID",
+                "TID"
+            ],
+
+            CARD_TYPE: [
+                "CARD_TYPE",
+                "CARDTYPE"
+            ],
+
+            CARD_ISSUER: [
+                "CARD_ISSUER",
+                "CARDISSUER",
+                "ISSUER",
+                "CARD_SCHEME",
+                "CARD_BRAND"
+            ],
+
+            CAPTURE_TYPE: [
+                "CAPTURE_TYPE",
+                "CAPTURETYPE"
+            ],
+
+            AMOUNT: [
+                "SRC_AMOUNT",
+                "SOURCE_AMOUNT",
+                "TRAN_AMOUNT",
+                "TRANSACTION_AMOUNT",
+                "AMOUNT",
+                "TXN_AMOUNT"
+            ],
+
+            PAYMENT_TYPE: [
+                "TRAN_TYPE",
+                "TRANS_TYPE",
+                "TRANSACTION_TYPE",
+                "TXN_TYPE",
+                "PAYMENT_TYPE",
+                "TYPE"
+            ]
+        };
+
+
+        // ============================================================
+        // 8. FIND HEADER ROW
+        //
+        // CSV may contain records such as HD before the real column
+        // heading, therefore do not assume row 1 is the header.
+        // ============================================================
+
+        let headerRowIndex = -1;
+        let normalizedHeaders = [];
+
+
+        function containsAlias(headers, aliasList) {
+
+            return aliasList.some(alias =>
+                headers.includes(alias)
+            );
+        }
+
+
+        for (let i = 0; i < rows.length; i++) {
+
+            const candidateHeaders =
+                rows[i].map(normalizeHeader);
+
+            const hasAuth =
+                containsAlias(
+                    candidateHeaders,
+                    aliases.AUTH_CODE
+                );
+
+            const hasMerchant =
+                containsAlias(
+                    candidateHeaders,
+                    aliases.MERCHANT_ID
+                );
+
+            if (hasAuth && hasMerchant) {
+
+                headerRowIndex = i;
+                normalizedHeaders = candidateHeaders;
+
+                break;
+            }
+        }
+
+
+        if (headerRowIndex === -1) {
+
+            return "Failed : Unable to identify CSV header row. " +
+                   "AUTH CODE and MERCHANT ID columns were not found.";
+        }
+
+
+        // ============================================================
+        // 9. RESOLVE ACTUAL COLUMN POSITIONS
+        // ============================================================
+
+        function getColumnIndex(aliasList) {
+
+            for (const alias of aliasList) {
+
+                const index =
+                    normalizedHeaders.indexOf(alias);
+
+                if (index !== -1) {
+                    return index;
+                }
+            }
+
+            return -1;
+        }
+
+
+        const columnIndex = {
+
+            AUTH_CODE:
+                getColumnIndex(aliases.AUTH_CODE),
+
+            MERCHANT_ID:
+                getColumnIndex(aliases.MERCHANT_ID),
+
+            TERMINAL_ID:
+                getColumnIndex(aliases.TERMINAL_ID),
+
+            CARD_TYPE:
+                getColumnIndex(aliases.CARD_TYPE),
+
+            CARD_ISSUER:
+                getColumnIndex(aliases.CARD_ISSUER),
+
+            CAPTURE_TYPE:
+                getColumnIndex(aliases.CAPTURE_TYPE),
+
+            AMOUNT:
+                getColumnIndex(aliases.AMOUNT),
+
+            PAYMENT_TYPE:
+                getColumnIndex(aliases.PAYMENT_TYPE)
+        };
+
+
+        // ============================================================
+        // 10. VERIFY REQUIRED CSV COLUMNS
+        // ============================================================
+
+        const missingColumns = [];
+
+        if (columnIndex.AUTH_CODE === -1)
+            missingColumns.push("AUTH CODE");
+
+        if (columnIndex.MERCHANT_ID === -1)
+            missingColumns.push("MERCHANT ID");
+
+        if (columnIndex.TERMINAL_ID === -1)
+            missingColumns.push("TERMINAL ID");
+
+        if (
+            columnIndex.CARD_TYPE === -1 &&
+            columnIndex.CARD_ISSUER === -1
+        )
+            missingColumns.push("CARD TYPE / CARD ISSUER");
+
+        if (columnIndex.AMOUNT === -1)
+            missingColumns.push("AMOUNT");
+
+        if (columnIndex.PAYMENT_TYPE === -1)
+            missingColumns.push("PAYMENT TYPE / TRAN TYPE");
+
+
+        if (missingColumns.length > 0) {
+
+            return "Failed : Required CSV column(s) not found - " +
+                missingColumns.join(", ");
+        }
+
+
+        // ============================================================
+        // 11. SAFE CELL VALUE
+        // ============================================================
+
+        function getCell(row, index) {
+
+            if (
+                index === -1 ||
+                index === undefined ||
+                index >= row.length
+            ) {
+                return "";
+            }
+
+            return String(row[index] ?? "").trim();
+        }
+
+
+        // ============================================================
+        // 12. FIND ALL ROWS WITH AUTH CODE
+        //
+        // Do NOT assume AUTH CODE will always be globally unique.
+        // ============================================================
+
+        const authMatches = [];
+
+        for (
+            let i = headerRowIndex + 1;
+            i < rows.length;
+            i++
+        ) {
+
+            const row = rows[i];
+
+            const actualAuth =
+                normalizeIdentifier(
+                    getCell(
+                        row,
+                        columnIndex.AUTH_CODE
+                    )
+                );
+
+            if (
+                actualAuth ===
+                normalizeIdentifier(expected.AUTH_CODE)
+            ) {
+
+                authMatches.push({
+                    row: row,
+                    csvRowNumber: i + 1
+                });
+            }
+        }
+
+
+        if (authMatches.length === 0) {
+
+            return "Failed : No transaction found for AUTH_CODE = " +
+                expected.AUTH_CODE;
+        }
+
+
+        // ============================================================
+        // 13. CARD TYPE RESOLUTION
+        //
+        // Supports both CSV structures:
+        //
+        // Structure A:
+        // CARD TYPE = MASTER PR
+        //
+        // Structure B:
+        // CARD ISSUER = MASTER PR
+        // CAPTURE TYPE = ELECTR
+        //
+        // Input:
+        // CARD_TYPE = MASTER PR
+        //
+        // OR:
+        // CARD_TYPE = MASTER PR ELECTR
+        // ============================================================
+
+        function cardTypeMatches(row) {
+
+            const expectedCard =
+                normalizeText(expected.CARD_TYPE);
+
+            // Direct CARD TYPE column
+            if (columnIndex.CARD_TYPE !== -1) {
+
+                const directCard =
+                    normalizeText(
+                        getCell(
+                            row,
+                            columnIndex.CARD_TYPE
+                        )
+                    );
+
+                if (directCard === expectedCard) {
+                    return true;
+                }
+            }
+
+
+            // CARD ISSUER
+            const issuer =
+                normalizeText(
+                    getCell(
+                        row,
+                        columnIndex.CARD_ISSUER
+                    )
+                );
+
+
+            if (issuer === expectedCard) {
+                return true;
+            }
+
+
+            // CARD ISSUER + CAPTURE TYPE
+            if (columnIndex.CAPTURE_TYPE !== -1) {
+
+                const capture =
+                    normalizeText(
+                        getCell(
+                            row,
+                            columnIndex.CAPTURE_TYPE
+                        )
+                    );
+
+                const combined =
+                    normalizeText(
+                        issuer + " " + capture
+                    );
+
+                if (combined === expectedCard) {
+                    return true;
+                }
+            }
+
+
+            return false;
+        }
+
+
+        // ============================================================
+        // 14. VALIDATE EACH AUTH MATCH
+        //
+        // Transaction passes only when ONE row matches ALL supplied
+        // business attributes.
+        // ============================================================
+
+        const attemptedRows = [];
+
+        for (const match of authMatches) {
+
+            const row = match.row;
+
+            const actual = {
+
+                AUTH_CODE:
+                    getCell(
+                        row,
+                        columnIndex.AUTH_CODE
+                    ),
+
+                MERCHANT_ID:
+                    getCell(
+                        row,
+                        columnIndex.MERCHANT_ID
+                    ),
+
+                TERMINAL_ID:
+                    getCell(
+                        row,
+                        columnIndex.TERMINAL_ID
+                    ),
+
+                CARD_TYPE:
+                    columnIndex.CARD_TYPE !== -1
+
+                        ? getCell(
+                            row,
+                            columnIndex.CARD_TYPE
+                        )
+
+                        : getCell(
+                            row,
+                            columnIndex.CARD_ISSUER
+                        ),
+
+                CAPTURE_TYPE:
+                    getCell(
+                        row,
+                        columnIndex.CAPTURE_TYPE
+                    ),
+
+                AMOUNT:
+                    getCell(
+                        row,
+                        columnIndex.AMOUNT
+                    ),
+
+                PAYMENT_TYPE:
+                    getCell(
+                        row,
+                        columnIndex.PAYMENT_TYPE
+                    )
+            };
+
+
+            const mismatches = [];
+
+
+            // --------------------------------------------------------
+            // MERCHANT ID
+            // --------------------------------------------------------
+
+            if (
+                normalizeIdentifier(actual.MERCHANT_ID) !==
+                normalizeIdentifier(expected.MERCHANT_ID)
+            ) {
 
                 mismatches.push(
-                    key +
-                    " [Expected: " +
-                    expectedValue +
+                    "MERCHANT_ID [Expected: " +
+                    expected.MERCHANT_ID +
                     ", Actual: " +
-                    actualValue +
+                    actual.MERCHANT_ID +
                     "]"
                 );
             }
+
+
+            // --------------------------------------------------------
+            // TERMINAL ID
+            // --------------------------------------------------------
+
+            if (
+                normalizeIdentifier(actual.TERMINAL_ID) !==
+                normalizeIdentifier(expected.TERMINAL_ID)
+            ) {
+
+                mismatches.push(
+                    "TERMINAL_ID [Expected: " +
+                    expected.TERMINAL_ID +
+                    ", Actual: " +
+                    actual.TERMINAL_ID +
+                    "]"
+                );
+            }
+
+
+            // --------------------------------------------------------
+            // CARD TYPE
+            // --------------------------------------------------------
+
+            if (!cardTypeMatches(row)) {
+
+                let actualCardDescription =
+                    actual.CARD_TYPE;
+
+                if (
+                    actual.CAPTURE_TYPE &&
+                    columnIndex.CARD_TYPE === -1
+                ) {
+
+                    actualCardDescription +=
+                        " " + actual.CAPTURE_TYPE;
+                }
+
+                mismatches.push(
+                    "CARD_TYPE [Expected: " +
+                    expected.CARD_TYPE +
+                    ", Actual: " +
+                    actualCardDescription +
+                    "]"
+                );
+            }
+
+
+            // --------------------------------------------------------
+            // AMOUNT
+            // --------------------------------------------------------
+
+            const expectedAmount =
+                normalizeAmount(expected.AMOUNT);
+
+            const actualAmount =
+                normalizeAmount(actual.AMOUNT);
+
+
+            if (expectedAmount === null) {
+
+                return "Failed : Invalid AMOUNT supplied in testdata - " +
+                    expected.AMOUNT;
+            }
+
+
+            if (actualAmount === null) {
+
+                mismatches.push(
+                    "AMOUNT [Expected: " +
+                    expected.AMOUNT +
+                    ", Actual value is invalid: " +
+                    actual.AMOUNT +
+                    "]"
+                );
+
+            } else if (
+                Math.abs(actualAmount - expectedAmount) > 0.000001
+            ) {
+
+                mismatches.push(
+                    "AMOUNT [Expected: " +
+                    expected.AMOUNT +
+                    ", Actual: " +
+                    actual.AMOUNT +
+                    "]"
+                );
+            }
+
+
+            // --------------------------------------------------------
+            // PAYMENT TYPE
+            // --------------------------------------------------------
+
+            if (
+                normalizePaymentType(actual.PAYMENT_TYPE) !==
+                normalizePaymentType(expected.PAYMENT_TYPE)
+            ) {
+
+                mismatches.push(
+                    "PAYMENT_TYPE [Expected: " +
+                    expected.PAYMENT_TYPE +
+                    ", Actual: " +
+                    actual.PAYMENT_TYPE +
+                    "]"
+                );
+            }
+
+
+            // ========================================================
+            // COMPLETE MATCH FOUND
+            // ========================================================
+
+            if (mismatches.length === 0) {
+
+                return "Passed : Transaction verified successfully" +
+                    " | AUTH_CODE=" + expected.AUTH_CODE +
+                    " | MERCHANT_ID=" + expected.MERCHANT_ID +
+                    " | TERMINAL_ID=" + expected.TERMINAL_ID +
+                    " | CARD_TYPE=" + expected.CARD_TYPE +
+                    " | AMOUNT=" + expected.AMOUNT +
+                    " | PAYMENT_TYPE=" +
+                    normalizePaymentType(expected.PAYMENT_TYPE) +
+                    " | CSV_ROW=" + match.csvRowNumber;
+            }
+
+
+            attemptedRows.push(
+                "Row " +
+                match.csvRowNumber +
+                " -> " +
+                mismatches.join(" ; ")
+            );
         }
 
+
         // ============================================================
-        // RESULT
+        // 15. AUTH FOUND BUT TRANSACTION DETAILS DID NOT MATCH
         // ============================================================
 
-        if (mismatches.length > 0) {
+        return "Failed : AUTH_CODE " +
+            expected.AUTH_CODE +
+            " found in " +
+            authMatches.length +
+            " row(s), but no row matched all expected transaction details. " +
+            attemptedRows.join(" || ");
 
-            return "Failed : Transaction found for AUTH_CODE = " +
-                authCode +
-                " but validation failed -> " +
-                mismatches.join(" | ");
-        }
-
-        return "Passed : Transaction verified successfully for AUTH_CODE = " +
-            authCode;
 
     } catch (err) {
 
