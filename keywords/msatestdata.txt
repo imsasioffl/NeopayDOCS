@@ -1,0 +1,33 @@
+
+This means: open this CSV → find the AUTH CD column → find the row where AUTH CD = 534794 → return Passed if found.
+
+{
+  "FILE_PATH": "C:\\Documents\\100211812_Enrich_csv1.csv",
+  "AUTH_CODE": "534794"
+}
+
+
+(* ===== *)
+
+{
+  "FILE_PATH": "C:\\Documents\\100211812_Enrich_csv1.csv",
+  "AUTH_CODE": "534794",
+  "EXPECTED": {
+    "TRAN TYPE": "PRCH",
+    "CARD ISSUER": "MASTER PR",
+    "CAPTURE TYPE": "ELECTR"
+  }
+}
+
+(* === *)
+
+
+{
+  "FILE_PATH": "C:\\Documents\\100211812_Enrich_csv1.csv",
+  "AUTH_CODE": "534794",
+  "MERCHANT_ID": "001000305480",
+  "TERMINAL_ID": "10120125",
+  "CARD_TYPE": "MASTER PR",
+  "AMOUNT": "500.00",
+  "PAYMENT_TYPE": "PRCH"
+}
