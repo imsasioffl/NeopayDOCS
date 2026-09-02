@@ -1,0 +1,6 @@
+//*[@id='ctl00_col_MerAcct_extflds_extensionFieldPanel']//fieldset[
+    legend/span[normalize-space()='Merchant KYC']
+]
+//*[@id='ctl00_col_MerAcct_extflds_extensionFieldPanel']//fieldset[
+    legend/span[normalize-space()='Merchant UBO']
+]
