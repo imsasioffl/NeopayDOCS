@@ -1,0 +1,5 @@
+FH - 26 - 29 RandNum
+BH - 17 - 28 MID 
+TX - 67 - 12 digits (reverse with decimal ex:000000090600 -> 906.00)Amount , 80 - 85 Auth no , 114 - 126 RRN , 1129 - 1140 MID , 1144 - 1151 TID , 1187 - 1198 MID
+BT - 24 - 12 digits (reverse with decimal ex:000000090600 -> 906.00)Amount
+FT - 28 - 12 digits (reverse with decimal ex:000000090600 -> 906.00)Amount
