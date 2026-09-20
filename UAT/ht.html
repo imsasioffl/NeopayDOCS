@@ -30,3 +30,21 @@ description
 entrytype
 tovalue
 fromvalue
+
+
+
+<!-- ======-->
+
+
+(async function (page, reqElement, xpathval, testdata, timeoutsec, expect) {
+    for (const moduleName of ["xlsx", "exceljs"]) {
+        try {
+            require(moduleName);
+            return "Success. Available Excel module: " + moduleName;
+        } catch (error) {
+            // Try the next supported reader.
+        }
+    }
+
+    return "Failure. Neither xlsx nor exceljs is available.";
+});
