@@ -1,0 +1,47 @@
+{
+  "BUSINESS_DATE": "2026-09-21",
+  "ENTRY_MODE": "POS",
+  "OUTPUT_PATH": "C:\\TerraData\\",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "07",
+      "TRANSACTION_MODE": "ATM",
+      "CARD_NO": "4198682470648428",
+      "DES_AMOUNT": "1000.00",
+      "DES_CURRENCY": "784",
+      "SRC_AMOUNT": "1000.00",
+      "SRC_CURRENCY": "784",
+
+      "AUTH_CODE": "895411",
+      "MERCHANT_NAME": "KURICH",
+      "MERCHANT_CITY": "VEGAS",
+      "MERCHANT_COUNTRY": "AE",
+      "MERCHANT_ZIP": "12287",
+      "MEMBER_ID": "00000000",
+      "TC_QUALIFIER": "0",
+      "TC_SEQ_NUMBER_TCR0": "0"
+    }
+  ]
+}
+
+{
+  "ENTRY_MODE": "POS",
+  "OUTPUT_PATH": "C:\\TerraData\\",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "05",
+      "CARD_NO": "4198682470648428",
+      "DES_AMOUNT": "10.50",
+      "DES_CURRENCY": "784",
+      "SRC_AMOUNT": "10.50",
+      "SRC_CURRENCY": "784"
+    }
+  ]
+}
+
+
+{
+  "SOURCE_FILE_PATH": "C:\\TerraData\\Original.txt",
+  "OUTPUT_PATH": "C:\\TerraData\\",
+  "TRANSACTION_TYPE": "25"
+}
