@@ -1,0 +1,85 @@
+Scenario 1: Source and destination values are the same
+
+{
+  "BUSINESS_DATE": "2026-09-19",
+  "OUTPUT_PATH": "C:\\TerraData\\",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "05",
+      "CARD_NUMBER": "4085658926998472",
+      "AMOUNT": "1000.00",
+      "CURRENCY_CODE": "784",
+      "NAME": "KURICH",
+      "COUNTRY": "AE",
+      "AUTH": "895411",
+      "ENTRY_MODE": "POS",
+      "MCC": "5999",
+      "RRN": "000000000013"
+    }
+  ]
+}
+Destination amount  = 1000.00
+Source amount       = 1000.00
+Destination currency = 784
+Source currency      = 784
+
+
+Scenario 2: Source and destination values are different
+
+{
+  "BUSINESS_DATE": "2026-09-19",
+  "OUTPUT_PATH": "C:\\TerraData\\",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "05",
+      "CARD_NUMBER": "4085658926998472",
+
+      "DES_AMOUNT": "1000.00",
+      "DES_CURRENCY": "784",
+      "SRC_AMOUNT": "272.25",
+      "SRC_CURRENCY": "840",
+
+      "NAME": "KURICH",
+      "COUNTRY": "AE",
+      "AUTH": "895411",
+      "ENTRY_MODE": "POS",
+      "MCC": "5999",
+      "RRN": "000000000014"
+    }
+  ]
+}
+
+Both scenarios in one file
+
+{
+  "BUSINESS_DATE": "2026-09-19",
+  "OUTPUT_PATH": "C:\\TerraData\\",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "05",
+      "CARD_NUMBER": "4085658926998472",
+      "AMOUNT": "1000.00",
+      "CURRENCY_CODE": "784",
+      "NAME": "KURICH",
+      "COUNTRY": "AE",
+      "AUTH": "895411",
+      "ENTRY_MODE": "POS",
+      "MCC": "5999",
+      "RRN": "000000000013"
+    },
+    {
+      "TRANSACTION_TYPE": "05",
+      "CARD_NUMBER": "4198682470648428",
+      "DES_AMOUNT": "1000.00",
+      "DES_CURRENCY": "784",
+      "SRC_AMOUNT": "272.25",
+      "SRC_CURRENCY": "840",
+      "NAME": "MERCHANT TWO",
+      "COUNTRY": "AE",
+      "AUTH": "895412",
+      "ENTRY_MODE": "ECOM",
+      "MCC": "5814",
+      "RRN": "000000000014"
+    }
+  ]
+}
