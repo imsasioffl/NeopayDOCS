@@ -61,3 +61,13 @@
         }`;
     }
 })();
+
+
+/*
+
+xpathval    = //span[@id='ctl00_mainContent_txtLedgerType']
+expectedval = UAE VISA DEBIT PURCHASE / Purchases
+
+Global.retvalue = true
+
+*/
