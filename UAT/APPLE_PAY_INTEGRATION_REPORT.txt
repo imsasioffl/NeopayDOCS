@@ -1,0 +1,29 @@
+VISA IN APPLE PAY INTEGRATION REPORT
+
+RESULT: PASS
+
+Implemented:
+- Incorporated the supplied applepay.js original-generation layout into visainnnnnn.js.
+- Apple Pay is detected using the existing merchant/profile values; no new testdata wrapper is required.
+- Existing aliases remain supported: CARD_NUMBER/CARD_NO, AMOUNT or DES_/SRC_, CURRENCY_CODE or DES_/SRC_, NAME, COUNTRY, AUTH, ENTRY_MODE, MCC and RRN.
+- Apple Pay creates TCR90 + TCR0/TCR1/TCR4/TCR5 + TCR91/TCR92.
+- Apple Pay header/trailer constants and record defaults now follow applepay.js.
+- RRN is embedded in the final 12 digits of the 23-digit reference number.
+- Token requester ID and PAN token accept optional overrides and otherwise use the applepay.js defaults.
+- Compact 05 -> 25 reversal inheritance is supported; only positions 1-2 change between the original and reversal detail records.
+- Source-file reversal behavior remains unchanged.
+- Mixed Apple Pay and non-Apple Pay transactions in one physical file are rejected because their file-level header/trailer layouts differ.
+
+Regression executed:
+- applepay.js vs integrated keyword with identical complete input: byte-identical PASS.
+- Existing compact testdata mapping: PASS.
+- Header + four detail records + two trailers: PASS.
+- Every physical record exactly 168 characters: PASS.
+- Detail sequence 0145: PASS.
+- RRN, token requester ID and PAN token fixed-position validation: PASS.
+- Compact Apple Pay original/reversal comparison outside positions 1-2: PASS.
+- Mixed-layout rejection: PASS.
+- Nine non-Apple NNSS/ISS profiles rechecked against supplied accepted UAT samples byte-for-byte: 9/9 PASS.
+
+Operational boundary:
+This proves generator parity and local file compatibility. Successful PRIME posting still depends on the environment, card/account state, duplicate controls and processing availability.

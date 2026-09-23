@@ -1,0 +1,18 @@
+{
+  "OUTPUT_PATH": "C:\\TerraData\\",
+  "BUSINESS_DATE": "2026-09-04",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "05",
+      "CARD_NUMBER": "4198682470632638",
+      "AMOUNT": "825.98",
+      "CURRENCY_CODE": "784",
+      "NAME": "DU Apple Pay",
+      "COUNTRY": "AE",
+      "AUTH": "260294",
+      "ENTRY_MODE": "01",
+      "MCC": "4814",
+      "RRN": "000000000013"
+    }
+  ]
+}
