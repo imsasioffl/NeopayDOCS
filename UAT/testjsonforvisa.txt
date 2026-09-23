@@ -1,0 +1,284 @@
+1. NNSS Standard
+
+{
+  "BUSINESS_DATE": "2026-09-19",
+  "OUTPUT_PATH": "C:\\TerraData\\",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "05",
+      "CARD_NUMBER": "4085658926998472",
+      "AMOUNT": "1000.00",
+      "CURRENCY_CODE": "784",
+      "NAME": "KURICH",
+      "COUNTRY": "AE",
+      "AUTH": "895411",
+      "ENTRY_MODE": "POS",
+      "MCC": "5999",
+      "RRN": "000000000013"
+    }
+  ]
+}
+
+2. NNSS E-commerce
+
+{
+  "BUSINESS_DATE": "2026-09-19",
+  "OUTPUT_PATH": "C:\\TerraData\\",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "05",
+      "CARD_NUMBER": "4290730080570701",
+      "AMOUNT": "52.50",
+      "CURRENCY_CODE": "784",
+      "NAME": "AJMAN SEWERAGE WEB",
+      "COUNTRY": "AE",
+      "AUTH": "067981",
+      "ENTRY_MODE": "ECOM",
+      "MCC": "4900",
+      "RRN": "158277942342"
+    }
+  ]
+}
+
+3. NNSS Apple Pay
+
+{
+  "BUSINESS_DATE": "2026-09-19",
+  "OUTPUT_PATH": "C:\\TerraData\\",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "05",
+      "CARD_NUMBER": "4085658921007865",
+      "AMOUNT": "5.00",
+      "CURRENCY_CODE": "784",
+      "NAME": "DU Apple Pay",
+      "COUNTRY": "AE",
+      "AUTH": "045813",
+      "ENTRY_MODE": "01",
+      "MCC": "4814",
+      "RRN": "188010920410",
+      "TOKEN_REQUESTOR_ID": "40010030273",
+      "PAN_TOKEN": "4547937354800588"
+    }
+  ]
+}
+
+4. NNSS Cash
+
+{
+  "BUSINESS_DATE": "2026-09-19",
+  "OUTPUT_PATH": "C:\\TerraData\\",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "07",
+      "CARD_NUMBER": "4290730080570701",
+      "AMOUNT": "500.00",
+      "CURRENCY_CODE": "784",
+      "NAME": "AL HOSN BRANCH",
+      "COUNTRY": "AE",
+      "AUTH": "099562",
+      "ENTRY_MODE": "05",
+      "MCC": "6011",
+      "RRN": "000138315297"
+    }
+  ]
+}
+
+5. ISS Credit Standard
+
+{
+  "BUSINESS_DATE": "2026-09-19",
+  "OUTPUT_PATH": "C:\\TerraData\\",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "05",
+      "CARD_NUMBER": "4600312461276953",
+      "DES_AMOUNT": "493.04",
+      "DES_CURRENCY": "784",
+      "SRC_AMOUNT": "129.00",
+      "SRC_CURRENCY": "840",
+      "NAME": "TOPSTEP",
+      "COUNTRY": "US",
+      "AUTH": "004922",
+      "ENTRY_MODE": "10",
+      "MCC": "8299",
+      "RRN": "049891465216",
+      "AUTHORIZATION_AMOUNT": "129.00",
+      "AUTHORIZATION_CURRENCY_CODE": "840"
+    }
+  ]
+}
+
+
+6. ISS Credit E-commerce
+
+{
+  "BUSINESS_DATE": "2026-09-19",
+  "OUTPUT_PATH": "C:\\TerraData\\",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "05",
+      "CARD_NUMBER": "4600312461976404",
+      "AMOUNT": "42.31",
+      "CURRENCY_CODE": "784",
+      "NAME": "ALIEXPRESS.COM",
+      "COUNTRY": "LU",
+      "AUTH": "013544",
+      "ENTRY_MODE": "01",
+      "MCC": "5310",
+      "RRN": "151570968324",
+      "AUTHORIZATION_AMOUNT": "433.28",
+      "AUTHORIZATION_CURRENCY_CODE": "784"
+    }
+  ]
+}
+
+7. ISS Credit Apple Pay
+
+{
+  "BUSINESS_DATE": "2026-09-19",
+  "OUTPUT_PATH": "C:\\TerraData\\",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "05",
+      "CARD_NUMBER": "4600312461276953",
+      "AMOUNT": "3196.58",
+      "CURRENCY_CODE": "784",
+      "NAME": "DU Apple Pay",
+      "COUNTRY": "GB",
+      "AUTH": "042501",
+      "ENTRY_MODE": "01",
+      "MCC": "4814",
+      "RRN": "188010906906",
+      "TOKEN_REQUESTOR_ID": "40010030273",
+      "PAN_TOKEN": "4547937354800588",
+      "AUTHORIZATION_AMOUNT": "3196.58",
+      "AUTHORIZATION_CURRENCY_CODE": "784"
+    }
+  ]
+}
+
+8. ISS Credit Cash
+
+{
+  "BUSINESS_DATE": "2026-09-19",
+  "OUTPUT_PATH": "C:\\TerraData\\",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "07",
+      "CARD_NUMBER": "4198642471796071",
+      "DES_AMOUNT": "1903.84",
+      "DES_CURRENCY": "784",
+      "SRC_AMOUNT": "510.00",
+      "SRC_CURRENCY": "840",
+      "NAME": "MAR HIA DEPARTURE",
+      "MERCHANT_CITY": "DOHA",
+      "COUNTRY": "QA",
+      "AUTH": "912592",
+      "ENTRY_MODE": "05",
+      "MCC": "6011",
+      "RRN": "000141377419",
+      "AUTHORIZATION_AMOUNT": "500.00",
+      "AUTHORIZATION_CURRENCY_CODE": "634",
+      "TERMINAL_COUNTRY_CODE": "634"
+    }
+  ]
+}
+
+9. ISS Debit Standard
+
+{
+  "BUSINESS_DATE": "2026-09-19",
+  "OUTPUT_PATH": "C:\\TerraData\\",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "05",
+      "CARD_NUMBER": "4085658923046036",
+      "AMOUNT": "69.97",
+      "CURRENCY_CODE": "784",
+      "NAME": "APPLE.COM/BILL",
+      "COUNTRY": "IE",
+      "AUTH": "006780",
+      "ENTRY_MODE": "10",
+      "MCC": "5818",
+      "RRN": "534540060631",
+      "AUTHORIZATION_AMOUNT": "69.97",
+      "AUTHORIZATION_CURRENCY_CODE": "784"
+    }
+  ]
+}
+
+
+10. ISS Debit E-commerce
+
+{
+  "BUSINESS_DATE": "2026-09-19",
+  "OUTPUT_PATH": "C:\\TerraData\\",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "05",
+      "CARD_NUMBER": "4085658923046036",
+      "DES_AMOUNT": "19.07",
+      "DES_CURRENCY": "784",
+      "SRC_AMOUNT": "4.99",
+      "SRC_CURRENCY": "840",
+      "NAME": "AWX JOY INTERACTIVE",
+      "COUNTRY": "US",
+      "AUTH": "080233",
+      "ENTRY_MODE": "01",
+      "MCC": "5817",
+      "RRN": "103013295252",
+      "AUTHORIZATION_AMOUNT": "4.99",
+      "AUTHORIZATION_CURRENCY_CODE": "840"
+    }
+  ]
+}
+
+
+11. ISS Debit Cash
+
+
+{
+  "BUSINESS_DATE": "2026-09-19",
+  "OUTPUT_PATH": "C:\\TerraData\\",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "07",
+      "CARD_NUMBER": "4085658923046036",
+      "DES_AMOUNT": "1903.84",
+      "DES_CURRENCY": "784",
+      "SRC_AMOUNT": "500.00",
+      "SRC_CURRENCY": "840",
+      "NAME": "MAR HIA DEPARTURE",
+      "MERCHANT_CITY": "DOHA",
+      "COUNTRY": "QA",
+      "AUTH": "912592",
+      "ENTRY_MODE": "05",
+      "MCC": "6011",
+      "RRN": "000141777419",
+      "AUTHORIZATION_AMOUNT": "500.00",
+      "AUTHORIZATION_CURRENCY_CODE": "634",
+      "TERMINAL_COUNTRY_CODE": "634"
+    }
+  ]
+}
+
+Original and reversal in the same file
+
+"TRANSACTIONS": [
+  {
+    "TRANSACTION_TYPE": "05",
+    "CARD_NUMBER": "4085658926998472",
+    "AMOUNT": "1000.00",
+    "CURRENCY_CODE": "784",
+    "NAME": "KURICH",
+    "COUNTRY": "AE",
+    "AUTH": "895411",
+    "ENTRY_MODE": "POS",
+    "MCC": "5999",
+    "RRN": "000000000013"
+  },
+  {
+    "TRANSACTION_TYPE": "25"
+  }
+]
