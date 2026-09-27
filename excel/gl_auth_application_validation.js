@@ -27,11 +27,11 @@
  *   From Account + To Account + Amount
  *
  * Final:
- *   Global.retvalue  = true / false
- *   Global.retmessage = detailed result
- *   Global.gldetails  = JSON detail
+ *   global.retvalue  = true / false
+ *   global.retmessage = detailed result
+ *   global.gldetails  = JSON detail
  */
-
+ 
 (async function (page, reqElement, xpathval, testdata, timeoutsec, expect) {
     try {
         const fs = require("fs");
@@ -287,6 +287,44 @@
         });
 
         // ---------------------------------------------------------
+        // 6.5 LOCATE THE TABLE'S FRAME (frame detector - transplanted as-is)
+        // ---------------------------------------------------------
+        const timeoutMs = Number(timeoutsec || 30) * 1000;
+
+        if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
+            throw new Error("timeoutsec must be a positive number.");
+        }
+
+        const tableSelector = "xpath=//*[contains(@id,'mainContent_dgGLMovements')]";
+
+        // Locate the table safely even when PRIME places it inside nested frames.
+        let targetFrame = null;
+        const deadline = Date.now() + timeoutMs;
+
+        while (Date.now() < deadline && !targetFrame) {
+            for (const frame of page.frames()) {
+                try {
+                    const table = frame.locator(tableSelector);
+
+                    if (await table.count() === 1 && await table.isVisible()) {
+                        targetFrame = frame;
+                        break;
+                    }
+                } catch (ignored) {
+                    // A frame can detach while the application is navigating.
+                }
+            }
+
+            if (!targetFrame) {
+                await new Promise(resolve => setTimeout(resolve, 200));
+            }
+        }
+
+        if (!targetFrame) {
+            throw new Error("GL Movements table was not found in any frame.");
+        }
+
+        // ---------------------------------------------------------
         // 7. READ APPLICATION ROWS PAGE BY PAGE
         // ---------------------------------------------------------
         const results = [];
@@ -302,7 +340,7 @@
                 );
             }
 
-            const rowLocator = page.locator(`xpath=${String(xpathval).trim()}`);
+            const rowLocator = targetFrame.locator(`xpath=${String(xpathval).trim()}`);
             const rowCount = await rowLocator.count();
 
             if (rowCount === 0 && pageNumber === 1) {
@@ -444,7 +482,7 @@
                 break;
             }
 
-            const nextButton = page.locator(`xpath=${NEXT_PAGE_XPATH}`).first();
+            const nextButton = targetFrame.locator(`xpath=${NEXT_PAGE_XPATH}`).first();
             const nextCount = await nextButton.count();
 
             if (nextCount === 0) {
@@ -477,7 +515,7 @@
             await nextButton.click();
 
             // Wait for the table to change. If it does not, stop rather than loop forever.
-            const changed = await page.waitForFunction(
+            const changed = await targetFrame.waitForFunction(
                 ({ rowXPath, oldText }) => {
                     const result = document.evaluate(
                         rowXPath,
@@ -562,10 +600,10 @@
         console.log(summary);
         console.log("==============================================");
 
-        if (typeof Global !== "undefined") {
-            Global.retvalue = overallPass;
-            Global.retmessage = summary;
-            Global.gldetails = JSON.stringify({
+        if (typeof global !== "undefined") {
+            global.retvalue = overallPass;
+            global.retmessage = summary;
+            global.gldetails = JSON.stringify({
                 authNumber: AUTH_NUMBER,
                 sourceFile,
                 expectedCount: expectedRows.length,
@@ -575,21 +613,21 @@
             });
         }
 
-        return overallPass;
+        return summary;
 
     } catch (error) {
         const message = `Failure. ${error.message}`;
         console.error(message);
 
-        if (typeof Global !== "undefined") {
-            Global.retvalue = false;
-            Global.retmessage = message;
-            Global.gldetails = JSON.stringify({
+        if (typeof global !== "undefined") {
+            global.retvalue = false;
+            global.retmessage = message;
+            global.gldetails = JSON.stringify({
                 error: error.message
             });
         }
 
-        return false;
+        return "Failure . failed to validate ", message;
     }
 
-})(page, reqElement, xpathval, testdata, timeoutsec, expect);
+});
