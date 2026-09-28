@@ -1,0 +1,590 @@
+<!DOCTYPE html> <html xmlns=http://www.w3.org/1999/xhtml><!--
+ Page saved with SingleFile 
+ url: http://10.172.10.104/PRIME4/TSPrimeRoot/Default.aspx 
+ saved date: Mon Sep 28 2026 20:58:41 GMT+0530 (India Standard Time)
+--><meta charset=utf-8><title>
+ PRIME 4
+</title>
+<style>/*! jQuery UI - v1.12.1 - 2016-09-14
+* http://jqueryui.com
+* Includes: core.css, accordion.css, autocomplete.css, menu.css, button.css, controlgroup.css, checkboxradio.css, datepicker.css, dialog.css, draggable.css, resizable.css, progressbar.css, selectable.css, selectmenu.css, slider.css, sortable.css, spinner.css, tabs.css, tooltip.css, theme.css
+* To view and modify this theme, visit http://jqueryui.com/themeroller/?ffDefault=Verdana%2CArial%2Csans-serif&fwDefault=normal&fsDefault=8pt&cornerRadius=0&bgColorHeader=6699cc&bgTextureHeader=flat&bgImgOpacityHeader=100&borderColorHeader=6699cc&fcHeader=ffffff&iconColorHeader=ffffff&bgColorContent=ffffe0&bgTextureContent=flat&bgImgOpacityContent=100&borderColorContent=6699cc&fcContent=000000&iconColorContent=000000&bgColorDefault=dedbd6&bgTextureDefault=flat&bgImgOpacityDefault=100&borderColorDefault=000000&fcDefault=000000&iconColorDefault=000000&bgColorHover=cccccc&bgTextureHover=flat&bgImgOpacityHover=100&borderColorHover=000000&fcHover=000000&iconColorHover=000000&bgColorActive=ffffe0&bgTextureActive=flat&bgImgOpacityActive=100&borderColorActive=6699cc&fcActive=000000&iconColorActive=000000&bgColorHighlight=ffffe0&bgTextureHighlight=flat&bgImgOpacityHighlight=100&borderColorHighlight=6699cc&fcHighlight=000000&iconColorHighlight=6699cc&bgColorError=ffffe0&bgTextureError=flat&bgImgOpacityError=100&borderColorError=ff0000&fcError=ff0000&iconColorError=ff0000&bgColorOverlay=aaaaaa&bgTextureOverlay=flat&bgImgOpacityOverlay=0&opacityOverlay=30&bgColorShadow=aaaaaa&bgTextureShadow=flat&bgImgOpacityShadow=0&opacityShadow=30&thicknessShadow=8px&offsetTopShadow=-8px&offsetLeftShadow=-8px&cornerRadiusShadow=8px
+* Copyright jQuery Foundation and other contributors; Licensed MIT */.ui-front{z-index:100}input.ui-button::-moz-focus-inner,button.ui-button::-moz-focus-inner{border:0;padding:0}.ui-dialog{position:absolute;top:0;left:0;padding:.2em;outline:0}.ui-widget.ui-widget-content{border:1px solid #c5c5c5}.ui-widget{font-family:Verdana,Arial,sans-serif;font-size:8pt}.ui-widget-content{background:#ffffe0 url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAABkAQMAAADOquA5AAAAA1BMVEX//+AqzBY9AAAACXBIWXMAAABIAAAASABGyWs+AAAAD0lEQVQoz2NgGAWjgPoAAAJYAAF1NoZ3AAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDEzLTA1LTI0VDAzOjQ4OjQ3LTA3OjAwaSEXHQAAACV0RVh0ZGF0ZTptb2RpZnkAMjAxMy0wNS0yNFQwMzo0ODo0Ny0wNzowMBh8r6EAAAAASUVORK5CYII=)50% 50%repeat-x;color:#000}.ui-corner-all{border-top-left-radius:0}.ui-corner-all{border-top-right-radius:0}.ui-corner-all{border-bottom-left-radius:0}.ui-corner-all{border-bottom-right-radius:0}</style>
+<meta http-equiv=XFrame-Options content=sameorigin><style>html,body,form,div,img{margin:0;padding:0;border:none}body{font:normal 13px/18px Arial,Tahoma,Geneva,sans-serif;color:#474700;background:#ffffe0;padding-top:53px;overflow:hidden}div#banner{color:#474700;background:#ffffe0;position:fixed;top:0;left:0;width:100%;height:53px;padding:0 0 0 12px;min-width:1000px}div#content{position:fixed;left:0;bottom:0;width:100%}div#content iframe{border-top:solid 3px #A2AD00;position:absolute;top:0;bottom:0;left:0;right:0;height:100%;width:100%}.logoImg{float:left}.version{color:#A2AD00;display:inline-block;padding:36px 0 0 16px;font-size:10px}.menu{float:right;margin-right:24px}.menu-label{font-weight:bold;padding-right:10px}.even{padding-left:10px}select{font:inherit;width:100%}#pnlMenu{background:transparent;position:fixed;height:80%;top:15%;left:50%;z-index:900;overflow:auto;width:300px;margin-left:-150px}#divShade{position:absolute;left:0;top:53px;right:0;width:100%;height:100%;z-index:899;background:rgba(0,0,0,0.5) none repeat scroll 0 0}#btnAlerts{cursor:pointer;float:right;position:relative;background:#88b7d5;border:2px solid #c2e1f5;padding:1px 5px;margin:13px 20px 3px 20px;border-radius:4px;font-family:Tahoma}#btnAlerts:after,#btnAlerts:before{top:100%;left:50%;border:solid transparent;content:" ";height:0;width:0;position:absolute;pointer-events:none}#btnAlerts:after{border-color:rgba(136,183,213,0);border-top-color:#88b7d5;border-width:5px;margin-left:-5px}#btnAlerts:before{border-color:rgba(194,225,245,0);border-top-color:#c2e1f5;border-width:8px;margin-left:-8px}#btnAlertsPanel .alerts{margin:6px 0 0 0;padding:0 0;background-color:#fff;width:300px;border-bottom:solid 2px #216fb8;box-shadow:rgba(0,0,0,0.4)0 1px 2px 0}</style><meta name=referrer content=no-referrer><style>.sf-hidden{display:none!important}</style><link rel=canonical href=http://10.172.10.104/PRIME4/TSPrimeRoot/Default.aspx><meta http-equiv=content-security-policy content="default-src 'none'; font-src 'self' data:; img-src 'self' data:; style-src 'unsafe-inline'; media-src 'self' data:; script-src 'unsafe-inline' data:; object-src 'self' data:; frame-src 'self' data:; form-action 'none'; base-uri 'none';"></head>
+<body cz-shortcut-listen=true>
+ <form method=post action=./Default.aspx id=form1 autocomplete=off>
+<div class=aspNetHidden>
+</div>
+<div class=aspNetHidden>
+ 
+</div>
+ <div class=container>
+ <div id=messageBanner class=messageBannerClass>
+ <div>
+ <span class="warn warning"></span>
+ </div>
+ <div id=messageContainer style=text-align:center;width:100%>
+ <div id=lblMessage style=display:inline-block;max-width:90%;word-wrap:break-word>Please note that any conventional terminologies used in the internal systems such as Loans, Interest, shall be read as Finance, Profit for Islamic Accounts and Facilities.</div>
+ </div>
+ </div>
+ <div id=banner>
+ <img src=data:image/png;base64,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 width=159 height=53 alt=TSYS class=logoImg>
+ <span id=lblVersion class=version>Version 4176 (Build 621492)</span>
+ <table class=menu>
+ <tbody><tr>
+ <td class=menu-label>Application</td>
+ <td><select name=ddlApplication id=ddlApplication class=app-menu>
+	<option value="Select Application" selected>Customer Services</option>
+	<option value="Show Menu">Show Menu</option>
+
+</select></td>
+ <td class="menu-label even">Institution</td>
+ <td><select name=ddlInstitutions id=ddlInstitutions class=inst-menu>
+	<option value=CNTR>CNTR</option>
+	<option selected value=MASHU>MASHU</option>
+
+</select></td>
+ </tr>
+ <tr>
+ <td class=menu-label>User</td>
+ <td><select name=ddlUser id=ddlUser class=user-menu>
+	<option value=NEOPAY\sasikumars_adm selected>NEOPAY\sasikumars_adm</option>
+	<option value="Log Off">Log Off</option>
+
+</select></td>
+ <td class="menu-label even">Language</td>
+ <td><select name=ddlLanguages id=ddlLanguages class=lang-menu>
+	<option selected value=en-GB>English (United Kingdom)</option>
+
+</select></td>
+ </tr>
+ </table>
+ <div id=btnAlerts>204.85K</div>
+ </div>
+ </div>
+ <div id=content style=top:90px>
+ <iframe src id=applicationFrame name=applicationFrame scrolling=auto frameborder=0 sandbox="allow-popups allow-top-navigation-by-user-activation" srcdoc="<!DOCTYPE html PUBLIC &quot;-//W3C//DTD HTML 4.01 Frameset//EN&quot; &quot;http://www.w3.org/TR/html4/frameset.dtd&quot;> <html xmlns=http://www.w3.org/1999/xhtml><meta charset=utf-8>
+<title>Merchant Management</title>
+<style>/*! jQuery UI - v1.12.1 - 2016-09-14
+* http://jqueryui.com
+* Includes: core.css, accordion.css, autocomplete.css, menu.css, button.css, controlgroup.css, checkboxradio.css, datepicker.css, dialog.css, draggable.css, resizable.css, progressbar.css, selectable.css, selectmenu.css, slider.css, sortable.css, spinner.css, tabs.css, tooltip.css, theme.css
+* To view and modify this theme, visit http://jqueryui.com/themeroller/?ffDefault=Verdana%2CArial%2Csans-serif&amp;fwDefault=normal&amp;fsDefault=8pt&amp;cornerRadius=0&amp;bgColorHeader=6699cc&amp;bgTextureHeader=flat&amp;bgImgOpacityHeader=100&amp;borderColorHeader=6699cc&amp;fcHeader=ffffff&amp;iconColorHeader=ffffff&amp;bgColorContent=ffffe0&amp;bgTextureContent=flat&amp;bgImgOpacityContent=100&amp;borderColorContent=6699cc&amp;fcContent=000000&amp;iconColorContent=000000&amp;bgColorDefault=dedbd6&amp;bgTextureDefault=flat&amp;bgImgOpacityDefault=100&amp;borderColorDefault=000000&amp;fcDefault=000000&amp;iconColorDefault=000000&amp;bgColorHover=cccccc&amp;bgTextureHover=flat&amp;bgImgOpacityHover=100&amp;borderColorHover=000000&amp;fcHover=000000&amp;iconColorHover=000000&amp;bgColorActive=ffffe0&amp;bgTextureActive=flat&amp;bgImgOpacityActive=100&amp;borderColorActive=6699cc&amp;fcActive=000000&amp;iconColorActive=000000&amp;bgColorHighlight=ffffe0&amp;bgTextureHighlight=flat&amp;bgImgOpacityHighlight=100&amp;borderColorHighlight=6699cc&amp;fcHighlight=000000&amp;iconColorHighlight=6699cc&amp;bgColorError=ffffe0&amp;bgTextureError=flat&amp;bgImgOpacityError=100&amp;borderColorError=ff0000&amp;fcError=ff0000&amp;iconColorError=ff0000&amp;bgColorOverlay=aaaaaa&amp;bgTextureOverlay=flat&amp;bgImgOpacityOverlay=0&amp;opacityOverlay=30&amp;bgColorShadow=aaaaaa&amp;bgTextureShadow=flat&amp;bgImgOpacityShadow=0&amp;opacityShadow=30&amp;thicknessShadow=8px&amp;offsetTopShadow=-8px&amp;offsetLeftShadow=-8px&amp;cornerRadiusShadow=8px
+* Copyright jQuery Foundation and other contributors; Licensed MIT */input.ui-button::-moz-focus-inner,button.ui-button::-moz-focus-inner{border:0;padding:0}</style>
+<meta http-equiv=XFrame-Options content=sameorigin>
+<meta name=referrer content=no-referrer><style>.sf-hidden{display:none!important}</style><meta http-equiv=content-security-policy content=&quot;default-src 'none'; font-src 'self' data:; img-src 'self' data:; style-src 'unsafe-inline'; media-src 'self' data:; script-src 'unsafe-inline' data:; object-src 'self' data:; frame-src 'self' data:; form-action 'none'; base-uri 'none';&quot;></head>
+<frameset cols=220,* style=border:none>
+ <frame id=MerchantLeftPage name=MerchantLeftPage src=&quot;data:text/html,<!DOCTYPE html PUBLIC &amp;quot;-//W3C//DTD XHTML 1.0 Transitional//EN&amp;quot; &amp;quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&amp;quot;> <html xmlns=http://www.w3.org/1999/xhtml><meta charset=utf-8>
+<title>
+ MMS Left Frame
+</title>
+<style>/*! jQuery UI - v1.12.1 - 2016-09-14
+* http://jqueryui.com
+* Includes: core.css, accordion.css, autocomplete.css, menu.css, button.css, controlgroup.css, checkboxradio.css, datepicker.css, dialog.css, draggable.css, resizable.css, progressbar.css, selectable.css, selectmenu.css, slider.css, sortable.css, spinner.css, tabs.css, tooltip.css, theme.css
+* To view and modify this theme, visit http://jqueryui.com/themeroller/?ffDefault=Verdana%252CArial%252Csans-serif&amp;amp;fwDefault=normal&amp;amp;fsDefault=8pt&amp;amp;cornerRadius=0&amp;amp;bgColorHeader=6699cc&amp;amp;bgTextureHeader=flat&amp;amp;bgImgOpacityHeader=100&amp;amp;borderColorHeader=6699cc&amp;amp;fcHeader=ffffff&amp;amp;iconColorHeader=ffffff&amp;amp;bgColorContent=ffffe0&amp;amp;bgTextureContent=flat&amp;amp;bgImgOpacityContent=100&amp;amp;borderColorContent=6699cc&amp;amp;fcContent=000000&amp;amp;iconColorContent=000000&amp;amp;bgColorDefault=dedbd6&amp;amp;bgTextureDefault=flat&amp;amp;bgImgOpacityDefault=100&amp;amp;borderColorDefault=000000&amp;amp;fcDefault=000000&amp;amp;iconColorDefault=000000&amp;amp;bgColorHover=cccccc&amp;amp;bgTextureHover=flat&amp;amp;bgImgOpacityHover=100&amp;amp;borderColorHover=000000&amp;amp;fcHover=000000&amp;amp;iconColorHover=000000&amp;amp;bgColorActive=ffffe0&amp;amp;bgTextureActive=flat&amp;amp;bgImgOpacityActive=100&amp;amp;borderColorActive=6699cc&amp;amp;fcActive=000000&amp;amp;iconColorActive=000000&amp;amp;bgColorHighlight=ffffe0&amp;amp;bgTextureHighlight=flat&amp;amp;bgImgOpacityHighlight=100&amp;amp;borderColorHighlight=6699cc&amp;amp;fcHighlight=000000&amp;amp;iconColorHighlight=6699cc&amp;amp;bgColorError=ffffe0&amp;amp;bgTextureError=flat&amp;amp;bgImgOpacityError=100&amp;amp;borderColorError=ff0000&amp;amp;fcError=ff0000&amp;amp;iconColorError=ff0000&amp;amp;bgColorOverlay=aaaaaa&amp;amp;bgTextureOverlay=flat&amp;amp;bgImgOpacityOverlay=0&amp;amp;opacityOverlay=30&amp;amp;bgColorShadow=aaaaaa&amp;amp;bgTextureShadow=flat&amp;amp;bgImgOpacityShadow=0&amp;amp;opacityShadow=30&amp;amp;thicknessShadow=8px&amp;amp;offsetTopShadow=-8px&amp;amp;offsetLeftShadow=-8px&amp;amp;cornerRadiusShadow=8px
+* Copyright jQuery Foundation and other contributors; Licensed MIT */input.ui-button::-moz-focus-inner,button.ui-button::-moz-focus-inner{border:0;padding:0}</style>
+<meta http-equiv=XFrame-Options content=sameorigin><style>html,body,div,span,a,img,ul,li,form{margin:0;padding:0;border:0;outline:0;font-size:100%25;vertical-align:baseline;background:transparent}ul{list-style:none}:focus{outline:0}html{-moz-box-sizing:border-box;-webkit-box-sizing:border-box;box-sizing:border-box}*,*:before,*:after{-moz-box-sizing:inherit;-webkit-box-sizing:inherit;box-sizing:inherit}body{line-height:1;font:normal 8pt Verdana,&amp;quot;Microsoft Sans Serif&amp;quot;,Arial,Sans-Serif}input{height:24px}select{min-height:24px}input[type=text],select{border:solid 1px %23ddd;margin:0;padding:2px;width:100%25}.PrimeTreeview img{vertical-align:middle!important}.left-frame{color:%23fff;background-color:%236699cc}div.search-box{padding:4px}div.search-box select{margin-bottom:4px}div.search-box %23ctlSearch_update{margin-right:55px}div.search-box div.other-search-options{clear:both;margin-top:4px}div.search-box div.other-search-options a{color:%23fff;text-decoration:none;font-size:1.2em}div.search-box a.find{position:absolute;right:4px;width:50px;height:24px;border-top:solid 1px %23BBB;border-right:solid 1px %23BBB;border-bottom:solid 1px %23999;border-left:solid 1px %23BBB;cursor:pointer;color:%23000;filter:progid:DXImageTransform.Microsoft.Gradient(GradientType=0, StartColorStr='%23F5F5F5', EndColorStr='%23D9D9D9');background:white linear-gradient(%23F5F5F5,%23D9D9D9);text-align:center;text-decoration:none;padding:3px 0}div.search-box a.find:hover{filter:progid:DXImageTransform.Microsoft.Gradient(GradientType=0, StartColorStr='%23EFEFEF', EndColorStr='%23CFCFCF');background:white linear-gradient(%23EFEFEF,%23CFCFCF)}div.other-search-options ul li a{background-repeat:no-repeat;background-position:center left;padding-left:19px}div.other-search-options ul li a:hover{font-weight:bold}div.other-search-options ul li a{background-image:url(data:image/gif;base64,R0lGODlhDQAMAJEAAAAAAP///39/f////yH5BAEAAAMALAAAAAANAAwAAAIX3ISZdurSnkwhTFUvtTpfP4HaE03MZRQAOw==)}/*!
+ * jQuery UI CSS Framework 1.11.2
+ * http://jqueryui.com
+ *
+ * Copyright 2014 jQuery Foundation and other contributors
+ * Released under the MIT license.
+ * http://jquery.org/license
+ *
+ * http://api.jqueryui.com/category/theming/
+ *
+ * To view and modify this theme, visit http://jqueryui.com/themeroller/?ffDefault=Trebuchet%2520MS%252CTahoma%252CVerdana%252CArial%252Csans-serif&amp;amp;fwDefault=bold&amp;amp;fsDefault=1.1em&amp;amp;cornerRadius=4px&amp;amp;bgColorHeader=f6a828&amp;amp;bgTextureHeader=gloss_wave&amp;amp;bgImgOpacityHeader=35&amp;amp;borderColorHeader=e78f08&amp;amp;fcHeader=ffffff&amp;amp;iconColorHeader=ffffff&amp;amp;bgColorContent=eeeeee&amp;amp;bgTextureContent=highlight_soft&amp;amp;bgImgOpacityContent=100&amp;amp;borderColorContent=dddddd&amp;amp;fcContent=333333&amp;amp;iconColorContent=222222&amp;amp;bgColorDefault=f6f6f6&amp;amp;bgTextureDefault=glass&amp;amp;bgImgOpacityDefault=100&amp;amp;borderColorDefault=cccccc&amp;amp;fcDefault=1c94c4&amp;amp;iconColorDefault=ef8c08&amp;amp;bgColorHover=fdf5ce&amp;amp;bgTextureHover=glass&amp;amp;bgImgOpacityHover=100&amp;amp;borderColorHover=fbcb09&amp;amp;fcHover=c77405&amp;amp;iconColorHover=ef8c08&amp;amp;bgColorActive=ffffff&amp;amp;bgTextureActive=glass&amp;amp;bgImgOpacityActive=65&amp;amp;borderColorActive=fbd850&amp;amp;fcActive=eb8f00&amp;amp;iconColorActive=ef8c08&amp;amp;bgColorHighlight=ffe45c&amp;amp;bgTextureHighlight=highlight_soft&amp;amp;bgImgOpacityHighlight=75&amp;amp;borderColorHighlight=fed22f&amp;amp;fcHighlight=363636&amp;amp;iconColorHighlight=228ef1&amp;amp;bgColorError=b81900&amp;amp;bgTextureError=diagonals_thick&amp;amp;bgImgOpacityError=18&amp;amp;borderColorError=cd0a0a&amp;amp;fcError=ffffff&amp;amp;iconColorError=ffd27a&amp;amp;bgColorOverlay=666666&amp;amp;bgTextureOverlay=diagonals_thick&amp;amp;bgImgOpacityOverlay=20&amp;amp;opacityOverlay=50&amp;amp;bgColorShadow=000000&amp;amp;bgTextureShadow=flat&amp;amp;bgImgOpacityShadow=10&amp;amp;opacityShadow=20&amp;amp;thicknessShadow=5px&amp;amp;offsetTopShadow=-5px&amp;amp;offsetLeftShadow=-5px&amp;amp;cornerRadiusShadow=5px
+ */.treeChildNode{font-size:10pt;color:White;font-family:Verdana,&amp;quot;Microsoft Sans Serif&amp;quot;,Arial,Sans-Serif}</style>
+<style>%23T_PrimeTreeview{overflow:visible!important}</style>
+<meta name=referrer content=no-referrer><style>.sf-hidden{display:none!important}</style><meta http-equiv=content-security-policy content=&amp;quot;default-src 'none'; font-src 'self' data:; img-src 'self' data:; style-src 'unsafe-inline'; media-src 'self' data:; script-src 'unsafe-inline' data:; object-src 'self' data:; frame-src 'self' data:; form-action 'none'; base-uri 'none';&amp;quot;></head>
+<body class=left-frame>
+ <form name=frmLeftForm method=post action=&amp;quot;./MMSLeftFrame.aspx?qs=f8_IHFm3VFnxDz_LcI8VyfLP4U0x3at-z8ozpE5cL4ykB-dWly-fuCg02j0IuDGW&amp;quot; id=frmLeftForm autocomplete=off>
+<div>
+</div>
+ 
+<style class=sf-hidden><!----></style>
+<div>
+ 
+</div>
+ 
+ 
+<div class=search-box>
+ <select name=ctlSearch$ddlSearchOptions id=ctlSearch_ddlSearchOptions>
+	<option value=F_NUMBERX>Account</option>
+	<option selected value=M_NUMBERX>Location</option>
+
+</select><br>
+ <a id=ctlSearch_btnFind tabindex=2 class=find href=javascript:void(0)>Find</a>
+ <div id=ctlSearch_update>
+ 
+ <input name=ctlSearch$txtfind type=text value=001000190122 maxlength=25 id=ctlSearch_txtfind accesskey=4 tabindex=1>
+ 
+</div>
+ <div class=other-search-options>
+ <ul>
+ <li><a id=ctlSearch_btnAdvSearch tabindex=3 href=http://10.172.10.104/PRIME4/WebApplications/Merchants/WebForms/MMSAdvanceSearch.aspx target=MerchantMainPage>Advanced Search</a></li>
+ 
+ <li></li>
+ </ul>
+ </div>
+</div>
+ <hr class=clear>
+ 
+ <span style=display:none></span>
+<style class=sf-hidden><!----></style>
+<div title id=T_PrimeTreeview tabindex=0 clr2=true class=PrimeTreeview style=overflow:auto;color:Silver;cursor:pointer;cursor:Hand><nobr><div align=left id=M_PrimeTreeview><div id=PrimeTreeview_1><span igl=1><img style=vertical-align:middle src=&amp;quot;data:image/gif;base64,R0lGODlhEwAUAIcAAAAAAHt7e4SEhP8A/////////////////////////////////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAMAAAMALAAAAAATABQAAAhRAAcIHEiwoMGDCBMqXMiwocOHEAcEEDCxIkWFAgho3EhAgMIAGwFsDIAx5EaPCUECWLmSAMmXEglm1ChSI0qEIGmOLMnR5keKQCtGHEq0KMKAADs=&amp;quot; imgtype=exp></span><img igimg=1 align=absmiddle src=&amp;quot;data:image/gif;base64,R0lGODlhEAAQAPcAAAAAAIAAAACAAICAAAAAgIAAgACAgMDAwMDcwKbK8EAgAGAgAIAgAKAgAMAgAOAgAABAACBAAEBAAGBAAIBAAKBAAMBAAOBAAABgACBgAEBgAGBgAIBgAKBgAMBgAOBgAACAACCAAECAAGCAAICAAKCAAMCAAOCAAACgACCgAECgAGCgAICgAKCgAMCgAOCgAADAACDAAEDAAGDAAIDAAKDAAMDAAODAAADgACDgAEDgAGDgAIDgAKDgAMDgAODgAAAAQCAAQEAAQGAAQIAAQKAAQMAAQOAAQAAgQCAgQEAgQGAgQIAgQKAgQMAgQOAgQABAQCBAQEBAQGBAQIBAQKBAQMBAQOBAQABgQCBgQEBgQGBgQIBgQKBgQMBgQOBgQACAQCCAQECAQGCAQICAQKCAQMCAQOCAQACgQCCgQECgQGCgQICgQKCgQMCgQOCgQADAQCDAQEDAQGDAQIDAQKDAQMDAQODAQADgQCDgQEDgQGDgQIDgQKDgQMDgQODgQAAAgCAAgEAAgGAAgIAAgKAAgMAAgOAAgAAggCAggEAggGAggIAggKAggMAggOAggABAgCBAgEBAgGBAgIBAgKBAgMBAgOBAgABggCBggEBggGBggIBggKBggMBggOBggACAgCCAgECAgGCAgICAgKCAgMCAgOCAgACggCCggECggGCggICggKCggMCggOCggADAgCDAgEDAgGDAgIDAgKDAgMDAgODAgADggCDggEDggGDggIDggKDggMDggODggAAAwCAAwEAAwGAAwIAAwKAAwMAAwOAAwAAgwCAgwEAgwGAgwIAgwKAgwMAgwOAgwABAwCBAwEBAwGBAwIBAwKBAwMBAwOBAwABgwCBgwEBgwGBgwIBgwKBgwMBgwOBgwACAwCCAwECAwGCAwICAwKCAwMCAwOCAwACgwCCgwECgwGCgwICgwKCgwMCgwOCgwADAwCDAwEDAwGDAwIDAwKDAwP/78KCgpICAgP8AAAD/AP//AAAA//8A/wD//////yH5BAEAAPoALAAAAAAQABAAAAiTAPUJHEiwYEEMCgAoSCgBhkF9GhRomJBwAwQFDgnCmKABwAaPADgqOOhx4QYFECQkLIgCpQQAADbd2yTJIIaJ9/5t+vcugbuMAzHA3PKvaFFXggrCCDlBktFNnjAY9LhBitF/k4AShACgaIJVkqQ8FKjFqDupY2Fg6WTrny0AaSGhwgNDQ1a0BYHx21sQwti/AgMCADs=&amp;quot;><span style=width:4px>&amp;amp;nbsp;</span><span igtxt=1 class=treeChildNode>Merchants</span></div><div id=M_PrimeTreeview_1 style=display:none></div></div></nobr><input type=text id=PrimeTreeview_tb style=overflow:hidden;position:absolute;left:0px;top:0px;cursor:text;border:indent;border-width:1;display:none value></div>
+ 
+</form>
+&quot; frameborder=0 scrolling=auto sandbox=&quot;allow-popups allow-top-navigation-by-user-activation&quot;>
+ <frame id=MerchantMainPage marginheight=5 marginwidth=10 name=MerchantMainPage src=&quot;data:text/html,<!DOCTYPE html PUBLIC &amp;quot;-//W3C//DTD XHTML 1.0 Transitional//EN&amp;quot; &amp;quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&amp;quot;> <html xmlns=http://www.w3.org/1999/xhtml><head id=ctl00_Head1><meta charset=utf-8><title>
+ Transaction Management
+</title>
+<style>/*! jQuery UI - v1.12.1 - 2016-09-14
+* http://jqueryui.com
+* Includes: core.css, accordion.css, autocomplete.css, menu.css, button.css, controlgroup.css, checkboxradio.css, datepicker.css, dialog.css, draggable.css, resizable.css, progressbar.css, selectable.css, selectmenu.css, slider.css, sortable.css, spinner.css, tabs.css, tooltip.css, theme.css
+* To view and modify this theme, visit http://jqueryui.com/themeroller/?ffDefault=Verdana%252CArial%252Csans-serif&amp;amp;fwDefault=normal&amp;amp;fsDefault=8pt&amp;amp;cornerRadius=0&amp;amp;bgColorHeader=6699cc&amp;amp;bgTextureHeader=flat&amp;amp;bgImgOpacityHeader=100&amp;amp;borderColorHeader=6699cc&amp;amp;fcHeader=ffffff&amp;amp;iconColorHeader=ffffff&amp;amp;bgColorContent=ffffe0&amp;amp;bgTextureContent=flat&amp;amp;bgImgOpacityContent=100&amp;amp;borderColorContent=6699cc&amp;amp;fcContent=000000&amp;amp;iconColorContent=000000&amp;amp;bgColorDefault=dedbd6&amp;amp;bgTextureDefault=flat&amp;amp;bgImgOpacityDefault=100&amp;amp;borderColorDefault=000000&amp;amp;fcDefault=000000&amp;amp;iconColorDefault=000000&amp;amp;bgColorHover=cccccc&amp;amp;bgTextureHover=flat&amp;amp;bgImgOpacityHover=100&amp;amp;borderColorHover=000000&amp;amp;fcHover=000000&amp;amp;iconColorHover=000000&amp;amp;bgColorActive=ffffe0&amp;amp;bgTextureActive=flat&amp;amp;bgImgOpacityActive=100&amp;amp;borderColorActive=6699cc&amp;amp;fcActive=000000&amp;amp;iconColorActive=000000&amp;amp;bgColorHighlight=ffffe0&amp;amp;bgTextureHighlight=flat&amp;amp;bgImgOpacityHighlight=100&amp;amp;borderColorHighlight=6699cc&amp;amp;fcHighlight=000000&amp;amp;iconColorHighlight=6699cc&amp;amp;bgColorError=ffffe0&amp;amp;bgTextureError=flat&amp;amp;bgImgOpacityError=100&amp;amp;borderColorError=ff0000&amp;amp;fcError=ff0000&amp;amp;iconColorError=ff0000&amp;amp;bgColorOverlay=aaaaaa&amp;amp;bgTextureOverlay=flat&amp;amp;bgImgOpacityOverlay=0&amp;amp;opacityOverlay=30&amp;amp;bgColorShadow=aaaaaa&amp;amp;bgTextureShadow=flat&amp;amp;bgImgOpacityShadow=0&amp;amp;opacityShadow=30&amp;amp;thicknessShadow=8px&amp;amp;offsetTopShadow=-8px&amp;amp;offsetLeftShadow=-8px&amp;amp;cornerRadiusShadow=8px
+* Copyright jQuery Foundation and other contributors; Licensed MIT */input.ui-button::-moz-focus-inner,button.ui-button::-moz-focus-inner{border:0;padding:0}</style>
+<meta http-equiv=XFrame-Options content=sameorigin><style>html,body,div,span,iframe,h1,form,table,tbody,tr,td{margin:0;padding:0;border:0;outline:0;font-size:100%25;vertical-align:baseline;background:transparent}:focus{outline:0}table{border-collapse:collapse;border-spacing:0}html{-moz-box-sizing:border-box;-webkit-box-sizing:border-box;box-sizing:border-box}*,*:before,*:after{-moz-box-sizing:inherit;-webkit-box-sizing:inherit;box-sizing:inherit}body{line-height:1;color:black;background-color:%23ffffe0;font:normal 8pt Verdana,&amp;quot;Microsoft Sans Serif&amp;quot;,Arial,Sans-Serif}input[type=submit],input[type=button]{border-top:solid 1px %23BBB;border-right:solid 1px %23BBB;border-bottom:solid 1px %23999;border-left:solid 1px %23BBB;cursor:pointer;color:%23333;filter:progid:DXImageTransform.Microsoft.Gradient(GradientType=0, StartColorStr='%23F5F5F5', EndColorStr='%23D9D9D9');background:white linear-gradient(%23F5F5F5,%23D9D9D9);text-align:center;text-decoration:none;margin:0 3px;padding:0 5px;height:24px;width:130px;white-space:normal}input[type=submit]:hover,input[type=button]:hover{filter:progid:DXImageTransform.Microsoft.Gradient(GradientType=0, StartColorStr='%23EFEFEF', EndColorStr='%23CFCFCF');background:white linear-gradient(%23EFEFEF,%23CFCFCF)}input[type=button]:disabled,input[type=submit]:disabled{color:%23808080;cursor:default}.box{min-width:960px}.box.max{max-width:1200px}.box-content{margin:12px 154px 12px 12px;min-width:840px}.full-width{width:100%25}table.grid{margin:0;border:0;border-radius:2px;font-size:12px;line-height:18px}table.grid tr.grid-header td{height:24px;padding:5px 9px 6px 9px;color:%23000;text-align:left;font-weight:normal;line-height:18px;vertical-align:top;border:1px solid %23CCC;background-color:%23EEEEDD;background-image:none,linear-gradient(to bottom,rgba(238,238,221,0)0,rgba(198,198,181,0.25) 100%25)}table.grid tr{height:30px}table.grid tr td{border:1px solid %23CCC;padding:5px 9px 6px 9px;vertical-align:top;text-align:left}table.grid tr:not(.grid-header):nth-child(odd) td{background-color:%23fff}table.grid tr:not(.grid-header):nth-child(even) td{background-color:%23F4F4F4}table.grid tr:not(.suppress-hover):not(.grid-header):not(.grid-pager):hover td{background-color:%23DDA}.page-header{background-color:%23564b99;color:silver;padding:6px 12px;line-height:22px;min-height:55px;width:100%25}.page-header h1{color:%23FFFFFF;font-size:18px;padding:0;margin:0}.page-header span{font-weight:bold}div.buttons-wrapper{margin:20px 0;text-align:center}div.buttons-wrapper input{margin-bottom:5px}/*!
+ * jQuery UI CSS Framework 1.11.2
+ * http://jqueryui.com
+ *
+ * Copyright 2014 jQuery Foundation and other contributors
+ * Released under the MIT license.
+ * http://jquery.org/license
+ *
+ * http://api.jqueryui.com/category/theming/
+ *
+ * To view and modify this theme, visit http://jqueryui.com/themeroller/?ffDefault=Trebuchet%2520MS%252CTahoma%252CVerdana%252CArial%252Csans-serif&amp;amp;fwDefault=bold&amp;amp;fsDefault=1.1em&amp;amp;cornerRadius=4px&amp;amp;bgColorHeader=f6a828&amp;amp;bgTextureHeader=gloss_wave&amp;amp;bgImgOpacityHeader=35&amp;amp;borderColorHeader=e78f08&amp;amp;fcHeader=ffffff&amp;amp;iconColorHeader=ffffff&amp;amp;bgColorContent=eeeeee&amp;amp;bgTextureContent=highlight_soft&amp;amp;bgImgOpacityContent=100&amp;amp;borderColorContent=dddddd&amp;amp;fcContent=333333&amp;amp;iconColorContent=222222&amp;amp;bgColorDefault=f6f6f6&amp;amp;bgTextureDefault=glass&amp;amp;bgImgOpacityDefault=100&amp;amp;borderColorDefault=cccccc&amp;amp;fcDefault=1c94c4&amp;amp;iconColorDefault=ef8c08&amp;amp;bgColorHover=fdf5ce&amp;amp;bgTextureHover=glass&amp;amp;bgImgOpacityHover=100&amp;amp;borderColorHover=fbcb09&amp;amp;fcHover=c77405&amp;amp;iconColorHover=ef8c08&amp;amp;bgColorActive=ffffff&amp;amp;bgTextureActive=glass&amp;amp;bgImgOpacityActive=65&amp;amp;borderColorActive=fbd850&amp;amp;fcActive=eb8f00&amp;amp;iconColorActive=ef8c08&amp;amp;bgColorHighlight=ffe45c&amp;amp;bgTextureHighlight=highlight_soft&amp;amp;bgImgOpacityHighlight=75&amp;amp;borderColorHighlight=fed22f&amp;amp;fcHighlight=363636&amp;amp;iconColorHighlight=228ef1&amp;amp;bgColorError=b81900&amp;amp;bgTextureError=diagonals_thick&amp;amp;bgImgOpacityError=18&amp;amp;borderColorError=cd0a0a&amp;amp;fcError=ffffff&amp;amp;iconColorError=ffd27a&amp;amp;bgColorOverlay=666666&amp;amp;bgTextureOverlay=diagonals_thick&amp;amp;bgImgOpacityOverlay=20&amp;amp;opacityOverlay=50&amp;amp;bgColorShadow=000000&amp;amp;bgTextureShadow=flat&amp;amp;bgImgOpacityShadow=10&amp;amp;opacityShadow=20&amp;amp;thicknessShadow=5px&amp;amp;offsetTopShadow=-5px&amp;amp;offsetLeftShadow=-5px&amp;amp;cornerRadiusShadow=5px
+ */div.grid-layout{display:table;table-layout:fixed;width:100%25;border-collapse:collapse}div.grid-layout>div{display:table-cell;padding:0 6px}div.grid-layout>div:first-child{padding-left:0}div.grid-layout>div:last-child{padding-right:0}</style>
+<meta name=referrer content=no-referrer><meta http-equiv=content-security-policy content=&amp;quot;default-src 'none'; font-src 'self' data:; img-src 'self' data:; style-src 'unsafe-inline'; media-src 'self' data:; script-src 'unsafe-inline' data:; object-src 'self' data:; frame-src 'self' data:; form-action 'none'; base-uri 'none';&amp;quot;></head>
+<body marginwidth=10 marginheight=5>
+ <form name=aspnetForm method=post action=&amp;quot;./TMIssuerDump.aspx?qs=pqF3Ts7dpOz3Ns952zIyqubIrQLWStsWAObrIAVAh9xwbJkKP1EWHPn7truh7qHvvy7HpgaG3krsg4rNLAp8Vg..&amp;quot; id=aspnetForm autocomplete=off>
+<div>
+</div>
+<div>
+ 
+</div>
+ 
+ 
+<div class=page-header>
+ <div class=&amp;quot;grid-layout entity-title&amp;quot;>
+ <div>
+ <h1>
+ Raw Transaction
+ </h1>
+ </div>
+ </div>
+ <div class=&amp;quot;grid-layout entity-attributes&amp;quot;>
+ <div>
+ <span id=ctl00_header_lblEntityNumber1></span>
+ <span id=ctl00_header_txtEntityNumber1></span>
+ </div>
+ <div>
+ <span id=ctl00_header_lblEntityNumber2></span>
+ <span id=ctl00_header_txtEntityNumber2></span>
+ </div>
+ <div>
+ <span id=ctl00_header_lblEntityNumber3></span>
+ <span id=ctl00_header_txtEntityNumber3></span>
+ </div>
+ <div style=text-align:right>
+ <span id=ctl00_header_lblSerno></span>
+ <span id=ctl00_header_txtSerno></span>
+ </div>
+ </div>
+</div>
+ <div class=&amp;quot;box max&amp;quot;>
+ <div class=notification-message id=ctl00_notificationBar>
+</div>
+ 
+ <div id=ctl00_divBox class=&amp;quot;fixed-spacing box-content&amp;quot;>
+ 
+ <table id=tblTrxnDump class=full-width>
+ <tbody><tr valign=top style=height:25px>
+ <td>
+ <span id=ctl00_mainContent_lblFormat class=Infotextboxlabel style=font-weight:bold>Format =p5.3</span>
+ </td>
+ </tr>
+ <tr valign=top style=height:25px>
+ <td valign=top>
+ 
+ <iframe src width=100%25 sandbox=&amp;quot;allow-popups allow-top-navigation-by-user-activation&amp;quot; srcdoc=&amp;quot;<!DOCTYPE html PUBLIC &amp;amp;quot;-//W3C//DTD XHTML 1.0 Transitional//EN&amp;amp;quot; &amp;amp;quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&amp;amp;quot;> <html xmlns=http://www.w3.org/1999/xhtml><meta charset=utf-8>
+<title></title>
+<style>/*! jQuery UI - v1.12.1 - 2016-09-14
+* http://jqueryui.com
+* Includes: core.css, accordion.css, autocomplete.css, menu.css, button.css, controlgroup.css, checkboxradio.css, datepicker.css, dialog.css, draggable.css, resizable.css, progressbar.css, selectable.css, selectmenu.css, slider.css, sortable.css, spinner.css, tabs.css, tooltip.css, theme.css
+* To view and modify this theme, visit http://jqueryui.com/themeroller/?ffDefault=Verdana%252CArial%252Csans-serif&amp;amp;amp;fwDefault=normal&amp;amp;amp;fsDefault=8pt&amp;amp;amp;cornerRadius=0&amp;amp;amp;bgColorHeader=6699cc&amp;amp;amp;bgTextureHeader=flat&amp;amp;amp;bgImgOpacityHeader=100&amp;amp;amp;borderColorHeader=6699cc&amp;amp;amp;fcHeader=ffffff&amp;amp;amp;iconColorHeader=ffffff&amp;amp;amp;bgColorContent=ffffe0&amp;amp;amp;bgTextureContent=flat&amp;amp;amp;bgImgOpacityContent=100&amp;amp;amp;borderColorContent=6699cc&amp;amp;amp;fcContent=000000&amp;amp;amp;iconColorContent=000000&amp;amp;amp;bgColorDefault=dedbd6&amp;amp;amp;bgTextureDefault=flat&amp;amp;amp;bgImgOpacityDefault=100&amp;amp;amp;borderColorDefault=000000&amp;amp;amp;fcDefault=000000&amp;amp;amp;iconColorDefault=000000&amp;amp;amp;bgColorHover=cccccc&amp;amp;amp;bgTextureHover=flat&amp;amp;amp;bgImgOpacityHover=100&amp;amp;amp;borderColorHover=000000&amp;amp;amp;fcHover=000000&amp;amp;amp;iconColorHover=000000&amp;amp;amp;bgColorActive=ffffe0&amp;amp;amp;bgTextureActive=flat&amp;amp;amp;bgImgOpacityActive=100&amp;amp;amp;borderColorActive=6699cc&amp;amp;amp;fcActive=000000&amp;amp;amp;iconColorActive=000000&amp;amp;amp;bgColorHighlight=ffffe0&amp;amp;amp;bgTextureHighlight=flat&amp;amp;amp;bgImgOpacityHighlight=100&amp;amp;amp;borderColorHighlight=6699cc&amp;amp;amp;fcHighlight=000000&amp;amp;amp;iconColorHighlight=6699cc&amp;amp;amp;bgColorError=ffffe0&amp;amp;amp;bgTextureError=flat&amp;amp;amp;bgImgOpacityError=100&amp;amp;amp;borderColorError=ff0000&amp;amp;amp;fcError=ff0000&amp;amp;amp;iconColorError=ff0000&amp;amp;amp;bgColorOverlay=aaaaaa&amp;amp;amp;bgTextureOverlay=flat&amp;amp;amp;bgImgOpacityOverlay=0&amp;amp;amp;opacityOverlay=30&amp;amp;amp;bgColorShadow=aaaaaa&amp;amp;amp;bgTextureShadow=flat&amp;amp;amp;bgImgOpacityShadow=0&amp;amp;amp;opacityShadow=30&amp;amp;amp;thicknessShadow=8px&amp;amp;amp;offsetTopShadow=-8px&amp;amp;amp;offsetLeftShadow=-8px&amp;amp;amp;cornerRadiusShadow=8px
+* Copyright jQuery Foundation and other contributors; Licensed MIT */input.ui-button::-moz-focus-inner,button.ui-button::-moz-focus-inner{border:0;padding:0}</style>
+<meta http-equiv=XFrame-Options content=sameorigin>
+<meta name=referrer content=no-referrer><meta http-equiv=content-security-policy content=&amp;amp;quot;default-src 'none'; font-src 'self' data:; img-src 'self' data:; style-src 'unsafe-inline'; media-src 'self' data:; script-src 'unsafe-inline' data:; object-src 'self' data:; frame-src 'self' data:; form-action 'none'; base-uri 'none';&amp;amp;quot;></head>
+<body>
+ <form name=mainForm method=post action=&amp;amp;quot;./TMIssuerDumpRuler.aspx?qs=1KrtYMfFbASsHfErHrFiUyDC2WHHlzUc9FBA0sJ_q2lkJUoDnVFifmCPGHVduEk749XVnlU7BhQZM7EZqQBlCkIkcqmUTG5GHerIUa2Pj8PtK5bMJ3FSqYLtdifSXTNd7b3vLZ38XIfhsy7KHkejZQ..&amp;amp;quot; id=mainForm autocomplete=off>
+<div>
+</div>
+<div>
+ 
+</div>
+ <span id=lblDump style='font-family:&amp;amp;quot;Courier New&amp;amp;quot;;font-size:12px'>&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;5&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;10&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;15&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;20&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;25&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;30&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;35&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;40&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;45&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;50&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;55&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;60&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;65&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;70&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;75&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;80&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;85&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;90&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;95&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;100&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;105&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;110&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;115&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;120&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;125&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;130&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;135&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;140&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;145&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;150&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;155&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;160&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;165&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;170&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;175&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;180&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;185&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;190&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;195&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;200&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;205&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;210&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;215&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;220&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;225&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;230&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;235&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;240&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;245&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;250&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;255&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;260&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;265&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;270&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;275&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;280&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;285&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;290&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;295&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;300&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;305&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;310&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;315&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;320&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;325&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;330&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;335&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;340&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;345&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;350&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;355&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;360&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;365&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;370&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;375&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;380&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;385&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;390&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;395&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;400&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;405&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;410&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;415&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;420&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;425&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;430&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;435&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;440&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;445&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;450&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;455&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;460&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;465&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;470&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;475&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;480&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;485&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;490&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;495&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;500&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;505&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;510&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;515&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;520&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;525&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;530&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;535&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;540&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;545&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;550&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;555&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;560&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;565&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;570&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;575&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;580&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;585&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;590&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;595&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;600&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;605&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;610&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;615&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;620&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;625&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;630&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;635&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;640&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;645&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;650&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;655&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;660&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;665&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;670&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;675&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;680&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;685&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;690&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;695&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;700&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;705&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;710&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;715&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;720&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;725&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;730&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;735&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;740&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;745&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;750&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;755&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;760&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;765&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;770&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;775&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;780&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;785&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;790&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;795&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;800&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;805&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;810&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;815&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;820&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;825&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;830&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;835&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;840&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;845&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;850&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;855&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;860&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;865&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;870&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;875&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;880&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;885&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;890&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;895&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;900&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;905&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;910&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;915&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;920&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;925&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;930&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;935&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;940&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;945&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;950&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;955&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;960&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;965&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;970&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;975&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;980&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;985&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;990&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;995&amp;amp;amp;nbsp;1000&amp;amp;amp;nbsp;1005&amp;amp;amp;nbsp;1010&amp;amp;amp;nbsp;1015&amp;amp;amp;nbsp;1020&amp;amp;amp;nbsp;1025&amp;amp;amp;nbsp;1030&amp;amp;amp;nbsp;1035&amp;amp;amp;nbsp;1040&amp;amp;amp;nbsp;1045&amp;amp;amp;nbsp;1050&amp;amp;amp;nbsp;1055&amp;amp;amp;nbsp;1060&amp;amp;amp;nbsp;1065&amp;amp;amp;nbsp;1070&amp;amp;amp;nbsp;1075&amp;amp;amp;nbsp;1080&amp;amp;amp;nbsp;1085&amp;amp;amp;nbsp;1090&amp;amp;amp;nbsp;1095&amp;amp;amp;nbsp;1100&amp;amp;amp;nbsp;1105&amp;amp;amp;nbsp;1110&amp;amp;amp;nbsp;1115&amp;amp;amp;nbsp;1120&amp;amp;amp;nbsp;1125&amp;amp;amp;nbsp;1130&amp;amp;amp;nbsp;1135&amp;amp;amp;nbsp;1140&amp;amp;amp;nbsp;1145&amp;amp;amp;nbsp;1150&amp;amp;amp;nbsp;1155&amp;amp;amp;nbsp;1160&amp;amp;amp;nbsp;1165&amp;amp;amp;nbsp;1170&amp;amp;amp;nbsp;1175&amp;amp;amp;nbsp;1180&amp;amp;amp;nbsp;1185&amp;amp;amp;nbsp;1190&amp;amp;amp;nbsp;1195&amp;amp;amp;nbsp;1200&amp;amp;amp;nbsp;1205&amp;amp;amp;nbsp;1210&amp;amp;amp;nbsp;1215&amp;amp;amp;nbsp;1220&amp;amp;amp;nbsp;1225&amp;amp;amp;nbsp;1230&amp;amp;amp;nbsp;1235&amp;amp;amp;nbsp;1240&amp;amp;amp;nbsp;1245&amp;amp;amp;nbsp;1250<br>
+....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|....|<br>
+BH00012609287842001000190122&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;LEGAL8360&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;AE&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;3067000001&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;
+<br>
+ISEI070100928145519I12006145519I130040928I150040928I19003784I22003051I2500200I3900200I43040LEGAL8360&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;AE&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;AEI520011I60012041011000000
+<br>
+TXEO015204720001000013&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;000230122609281455190000000000000000081328000000000000148263092825916010171930696150041011000000260928259160505100000000000000000000000000000&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;840&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;784D00000000019&amp;amp;amp;nbsp;00000&amp;amp;amp;nbsp;00000000260928E0F8C87842280983376CB76F6003E3900C3ED6FC4B51F933F0112008004800003A0B8020&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;0&amp;amp;amp;nbsp;10011203A0B802&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;0&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;B3823787808800000601000000000100784000000000000&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;0&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;000&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;226000000000010000000000000000000000&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;000000000000000000000000000000000000000000000000&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;784454899&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;00000454899&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;2662274-1263229&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;00000000000POSISRC&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;30671&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;000000000000000000000000&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;00000000&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;0001263229&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;784&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;N001000190122&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;10171930&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;0&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;UAESNK001000190122&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;R&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;&amp;amp;amp;nbsp;10
+<br>
+</span>
+ </form>
+&amp;quot;></iframe>
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <div id=trxnPrintDiv style=&amp;quot;border-right:white thin groove;border-top:white thin groove;overflow:auto;border-left:white thin groove;border-bottom:white thin groove;height:100%25;width:100%25&amp;quot;>
+ <table class=grid cellspacing=0 cellpadding=2 rules=all border=1 id=ctl00_mainContent_RawGrid style=border-style:Solid;width:100%25;border-collapse:collapse>
+ <tbody><tr class=grid-header>
+ <td>Field Name<td>Field Value</td>
+ <tr class=grid-odd>
+ <td>Record Type<td>BH</td>
+ <tr class=grid-alt>
+ <td>Batch Sequence No<td>0001</td>
+ <tr class=grid-odd>
+ <td>Batch Date<td>260928</td>
+ <tr class=grid-alt>
+ <td>Transaction Currency<td>784</td>
+ <tr class=grid-odd>
+ <td>Transaction Decimals<td>2</td>
+ <tr class=grid-alt>
+ <td>Merchant Id<td>001000190122</td>
+ <tr class=grid-odd>
+ <td>Merchant Name<td>LEGAL8360</td>
+ <tr class=grid-alt>
+ <td>Merchant City<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>Acquirer BIN<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Merchant Country<td>AE</td>
+ <tr class=grid-odd>
+ <td>Commission %25<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Commission Amount<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>Merchant Category<td>3067</td>
+ <tr class=grid-alt>
+ <td>Batch Reference Number<td>000001</td>
+ <tr class=grid-odd>
+ <td>Extended Merchant Name<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Record Type<td>TX</td>
+ <tr class=grid-odd>
+ <td>Payment System Indicator<td>E</td>
+ <tr class=grid-alt>
+ <td>Transaction Identifier<td>O</td>
+ <tr class=grid-odd>
+ <td>Transaction Code<td>01</td>
+ <tr class=grid-alt>
+ <td>Card/Token Number<td>5204720001000013</td>
+ <tr class=grid-odd>
+ <td>Card Sequence number<td>000</td>
+ <tr class=grid-alt>
+ <td>Magnetic Track Read<td>2</td>
+ <tr class=grid-odd>
+ <td>Card Expiration Date<td>3012</td>
+ <tr class=grid-alt>
+ <td>Transaction Date<td>260928</td>
+ <tr class=grid-odd>
+ <td>Transaction Time<td>145519</td>
+ <tr class=grid-alt>
+ <td>Tip Amount<td>0000000000</td>
+ <tr class=grid-odd>
+ <td>Transaction Amount<td>000000081328</td>
+ <tr class=grid-alt>
+ <td>Reversed Amount<td>000000000000</td>
+ <tr class=grid-odd>
+ <td>Authorization Code<td>148263</td>
+ <tr class=grid-alt>
+ <td>Voucher Number<td>0928259160</td>
+ <tr class=grid-odd>
+ <td>Terminal Identification<td>10171930</td>
+ <tr class=grid-alt>
+ <td>STAN<td>696150</td>
+ <tr class=grid-odd>
+ <td>Point of Service Data Code<td>041011000000</td>
+ <tr class=grid-alt>
+ <td>Retrieval Reference number<td>260928259160</td>
+ <tr class=grid-odd>
+ <td>POS Terminal Capability<td>5</td>
+ <tr class=grid-alt>
+ <td>POS Entry Mode<td>05</td>
+ <tr class=grid-odd>
+ <td>Authorization Source<td>1</td>
+ <tr class=grid-alt>
+ <td>CashBack Amount<td>000000000000</td>
+ <tr class=grid-odd>
+ <td>PS2000 Transaction Identifier<td>000000000000000</td>
+ <tr class=grid-alt>
+ <td>Authorization Response Code<td>00</td>
+ <tr class=grid-odd>
+ <td>Validation Code<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Authorization Currency Code<td>840</td>
+ <tr class=grid-odd>
+ <td>Authorization Characteristic Indicator<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Market Specific Authorization Data Indicator<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>Banknet Reference Number<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Invoice Number<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>Mail/Telephone Order or Electronic Commerce Indicator<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Exchange Rate<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>Settlement Currency<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Settlement currency decimals<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>Settlement Amount, in Settlement Currency<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Commission %25<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>Commission Amount<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Transaction Currency<td>784</td>
+ <tr class=grid-odd>
+ <td>SMS Indicator<td>D</td>
+ <tr class=grid-alt>
+ <td>VSDC Indicator<td>0</td>
+ <tr class=grid-odd>
+ <td>Batch Number<td>0000000019</td>
+ <tr class=grid-alt>
+ <td>Filler<td>00000</td>
+ <tr class=grid-odd>
+ <td>Address Verification Service(AVS, Response Code)<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Processing Code<td>000000</td>
+ <tr class=grid-odd>
+ <td>Transaction Type<td>00</td>
+ <tr class=grid-alt>
+ <td>Terminal Transaction Date<td>260928</td>
+ <tr class=grid-odd>
+ <td>Terminal Capability Profile<td>E0F8C8</td>
+ <tr class=grid-alt>
+ <td>Terminal Country Code<td>784</td>
+ <tr class=grid-odd>
+ <td>Terminal Serial Number<td>22809833</td>
+ <tr class=grid-alt>
+ <td>Unpredictable Number<td>76CB76F6</td>
+ <tr class=grid-odd>
+ <td>Application Transaction Counter<td>003E</td>
+ <tr class=grid-alt>
+ <td>Application Interchange Profile<td>3900</td>
+ <tr class=grid-odd>
+ <td>Cryptogram<td>C3ED6FC4B51F933F</td>
+ <tr class=grid-alt>
+ <td>Derivation Key Index<td>01</td>
+ <tr class=grid-odd>
+ <td>Cryptogram Version<td>12</td>
+ <tr class=grid-alt>
+ <td>Terminal Verification Results<td>0080048000</td>
+ <tr class=grid-odd>
+ <td>Card Verification Results<td>03A0B802</td>
+ <tr class=grid-alt>
+ <td>Issuer Script 1 Results<td>0</td>
+ <tr class=grid-odd>
+ <td>Card Authentication Results Code<td>0</td>
+ <tr class=grid-alt>
+ <td>CCPS Transaction Indicator<td>1</td>
+ <tr class=grid-odd>
+ <td>Card Authentication Reliability Indicator<td>0</td>
+ <tr class=grid-alt>
+ <td>VISA Discretionary Data<td>011203A0B802</td>
+ <tr class=grid-odd>
+ <td>Issuer Discretionary Data<td>0</td>
+ <tr class=grid-alt>
+ <td>Authorization Response Cryptogram (ARPC)<td>B382378780880000</td>
+ <tr class=grid-odd>
+ <td>ARPC Response Code<td>0601</td>
+ <tr class=grid-alt>
+ <td>Cryptogram Amount<td>000000000100</td>
+ <tr class=grid-odd>
+ <td>Cryptogram Currency Code<td>784</td>
+ <tr class=grid-alt>
+ <td>Cryptogram Casback Amount<td>000000000000</td>
+ <tr class=grid-odd>
+ <td>UCAF Security Level Indicator<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>UCAF data<td>0</td>
+ <tr class=grid-odd>
+ <td>Installment Period<td>000</td>
+ <tr class=grid-alt>
+ <td>Instalment OffSet<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>Text Data<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>VSEC transaction ID (&amp;quot;XID&amp;quot;)<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>Extended Service Code<td>226</td>
+ <tr class=grid-alt>
+ <td>ONLINE Transaction Type<td>000000000010</td>
+ <tr class=grid-odd>
+ <td>Transaction Fee Sign<td>0</td>
+ <tr class=grid-alt>
+ <td>Transaction Fee Amount<td>00000000000</td>
+ <tr class=grid-odd>
+ <td>Installment Plan serno<td>000000000</td>
+ <tr class=grid-alt>
+ <td>Installment Plan Id<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>Installment type<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Installment full amount<td>000000000000</td>
+ <tr class=grid-odd>
+ <td>Installment Interest amount<td>000000000000</td>
+ <tr class=grid-alt>
+ <td>Installment Fee amount<td>000000000000</td>
+ <tr class=grid-odd>
+ <td>Installment Tax amount<td>000000000000</td>
+ <tr class=grid-alt>
+ <td>Installment offset type<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>Originators reason code<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Acquirer ID<td>784454899</td>
+ <tr class=grid-odd>
+ <td>Forwarding Institution ID<td>00000454899</td>
+ <tr class=grid-alt>
+ <td>External Message ID<td>2662274-1263229</td>
+ <tr class=grid-odd>
+ <td>External Message Other<td>0</td>
+ <tr class=grid-alt>
+ <td>Capture ID/Acquirer Serno<td>0000000000</td>
+ <tr class=grid-odd>
+ <td>Originators Name<td>POSISRC</td>
+ <tr class=grid-alt>
+ <td>Transaction Due Date<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>Merchant Category Code<td>3067</td>
+ <tr class=grid-alt>
+ <td>Online Pin Presence<td>1</td>
+ <tr class=grid-odd>
+ <td>Customer VAT Number<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>VAT Amount<td>000000000000</td>
+ <tr class=grid-odd>
+ <td>National Tax Amount<td>000000000000</td>
+ <tr class=grid-alt>
+ <td>Customer Reference ID<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>Invoice Number<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Issuers Anchor Date<td>00000000</td>
+ <tr class=grid-odd>
+ <td>Reference TID<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Postal/ZIP Code<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>Acquirerlog serno<td>0001263229</td>
+ <tr class=grid-alt>
+ <td>Message Reason Code<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>Acquirer Message Type<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Acquirer Transaction Type<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>Correlation Id<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Unconfirmed<td>N</td>
+ <tr class=grid-odd>
+ <td>Card payment system name<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Card payment system product<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>Authorization destination<td>UAESNK</td>
+ <tr class=grid-alt>
+ <td>Merchant Id<td>001000190122</td>
+ <tr class=grid-odd>
+ <td>Extended Installment Plan Id<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>Source Of Funds<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>EDC Flag<td>R</td>
+ <tr class=grid-alt>
+ <td>Assigned ID<td>&amp;amp;nbsp;</td>
+ <tr class=grid-odd>
+ <td>Recurring Plan ID<td>&amp;amp;nbsp;</td>
+ <tr class=grid-alt>
+ <td>PAN Type<td>1</td>
+ <tr class=grid-odd>
+ <td>Record Type<td>IS</td>
+ <tr class=grid-alt>
+ <td>[Transmission date and Time]<td>0928145519</td>
+ <tr class=grid-odd>
+ <td>Transaction time<td>145519</td>
+ <tr class=grid-alt>
+ <td>Transaction date<td>0928</td>
+ <tr class=grid-odd>
+ <td>Settlement date<td>0928</td>
+ <tr class=grid-alt>
+ <td>Merchant Country Code<td>784</td>
+ <tr class=grid-odd>
+ <td>Point of Service Data Code<td>051</td>
+ <tr class=grid-alt>
+ <td>Point of service condition code<td>00</td>
+ <tr class=grid-odd>
+ <td>Response Code<td>00</td>
+ <tr class=grid-alt>
+ <td>Merchant Name<td>LEGAL8360 AE AE</td>
+ <tr class=grid-odd>
+ <td>PERSONAL IDENTIFICATION NUMBER (PIN) DATA<td>1</td>
+ <tr class=grid-alt>
+ <td>ADDITIONAL POS INFORMATION<td>041011000000</td>
+ </tr>
+</table>
+ </div>
+ </td>
+ </tr>
+ <tr valign=top style=height:25px>
+ <td>
+ 
+ </td>
+ </tr>
+ </table>
+ <div class=buttons-wrapper>
+ <input type=submit name=ctl00$mainContent$btnBack value=Back id=ctl00_mainContent_btnBack>
+ <input type=button name=ctl00$mainContent$btnPrintTrxn value=&amp;quot;Print Preview&amp;quot; id=ctl00_mainContent_btnPrintTrxn>
+ </div>
+ 
+ </div>
+ </div>
+ </form>
+&quot; scrolling=auto frameborder=0 sandbox=&quot;allow-popups allow-top-navigation-by-user-activation&quot;>
+ <noframes class=sf-hidden>
+ <body>
+ <p>
+ In order to use this page, your browser must support frames.
+ </p>
+ <p>
+ Download <a href=&quot;http://www.microsoft.com/ie&quot;>Internet Explorer</a>
+ </p>
+ </body>
+ </noframes>
+</frameset>
+"></iframe>
+ </div>
+ 
+ 
+ 
+ <div id=pnlMenu class="nodisplay sf-hidden">
+ 
+</div>
+ 
+ <div id=divShade class="nodisplay sf-hidden">&nbsp;</div>
+ 
+ <div id=btnAlertsPanel><div class="alerts sf-hidden"></div></div>
+ 
+ 
+ 
+ 
+ 
+ 
+</form><div tabindex=-1 role=dialog class="ui-dialog ui-corner-all ui-widget ui-widget-content ui-front ui-draggable" aria-describedby=dialog-confirm aria-labelledby=ui-id-1 style=display:none></div>
