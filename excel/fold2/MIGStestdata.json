@@ -1,0 +1,90 @@
+1. Minimal single purchase (transaction fields at root level)
+
+{
+  "OUTPUT_PATH": "C:\\MIGS\\",
+  "ACQUIRER_ICA": "012345",
+  "TRANSACTION_TYPE": "PURCHASE",
+  "CARD_SCHEME": "VISA",
+  "CARD_NUMBER": "4111111111111111",
+  "AMOUNT": "150.00",
+  "CURRENCY_CODE": "784",
+  "MID": "001000352524",
+  "TID": "80080006",
+  "MCC": "5999",
+  "POS_ENTRY_MODE": "051"
+}
+
+2. Purchase followed by a compact reversal
+
+{
+  "OUTPUT_PATH": "C:\\MIGS\\",
+  "ACQUIRER_ICA": "012345",
+  "BUSINESS_DATE": "2026-10-01",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "CARD_SCHEME": "MASTERCARD",
+      "CARD_NUMBER": "5555555555554444",
+      "AMOUNT": "1,250.50",
+      "CURRENCY_CODE": "784",
+      "MID": "001000352524",
+      "TID": "80080006",
+      "MCC": "5411",
+      "POS_ENTRY_MODE": "051"
+    },
+    { "TRANSACTION_TYPE": "REVERSAL" }
+  ]
+}
+
+3. One-line purchase and reversal
+
+{
+  "OUTPUT_PATH": "C:\\MIGS\\MyFile.txt",
+  "ACQUIRER_ICA": "012345",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE_AND_REVERSAL",
+      "CARD_SCHEME": "VISA",
+      "CARD_NUMBER": "4111111111111111",
+      "AMOUNT": "99.99",
+      "CURRENCY_CODE": "784",
+      "MID": "001000352524",
+      "TID": "80080006",
+      "MCC": "5999",
+      "POS_ENTRY_MODE": "051"
+    }
+  ]
+}
+
+4. Root defaults, mixed schemes, refund, reversal by index, and the MiGS record
+
+{
+  "OUTPUT_PATH": "C:\\MIGS\\",
+  "ACQUIRER_ICA": "012345",
+  "SEED": "run1",
+  "CURRENCY_CODE": "784",
+  "MID": "001000352524",
+  "TID": "80080006",
+  "MCC": "5999",
+  "POS_ENTRY_MODE": "051",
+  "MIGS_MSO_ID": "MSO-0001",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "CARD_SCHEME": "VISA",
+      "CARD_NUMBER": "4111111111111111",
+      "AMOUNT": "500.00",
+      "MIGS_TRANSACTION_NUMBER": "TXN-1001",
+      "MIGS_ORDER_ID": "1001"
+    },
+    {
+      "TRANSACTION_TYPE": "REFUND",
+      "CARD_SCHEME": "MASTERCARD",
+      "CARD_NUMBER": "5555555555554444",
+      "AMOUNT": "75.25",
+      "MIGS_TRANSACTION_NUMBER": "TXN-1002",
+      "MIGS_ORDER_ID": "1002"
+    },
+    { "TRANSACTION_TYPE": "REVERSAL", "REVERSAL_OF": 0 }
+  ]
+}
