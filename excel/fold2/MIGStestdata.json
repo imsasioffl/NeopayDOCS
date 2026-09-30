@@ -1,3 +1,28 @@
+{
+  "OUTPUT_PATH": "C:\\Terra-Agent\\MIGS\\",
+  "ACQUIRER_ICA": "012345",
+  "BUSINESS_DATE": "2026-09-30",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "CARD_SCHEME": "VISA",
+      "CARD_NUMBER": "4198682424200664",
+      "AMOUNT": "1,250.50",
+      "CURRENCY_CODE": "784",
+      "MID": "000008260602",
+      "TID": "20109271",
+      "MCC": "5411",
+      "POS_ENTRY_MODE": "051"
+    },
+    {
+      "TRANSACTION_TYPE": "REVERSAL"
+    }
+  ]
+}
+
+====
+
+
 1. Minimal single purchase (transaction fields at root level)
 
 {
