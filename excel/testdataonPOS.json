@@ -1,0 +1,35 @@
+[
+  {
+    "MID": "001000190122",
+    "TID": "10171930",
+    "MCC": "3067",
+    "SRC_CURRENCY_CODE": "840",
+    "DEST_CURRENCY_CODE": "784",
+    "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+    "BUSINESS_DATE": "2026-09-28",
+    "TRANSACTION_TYPE": "PURCHASE",
+    "PAYMENT_SCHEME": "MASTER",
+    "CARD_NUMBER": "5204720001000013",
+    "AMOUNT": "986.50",
+    "LOCAL_SWITCH": true,
+    "ORIGINATORS_NAME": "POSISRC"
+  },
+  {
+    "TRANSACTION_TYPE": "REVERSAL"
+  },
+  {
+    "MID": "001000190122",
+    "TID": "10171930",
+    "MCC": "3067",
+    "SRC_CURRENCY_CODE": "840",
+    "DEST_CURRENCY_CODE": "784",
+    "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+    "BUSINESS_DATE": "2026-09-28",
+    "TRANSACTION_TYPE": "REFUND",
+    "PAYMENT_SCHEME": "MASTER",
+    "CARD_NUMBER": "5204720001000013",
+    "AMOUNT": "986.50",
+    "LOCAL_SWITCH": true,
+    "ORIGINATORS_NAME": "POSISRC"
+  }
+]
