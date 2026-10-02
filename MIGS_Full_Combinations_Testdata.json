@@ -1,0 +1,55 @@
+{
+  "OUTPUT_PATH": "C:\\Terra-Agent\\MIGS\\\\",
+  "ACQUIRER_ICA": "012345",
+  "BUSINESS_DATE": "2026-09-30",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "CARD_SCHEME": "VISA",
+      "CARD_NUMBER": "4198682424200664",
+      "AMOUNT": "1,250.50",
+      "CURRENCY_CODE": "784",
+      "RRN": "{rrn}",
+      "MID": "000008260602",
+      "TID": "20109271",
+      "STAN": "{stan}",
+      "MCC": "5411",
+      "AUTH_CODE": "{auth}",
+      "POS_ENTRY_MODE": "051"
+    },
+    {
+      "TRANSACTION_TYPE": "REVERSAL"
+    },
+    {
+      "TRANSACTION_TYPE": "REFUND",
+      "CARD_SCHEME": "VISA",
+      "CARD_NUMBER": "4198682424200664",
+      "AMOUNT": "866.34",
+      "CURRENCY_CODE": "784",
+      "RRN": "{rrn}",
+      "MID": "000008180590",
+      "TID": "20100265",
+      "STAN": "{stan}",
+      "MCC": "5814",
+      "AUTH_CODE": "{auth}",
+      "POS_ENTRY_MODE": "812"
+    },
+    {
+      "TRANSACTION_TYPE": "REVERSAL"
+    },
+    {
+      "TRANSACTION_TYPE": "PURCHASE_AND_REVERSAL",
+      "CARD_SCHEME": "VISA",
+      "CARD_NUMBER": "4198682424200664",
+      "AMOUNT": "100.00",
+      "CURRENCY_CODE": "784",
+      "RRN": "{rrn}",
+      "MID": "000008260602",
+      "TID": "20109271",
+      "STAN": "{stan}",
+      "MCC": "5411",
+      "AUTH_CODE": "{auth}",
+      "POS_ENTRY_MODE": "051"
+    }
+  ]
+}
