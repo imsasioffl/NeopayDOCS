@@ -1,0 +1,1609 @@
+POS & ATM — 70 COPY-PASTE JSON TEST DATA SNIPPETS
+Each numbered section is one independent JSON object. Copy ONLY the object into TerrA.
+Replace sample PAN, MID, TID, MCC, amounts, currencies and paths with approved environment data.
+DOMESTIC/INTERNATIONAL here describes intended routing test coverage; actual classification requires issuer/acquirer country validation.
+ATM transaction types are illustrative templates; current supplied POS 5.3 generator does not support ATM.
+Some schemes may not support some ATM/POS scenarios. Validate network eligibility.
+For POS reversals the generator inherits original purchase values; for ATM reversal the format is a proposed template.
+
+==============================================================================
+POS PURCHASE
+==============================================================================
+
+// 1. Domestic POS Purchase - VISA
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "VISA",
+      "CARD_NUMBER": "4111111111111111",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 2. International POS Purchase - VISA
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "VSASNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "VISA",
+      "CARD_NUMBER": "4111111111111111",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 3. Domestic POS Purchase - MASTERCARD
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "MASTERCARD",
+      "CARD_NUMBER": "5555555555554444",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 4. International POS Purchase - MASTERCARD
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "MCCSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "MASTERCARD",
+      "CARD_NUMBER": "5555555555554444",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 5. Domestic POS Purchase - MAESTRO
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "MAESTRO",
+      "CARD_NUMBER": "6759649826438453",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 6. International POS Purchase - MAESTRO
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "MDCSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "MAESTRO",
+      "CARD_NUMBER": "6759649826438453",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 7. Domestic POS Purchase - JCB
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "JCB",
+      "CARD_NUMBER": "3530111333300000",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 8. International POS Purchase - JCB
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "JCBSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "JCB",
+      "CARD_NUMBER": "3530111333300000",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 9. Domestic POS Purchase - CUP
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "CUP",
+      "CARD_NUMBER": "6221260000000000",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 10. International POS Purchase - CUP
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "CUPSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "CUP",
+      "CARD_NUMBER": "6221260000000000",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 11. Domestic POS Purchase - MERCURY
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "MERCURY",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 12. International POS Purchase - MERCURY
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "MERSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "MERCURY",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 13. Domestic POS Purchase - NPCI
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "NPCI",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 14. International POS Purchase - NPCI
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "NPCISN",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "NPCI",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+==============================================================================
+POS REFUND
+==============================================================================
+
+// 15. Domestic POS Refund - VISA
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "REFUND",
+      "PAYMENT_SCHEME": "VISA",
+      "CARD_NUMBER": "4111111111111111",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 16. International POS Refund - VISA
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "VSASNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "REFUND",
+      "PAYMENT_SCHEME": "VISA",
+      "CARD_NUMBER": "4111111111111111",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 17. Domestic POS Refund - MASTERCARD
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "REFUND",
+      "PAYMENT_SCHEME": "MASTERCARD",
+      "CARD_NUMBER": "5555555555554444",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 18. International POS Refund - MASTERCARD
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "MCCSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "REFUND",
+      "PAYMENT_SCHEME": "MASTERCARD",
+      "CARD_NUMBER": "5555555555554444",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 19. Domestic POS Refund - MAESTRO
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "REFUND",
+      "PAYMENT_SCHEME": "MAESTRO",
+      "CARD_NUMBER": "6759649826438453",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 20. International POS Refund - MAESTRO
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "MDCSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "REFUND",
+      "PAYMENT_SCHEME": "MAESTRO",
+      "CARD_NUMBER": "6759649826438453",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 21. Domestic POS Refund - JCB
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "REFUND",
+      "PAYMENT_SCHEME": "JCB",
+      "CARD_NUMBER": "3530111333300000",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 22. International POS Refund - JCB
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "JCBSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "REFUND",
+      "PAYMENT_SCHEME": "JCB",
+      "CARD_NUMBER": "3530111333300000",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 23. Domestic POS Refund - CUP
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "REFUND",
+      "PAYMENT_SCHEME": "CUP",
+      "CARD_NUMBER": "6221260000000000",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 24. International POS Refund - CUP
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "CUPSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "REFUND",
+      "PAYMENT_SCHEME": "CUP",
+      "CARD_NUMBER": "6221260000000000",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 25. Domestic POS Refund - MERCURY
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "REFUND",
+      "PAYMENT_SCHEME": "MERCURY",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 26. International POS Refund - MERCURY
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "MERSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "REFUND",
+      "PAYMENT_SCHEME": "MERCURY",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 27. Domestic POS Refund - NPCI
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "REFUND",
+      "PAYMENT_SCHEME": "NPCI",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 28. International POS Refund - NPCI
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "NPCISN",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "REFUND",
+      "PAYMENT_SCHEME": "NPCI",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+==============================================================================
+POS PURCHASE REVERSAL
+==============================================================================
+
+// 29. Domestic POS Purchase Reversal - VISA
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "VISA",
+      "CARD_NUMBER": "4111111111111111",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "REVERSAL"
+    }
+  ]
+}
+
+// 30. International POS Purchase Reversal - VISA
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "VSASNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "VISA",
+      "CARD_NUMBER": "4111111111111111",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "REVERSAL"
+    }
+  ]
+}
+
+// 31. Domestic POS Purchase Reversal - MASTERCARD
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "MASTERCARD",
+      "CARD_NUMBER": "5555555555554444",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "REVERSAL"
+    }
+  ]
+}
+
+// 32. International POS Purchase Reversal - MASTERCARD
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "MCCSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "MASTERCARD",
+      "CARD_NUMBER": "5555555555554444",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "REVERSAL"
+    }
+  ]
+}
+
+// 33. Domestic POS Purchase Reversal - MAESTRO
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "MAESTRO",
+      "CARD_NUMBER": "6759649826438453",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "REVERSAL"
+    }
+  ]
+}
+
+// 34. International POS Purchase Reversal - MAESTRO
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "MDCSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "MAESTRO",
+      "CARD_NUMBER": "6759649826438453",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "REVERSAL"
+    }
+  ]
+}
+
+// 35. Domestic POS Purchase Reversal - JCB
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "JCB",
+      "CARD_NUMBER": "3530111333300000",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "REVERSAL"
+    }
+  ]
+}
+
+// 36. International POS Purchase Reversal - JCB
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "JCBSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "JCB",
+      "CARD_NUMBER": "3530111333300000",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "REVERSAL"
+    }
+  ]
+}
+
+// 37. Domestic POS Purchase Reversal - CUP
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "CUP",
+      "CARD_NUMBER": "6221260000000000",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "REVERSAL"
+    }
+  ]
+}
+
+// 38. International POS Purchase Reversal - CUP
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "CUPSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "CUP",
+      "CARD_NUMBER": "6221260000000000",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "REVERSAL"
+    }
+  ]
+}
+
+// 39. Domestic POS Purchase Reversal - MERCURY
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "MERCURY",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "REVERSAL"
+    }
+  ]
+}
+
+// 40. International POS Purchase Reversal - MERCURY
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "MERSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "MERCURY",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "REVERSAL"
+    }
+  ]
+}
+
+// 41. Domestic POS Purchase Reversal - NPCI
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": true,
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "NPCI",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "REVERSAL"
+    }
+  ]
+}
+
+// 42. International POS Purchase Reversal - NPCI
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\POSFile\\",
+  "LOCAL_SWITCH": false,
+  "AUTHORIZATION_DESTINATION": "NPCISN",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "PURCHASE",
+      "PAYMENT_SCHEME": "NPCI",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "REVERSAL"
+    }
+  ]
+}
+
+==============================================================================
+ATM WITHDRAWAL
+==============================================================================
+
+// 43. Domestic ATM Withdrawal - VISA
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": true,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "VISA",
+      "CARD_NUMBER": "4111111111111111",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 44. International ATM Withdrawal - VISA
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": false,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "VSASNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "VISA",
+      "CARD_NUMBER": "4111111111111111",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 45. Domestic ATM Withdrawal - MASTERCARD
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": true,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "MASTERCARD",
+      "CARD_NUMBER": "5555555555554444",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 46. International ATM Withdrawal - MASTERCARD
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": false,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "MCCSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "MASTERCARD",
+      "CARD_NUMBER": "5555555555554444",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 47. Domestic ATM Withdrawal - MAESTRO
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": true,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "MAESTRO",
+      "CARD_NUMBER": "6759649826438453",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 48. International ATM Withdrawal - MAESTRO
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": false,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "MDCSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "MAESTRO",
+      "CARD_NUMBER": "6759649826438453",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 49. Domestic ATM Withdrawal - JCB
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": true,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "JCB",
+      "CARD_NUMBER": "3530111333300000",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 50. International ATM Withdrawal - JCB
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": false,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "JCBSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "JCB",
+      "CARD_NUMBER": "3530111333300000",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 51. Domestic ATM Withdrawal - CUP
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": true,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "CUP",
+      "CARD_NUMBER": "6221260000000000",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 52. International ATM Withdrawal - CUP
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": false,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "CUPSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "CUP",
+      "CARD_NUMBER": "6221260000000000",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 53. Domestic ATM Withdrawal - MERCURY
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": true,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "MERCURY",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 54. International ATM Withdrawal - MERCURY
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": false,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "MERSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "MERCURY",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 55. Domestic ATM Withdrawal - NPCI
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": true,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "NPCI",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+// 56. International ATM Withdrawal - NPCI
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": false,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "NPCISN",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "NPCI",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    }
+  ]
+}
+
+==============================================================================
+ATM WITHDRAWAL REVERSAL
+==============================================================================
+
+// 57. Domestic ATM Withdrawal Reversal - VISA
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": true,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "VISA",
+      "CARD_NUMBER": "4111111111111111",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL_REVERSAL"
+    }
+  ]
+}
+
+// 58. International ATM Withdrawal Reversal - VISA
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": false,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "VSASNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "VISA",
+      "CARD_NUMBER": "4111111111111111",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL_REVERSAL"
+    }
+  ]
+}
+
+// 59. Domestic ATM Withdrawal Reversal - MASTERCARD
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": true,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "MASTERCARD",
+      "CARD_NUMBER": "5555555555554444",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL_REVERSAL"
+    }
+  ]
+}
+
+// 60. International ATM Withdrawal Reversal - MASTERCARD
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": false,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "MCCSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "MASTERCARD",
+      "CARD_NUMBER": "5555555555554444",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL_REVERSAL"
+    }
+  ]
+}
+
+// 61. Domestic ATM Withdrawal Reversal - MAESTRO
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": true,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "MAESTRO",
+      "CARD_NUMBER": "6759649826438453",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL_REVERSAL"
+    }
+  ]
+}
+
+// 62. International ATM Withdrawal Reversal - MAESTRO
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": false,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "MDCSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "MAESTRO",
+      "CARD_NUMBER": "6759649826438453",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL_REVERSAL"
+    }
+  ]
+}
+
+// 63. Domestic ATM Withdrawal Reversal - JCB
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": true,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "JCB",
+      "CARD_NUMBER": "3530111333300000",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL_REVERSAL"
+    }
+  ]
+}
+
+// 64. International ATM Withdrawal Reversal - JCB
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": false,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "JCBSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "JCB",
+      "CARD_NUMBER": "3530111333300000",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL_REVERSAL"
+    }
+  ]
+}
+
+// 65. Domestic ATM Withdrawal Reversal - CUP
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": true,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "CUP",
+      "CARD_NUMBER": "6221260000000000",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL_REVERSAL"
+    }
+  ]
+}
+
+// 66. International ATM Withdrawal Reversal - CUP
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": false,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "CUPSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "CUP",
+      "CARD_NUMBER": "6221260000000000",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL_REVERSAL"
+    }
+  ]
+}
+
+// 67. Domestic ATM Withdrawal Reversal - MERCURY
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": true,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "MERCURY",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL_REVERSAL"
+    }
+  ]
+}
+
+// 68. International ATM Withdrawal Reversal - MERCURY
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": false,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "MERSNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "MERCURY",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL_REVERSAL"
+    }
+  ]
+}
+
+// 69. Domestic ATM Withdrawal Reversal - NPCI
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": true,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "UAESNK",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "NPCI",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL_REVERSAL"
+    }
+  ]
+}
+
+// 70. International ATM Withdrawal Reversal - NPCI
+{
+  "MID": "001000190122",
+  "TID": "10171930",
+  "MCC": "3067",
+  "SRC_CURRENCY_CODE": "840",
+  "DEST_CURRENCY_CODE": "784",
+  "CURRENCY_DECIMALS": "2",
+  "OUTPUT_PATH": "C:\\Terra-Agent\\ATMFile\\",
+  "LOCAL_SWITCH": false,
+  "CHANNEL": "ATM",
+  "AUTHORIZATION_DESTINATION": "NPCISN",
+  "TRANSACTIONS": [
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL",
+      "PAYMENT_SCHEME": "NPCI",
+      "CARD_NUMBER": "REPLACE_WITH_TEST_PAN",
+      "AMOUNT": "100.00"
+    },
+    {
+      "TRANSACTION_TYPE": "WITHDRAWAL_REVERSAL"
+    }
+  ]
+}
