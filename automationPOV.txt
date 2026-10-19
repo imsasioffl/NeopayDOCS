@@ -1,0 +1,33 @@
+Hi Team,
+
+From an automation perspective, each scenario may involve both **prerequisite setup and execution of the actual business scenario**. Some functional activities cannot be performed independently because they require an existing merchant configured with the necessary details.
+
+For example, to automate the maintenance of merchant-level details such as location address information and extension fields, we first need to board a merchant with the required configuration. Once the merchant is created, we use that merchant to perform the maintenance activity.
+
+The steps are therefore categorized as follows:
+
+- **Prerequisite – TS_UAT_ACQ_MOB_MM_001:** Merchant boarding with the required configuration, consisting of 310 steps.
+- **Actual Scenario – TS_UAT_ACQ_MOB_MM_033_001:** Maintenance of location address field details, consisting of 180 steps.
+
+Although the prerequisite involves a separate functional flow, it is necessary to establish the data and configuration required to execute the actual scenario successfully.
+
+This approach ensures that the automation covers the complete functional dependency while keeping the prerequisite setup and actual business validation clearly identifiable.
+
+Regards,  
+Sasikumar
+
+
+
+Hi Team,
+
+From an automation perspective, scenarios may include prerequisite setup and the actual business activity.
+
+For example, maintaining merchant-level details such as location address and extension fields requires an existing merchant with the required configuration. Hence, merchant boarding is treated as the prerequisite, and maintenance is the actual scenario.
+
+- **TS_UAT_ACQ_MOB_MM_001:** Merchant boarding – 310 steps (Prerequisite)
+- **TS_UAT_ACQ_MOB_MM_033_001:** Location address maintenance – 180 steps (Actual scenario)
+
+The prerequisite is essential to establish the required data before executing the actual scenario.
+
+Regards,  
+Sasikumar
