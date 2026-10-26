@@ -1,0 +1,8 @@
+
+{
+  "FILE_PATH": "C:\\Terra-Agent\\PJRreports\\",
+  "MID": "001000158160",
+  "FIELDS": "MERCH ID,POST NO,AUTH CD,AMOUNT,REFERENCE NUM,ARN",
+  "KEY_FIELDS": "AUTH CD",
+  "EXPECT_STATUS": "PASS"
+}
