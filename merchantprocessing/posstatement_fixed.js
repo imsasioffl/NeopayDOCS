@@ -1,3 +1,7 @@
+// {   "FILE_PATH": "C:\\Terra-Agent\\PJRreports\\",   "MID": "{{mid}}",   "FIELDS": "MERCH ID,POST NO,AUTH CD,AMOUNT,ARN",   "KEY_FIELDS": "AUTH CD",   "EXPECT_STATUS": "PASS",   "NORMALIZE_SIGN": true}
+
+
+
 (async function (page, reqElement, xpathval, testdata, timeoutsec, expect) {
   const fs = require('fs');
   const path = require('path');
