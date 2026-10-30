@@ -1,7 +1,5 @@
 // {   "FILE_PATH": "C:\\Terra-Agent\\PJRreports\\",   "MID": "{{mid}}",   "FIELDS": "MERCH ID,POST NO,AUTH CD,AMOUNT,ARN",   "KEY_FIELDS": "AUTH CD",   "EXPECT_STATUS": "PASS",   "NORMALIZE_SIGN": true}
 
-
-
 (async function (page, reqElement, xpathval, testdata, timeoutsec, expect) {
   const fs = require('fs');
   const path = require('path');
@@ -10,7 +8,7 @@
   const list = v => Array.isArray(v) ? v.map(x => String(x).trim().toUpperCase()).filter(Boolean) : String(v ?? '').split(',').map(x => x.trim().toUpperCase()).filter(Boolean);
   const enabled = (v, fallback = false) => v === undefined ? fallback : String(v).toLowerCase() === 'true';
   const parseAmount = v => {
-    let s = clean(v).replace(/\s+/g, '').replace(/,/g, '').replace(/\b[A-Za-z]{3}\b/g, '');
+    let s = clean(v).replace(/\b[A-Za-z]{3}\b/g, '').replace(/\s+/g, '').replace(/,/g, '');
     if (/^\(.*\)$/.test(s)) s = '-' + s.slice(1, -1);
     return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s) ? Number(s) : NaN;
   };
@@ -62,7 +60,7 @@
         return extensions.includes(path.extname(full).slice(1).toLowerCase()) ? [full] : [];
       });
     }
-    const files = fs.statSync(target).isDirectory() ? listFiles(target) : [target];
+    const files = (fs.statSync(target).isDirectory() ? listFiles(target) : [target]).sort((a, b) => a.localeCompare(b));
     if (!files.length) throw Error('No matching CSV files: ' + target);
     const mappings = { ...DEFAULT_FIELDS };
     for (const [k, v] of Object.entries(p.FIELD_MAPPING || {})) mappings[k.trim().toUpperCase()] = v;
@@ -111,6 +109,7 @@
     for (const col of filters) if (getApp(col) === undefined || clean(getApp(col)) === '') throw Error('Missing discriminator value: ' + col);
     const missing = needed.filter(col => getApp(col) === undefined || getApp(col) === null || clean(getApp(col)) === '');
     if (missing.length) throw Error('Application mapping/value missing: ' + missing.join(', ') + '. Set FIELD_MAPPING or APP_VALUES.');
+    if (typeof p.MID === 'string' && /\{\{[^{}]+\}\}/.test(p.MID)) throw Error('MID variable was not substituted by Terra Agent: ' + p.MID);
     const mid = identifier(p.MID || getApp('MERCH ID'));
     if (p.MID && identifier(p.MID) !== identifier(getApp('MERCH ID'))) throw Error('Testdata MID differs from PRIME MID');
     const normalizeSign = enabled(p.NORMALIZE_SIGN, true);
