@@ -1,0 +1,745 @@
+<!DOCTYPE html> <html xmlns=http://www.w3.org/1999/xhtml><!--
+ Page saved with SingleFile 
+ url: http://10.172.10.104/PRIME4/TSPrimeRoot/Default.aspx 
+ saved date: Sat Oct 31 2026 19:53:51 GMT+0530 (India Standard Time)
+--><meta charset=utf-8><title>
+ PRIME 4
+</title>
+<style>/*! jQuery UI - v1.12.1 - 2016-09-14
+* http://jqueryui.com
+* Includes: core.css, accordion.css, autocomplete.css, menu.css, button.css, controlgroup.css, checkboxradio.css, datepicker.css, dialog.css, draggable.css, resizable.css, progressbar.css, selectable.css, selectmenu.css, slider.css, sortable.css, spinner.css, tabs.css, tooltip.css, theme.css
+* To view and modify this theme, visit http://jqueryui.com/themeroller/?ffDefault=Verdana%2CArial%2Csans-serif&fwDefault=normal&fsDefault=8pt&cornerRadius=0&bgColorHeader=6699cc&bgTextureHeader=flat&bgImgOpacityHeader=100&borderColorHeader=6699cc&fcHeader=ffffff&iconColorHeader=ffffff&bgColorContent=ffffe0&bgTextureContent=flat&bgImgOpacityContent=100&borderColorContent=6699cc&fcContent=000000&iconColorContent=000000&bgColorDefault=dedbd6&bgTextureDefault=flat&bgImgOpacityDefault=100&borderColorDefault=000000&fcDefault=000000&iconColorDefault=000000&bgColorHover=cccccc&bgTextureHover=flat&bgImgOpacityHover=100&borderColorHover=000000&fcHover=000000&iconColorHover=000000&bgColorActive=ffffe0&bgTextureActive=flat&bgImgOpacityActive=100&borderColorActive=6699cc&fcActive=000000&iconColorActive=000000&bgColorHighlight=ffffe0&bgTextureHighlight=flat&bgImgOpacityHighlight=100&borderColorHighlight=6699cc&fcHighlight=000000&iconColorHighlight=6699cc&bgColorError=ffffe0&bgTextureError=flat&bgImgOpacityError=100&borderColorError=ff0000&fcError=ff0000&iconColorError=ff0000&bgColorOverlay=aaaaaa&bgTextureOverlay=flat&bgImgOpacityOverlay=0&opacityOverlay=30&bgColorShadow=aaaaaa&bgTextureShadow=flat&bgImgOpacityShadow=0&opacityShadow=30&thicknessShadow=8px&offsetTopShadow=-8px&offsetLeftShadow=-8px&cornerRadiusShadow=8px
+* Copyright jQuery Foundation and other contributors; Licensed MIT */.ui-front{z-index:100}input.ui-button::-moz-focus-inner,button.ui-button::-moz-focus-inner{border:0;padding:0}.ui-dialog{position:absolute;top:0;left:0;padding:.2em;outline:0}.ui-widget.ui-widget-content{border:1px solid #c5c5c5}.ui-widget{font-family:Verdana,Arial,sans-serif;font-size:8pt}.ui-widget-content{background:#ffffe0 url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAABkAQMAAADOquA5AAAAA1BMVEX//+AqzBY9AAAACXBIWXMAAABIAAAASABGyWs+AAAAD0lEQVQoz2NgGAWjgPoAAAJYAAF1NoZ3AAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDEzLTA1LTI0VDAzOjQ4OjQ3LTA3OjAwaSEXHQAAACV0RVh0ZGF0ZTptb2RpZnkAMjAxMy0wNS0yNFQwMzo0ODo0Ny0wNzowMBh8r6EAAAAASUVORK5CYII=)50% 50%repeat-x;color:#000}.ui-corner-all{border-top-left-radius:0}.ui-corner-all{border-top-right-radius:0}.ui-corner-all{border-bottom-left-radius:0}.ui-corner-all{border-bottom-right-radius:0}</style>
+<meta http-equiv=XFrame-Options content=sameorigin><style>html,body,form,div,img{margin:0;padding:0;border:none}body{font:normal 13px/18px Arial,Tahoma,Geneva,sans-serif;color:#474700;background:#ffffe0;padding-top:53px;overflow:hidden}div#banner{color:#474700;background:#ffffe0;position:fixed;top:0;left:0;width:100%;height:53px;padding:0 0 0 12px;min-width:1000px}div#content{position:fixed;left:0;bottom:0;width:100%}div#content iframe{border-top:solid 3px #A2AD00;position:absolute;top:0;bottom:0;left:0;right:0;height:100%;width:100%}.logoImg{float:left}.version{color:#A2AD00;display:inline-block;padding:36px 0 0 16px;font-size:10px}.menu{float:right;margin-right:24px}.menu-label{font-weight:bold;padding-right:10px}.even{padding-left:10px}select{font:inherit;width:100%}#pnlMenu{background:transparent;position:fixed;height:80%;top:15%;left:50%;z-index:900;overflow:auto;width:300px;margin-left:-150px}#divShade{position:absolute;left:0;top:53px;right:0;width:100%;height:100%;z-index:899;background:rgba(0,0,0,0.5) none repeat scroll 0 0}#btnAlerts{cursor:pointer;float:right;position:relative;background:#88b7d5;border:2px solid #c2e1f5;padding:1px 5px;margin:13px 20px 3px 20px;border-radius:4px;font-family:Tahoma}#btnAlerts:after,#btnAlerts:before{top:100%;left:50%;border:solid transparent;content:" ";height:0;width:0;position:absolute;pointer-events:none}#btnAlerts:after{border-color:rgba(136,183,213,0);border-top-color:#88b7d5;border-width:5px;margin-left:-5px}#btnAlerts:before{border-color:rgba(194,225,245,0);border-top-color:#c2e1f5;border-width:8px;margin-left:-8px}#btnAlertsPanel .alerts{margin:6px 0 0 0;padding:0 0;background-color:#fff;width:300px;border-bottom:solid 2px #216fb8;box-shadow:rgba(0,0,0,0.4)0 1px 2px 0}</style><meta name=referrer content=no-referrer><style>.sf-hidden{display:none!important}</style><link rel=canonical href=http://10.172.10.104/PRIME4/TSPrimeRoot/Default.aspx><meta http-equiv=content-security-policy content="default-src 'none'; font-src 'self' data:; img-src 'self' data:; style-src 'unsafe-inline'; media-src 'self' data:; script-src 'unsafe-inline' data:; object-src 'self' data:; frame-src 'self' data:; form-action 'none'; base-uri 'none';"></head>
+<body cz-shortcut-listen=true>
+ <form method=post action=./Default.aspx id=form1 autocomplete=off>
+<div class=aspNetHidden>
+<input type=hidden>
+<input type=hidden>
+<input type=hidden>
+<input type=hidden>
+</div>
+<script></script>
+<div class=aspNetHidden>
+ <input type=hidden>
+</div>
+ <div class=container>
+ <div id=messageBanner class=messageBannerClass>
+ <div>
+ <span class="warn warning"></span>
+ </div>
+ <div id=messageContainer style=text-align:center;width:100%>
+ <div id=lblMessage style=display:inline-block;max-width:90%;word-wrap:break-word>Please note that any conventional terminologies used in the internal systems such as Loans, Interest, shall be read as Finance, Profit for Islamic Accounts and Facilities.</div>
+ </div>
+ </div>
+ <div id=banner>
+ <img src=data:image/png;base64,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 width=159 height=53 alt=TSYS class=logoImg>
+ <span id=lblVersion class=version>Version 4176 (Build 623641)</span>
+ <table class=menu>
+ <tbody><tr>
+ <td class=menu-label>Application</td>
+ <td><select name=ddlApplication id=ddlApplication class=app-menu>
+	<option value="Select Application" selected>Customer Services</option>
+	<option value="Show Menu">Show Menu</option>
+
+</select></td>
+ <td class="menu-label even">Institution</td>
+ <td><select name=ddlInstitutions id=ddlInstitutions class=inst-menu>
+	<option value=CNTR>CNTR</option>
+	<option selected value=MASHU>MASHU</option>
+
+</select></td>
+ </tr>
+ <tr>
+ <td class=menu-label>User</td>
+ <td><select name=ddlUser id=ddlUser class=user-menu>
+	<option value=NEOPAY\sasikumars_adm selected>NEOPAY\sasikumars_adm</option>
+	<option value="Log Off">Log Off</option>
+
+</select></td>
+ <td class="menu-label even">Language</td>
+ <td><select name=ddlLanguages id=ddlLanguages class=lang-menu>
+	<option selected value=en-GB>English (United Kingdom)</option>
+
+</select></td>
+ </tr>
+ </table>
+ <div id=btnAlerts>209.41K</div>
+ </div>
+ </div>
+ <div id=content style=top:90px>
+ <iframe src id=applicationFrame name=applicationFrame scrolling=auto frameborder=0 sandbox="allow-popups allow-top-navigation-by-user-activation allow-scripts allow-modals allow-popups allow-downloads allow-pointer-lock allow-presentation" srcdoc="<!DOCTYPE html PUBLIC &quot;-//W3C//DTD HTML 4.01 Frameset//EN&quot; &quot;http://www.w3.org/TR/html4/frameset.dtd&quot;> <html xmlns=http://www.w3.org/1999/xhtml><meta charset=utf-8>
+<title>Merchant Management</title>
+<style>/*! jQuery UI - v1.12.1 - 2016-09-14
+* http://jqueryui.com
+* Includes: core.css, accordion.css, autocomplete.css, menu.css, button.css, controlgroup.css, checkboxradio.css, datepicker.css, dialog.css, draggable.css, resizable.css, progressbar.css, selectable.css, selectmenu.css, slider.css, sortable.css, spinner.css, tabs.css, tooltip.css, theme.css
+* To view and modify this theme, visit http://jqueryui.com/themeroller/?ffDefault=Verdana%2CArial%2Csans-serif&amp;fwDefault=normal&amp;fsDefault=8pt&amp;cornerRadius=0&amp;bgColorHeader=6699cc&amp;bgTextureHeader=flat&amp;bgImgOpacityHeader=100&amp;borderColorHeader=6699cc&amp;fcHeader=ffffff&amp;iconColorHeader=ffffff&amp;bgColorContent=ffffe0&amp;bgTextureContent=flat&amp;bgImgOpacityContent=100&amp;borderColorContent=6699cc&amp;fcContent=000000&amp;iconColorContent=000000&amp;bgColorDefault=dedbd6&amp;bgTextureDefault=flat&amp;bgImgOpacityDefault=100&amp;borderColorDefault=000000&amp;fcDefault=000000&amp;iconColorDefault=000000&amp;bgColorHover=cccccc&amp;bgTextureHover=flat&amp;bgImgOpacityHover=100&amp;borderColorHover=000000&amp;fcHover=000000&amp;iconColorHover=000000&amp;bgColorActive=ffffe0&amp;bgTextureActive=flat&amp;bgImgOpacityActive=100&amp;borderColorActive=6699cc&amp;fcActive=000000&amp;iconColorActive=000000&amp;bgColorHighlight=ffffe0&amp;bgTextureHighlight=flat&amp;bgImgOpacityHighlight=100&amp;borderColorHighlight=6699cc&amp;fcHighlight=000000&amp;iconColorHighlight=6699cc&amp;bgColorError=ffffe0&amp;bgTextureError=flat&amp;bgImgOpacityError=100&amp;borderColorError=ff0000&amp;fcError=ff0000&amp;iconColorError=ff0000&amp;bgColorOverlay=aaaaaa&amp;bgTextureOverlay=flat&amp;bgImgOpacityOverlay=0&amp;opacityOverlay=30&amp;bgColorShadow=aaaaaa&amp;bgTextureShadow=flat&amp;bgImgOpacityShadow=0&amp;opacityShadow=30&amp;thicknessShadow=8px&amp;offsetTopShadow=-8px&amp;offsetLeftShadow=-8px&amp;cornerRadiusShadow=8px
+* Copyright jQuery Foundation and other contributors; Licensed MIT */input.ui-button::-moz-focus-inner,button.ui-button::-moz-focus-inner{border:0;padding:0}</style>
+<meta http-equiv=XFrame-Options content=sameorigin>
+<meta name=referrer content=no-referrer><style>.sf-hidden{display:none!important}</style><meta http-equiv=content-security-policy content=&quot;default-src 'none'; font-src 'self' data:; img-src 'self' data:; style-src 'unsafe-inline'; media-src 'self' data:; script-src 'unsafe-inline' data:; object-src 'self' data:; frame-src 'self' data:; form-action 'none'; base-uri 'none';&quot;></head>
+<frameset cols=220,* style=border:none>
+ <frame id=MerchantLeftPage name=MerchantLeftPage src=&quot;data:text/html,<!DOCTYPE html PUBLIC &amp;quot;-//W3C//DTD XHTML 1.0 Transitional//EN&amp;quot; &amp;quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&amp;quot;> <html xmlns=http://www.w3.org/1999/xhtml><meta charset=utf-8>
+<title>
+ MMS Left Frame
+</title>
+<style>/*! jQuery UI - v1.12.1 - 2016-09-14
+* http://jqueryui.com
+* Includes: core.css, accordion.css, autocomplete.css, menu.css, button.css, controlgroup.css, checkboxradio.css, datepicker.css, dialog.css, draggable.css, resizable.css, progressbar.css, selectable.css, selectmenu.css, slider.css, sortable.css, spinner.css, tabs.css, tooltip.css, theme.css
+* To view and modify this theme, visit http://jqueryui.com/themeroller/?ffDefault=Verdana%252CArial%252Csans-serif&amp;amp;fwDefault=normal&amp;amp;fsDefault=8pt&amp;amp;cornerRadius=0&amp;amp;bgColorHeader=6699cc&amp;amp;bgTextureHeader=flat&amp;amp;bgImgOpacityHeader=100&amp;amp;borderColorHeader=6699cc&amp;amp;fcHeader=ffffff&amp;amp;iconColorHeader=ffffff&amp;amp;bgColorContent=ffffe0&amp;amp;bgTextureContent=flat&amp;amp;bgImgOpacityContent=100&amp;amp;borderColorContent=6699cc&amp;amp;fcContent=000000&amp;amp;iconColorContent=000000&amp;amp;bgColorDefault=dedbd6&amp;amp;bgTextureDefault=flat&amp;amp;bgImgOpacityDefault=100&amp;amp;borderColorDefault=000000&amp;amp;fcDefault=000000&amp;amp;iconColorDefault=000000&amp;amp;bgColorHover=cccccc&amp;amp;bgTextureHover=flat&amp;amp;bgImgOpacityHover=100&amp;amp;borderColorHover=000000&amp;amp;fcHover=000000&amp;amp;iconColorHover=000000&amp;amp;bgColorActive=ffffe0&amp;amp;bgTextureActive=flat&amp;amp;bgImgOpacityActive=100&amp;amp;borderColorActive=6699cc&amp;amp;fcActive=000000&amp;amp;iconColorActive=000000&amp;amp;bgColorHighlight=ffffe0&amp;amp;bgTextureHighlight=flat&amp;amp;bgImgOpacityHighlight=100&amp;amp;borderColorHighlight=6699cc&amp;amp;fcHighlight=000000&amp;amp;iconColorHighlight=6699cc&amp;amp;bgColorError=ffffe0&amp;amp;bgTextureError=flat&amp;amp;bgImgOpacityError=100&amp;amp;borderColorError=ff0000&amp;amp;fcError=ff0000&amp;amp;iconColorError=ff0000&amp;amp;bgColorOverlay=aaaaaa&amp;amp;bgTextureOverlay=flat&amp;amp;bgImgOpacityOverlay=0&amp;amp;opacityOverlay=30&amp;amp;bgColorShadow=aaaaaa&amp;amp;bgTextureShadow=flat&amp;amp;bgImgOpacityShadow=0&amp;amp;opacityShadow=30&amp;amp;thicknessShadow=8px&amp;amp;offsetTopShadow=-8px&amp;amp;offsetLeftShadow=-8px&amp;amp;cornerRadiusShadow=8px
+* Copyright jQuery Foundation and other contributors; Licensed MIT */input.ui-button::-moz-focus-inner,button.ui-button::-moz-focus-inner{border:0;padding:0}</style>
+<meta http-equiv=XFrame-Options content=sameorigin><style>html,body,div,span,a,img,ul,li,form{margin:0;padding:0;border:0;outline:0;font-size:100%25;vertical-align:baseline;background:transparent}ul{list-style:none}:focus{outline:0}html{-moz-box-sizing:border-box;-webkit-box-sizing:border-box;box-sizing:border-box}*,*:before,*:after{-moz-box-sizing:inherit;-webkit-box-sizing:inherit;box-sizing:inherit}body{line-height:1;font:normal 8pt Verdana,&amp;quot;Microsoft Sans Serif&amp;quot;,Arial,Sans-Serif}input{height:24px}select{min-height:24px}input[type=text],select{border:solid 1px %23ddd;margin:0;padding:2px;width:100%25}.PrimeTreeview img{vertical-align:middle!important}.left-frame{color:%23fff;background-color:%236699cc}div.search-box{padding:4px}div.search-box select{margin-bottom:4px}div.search-box %23ctlSearch_update{margin-right:55px}div.search-box div.other-search-options{clear:both;margin-top:4px}div.search-box div.other-search-options a{color:%23fff;text-decoration:none;font-size:1.2em}div.search-box a.find{position:absolute;right:4px;width:50px;height:24px;border-top:solid 1px %23BBB;border-right:solid 1px %23BBB;border-bottom:solid 1px %23999;border-left:solid 1px %23BBB;cursor:pointer;color:%23000;filter:progid:DXImageTransform.Microsoft.Gradient(GradientType=0, StartColorStr='%23F5F5F5', EndColorStr='%23D9D9D9');background:white linear-gradient(%23F5F5F5,%23D9D9D9);text-align:center;text-decoration:none;padding:3px 0}div.search-box a.find:hover{filter:progid:DXImageTransform.Microsoft.Gradient(GradientType=0, StartColorStr='%23EFEFEF', EndColorStr='%23CFCFCF');background:white linear-gradient(%23EFEFEF,%23CFCFCF)}div.other-search-options ul li a{background-repeat:no-repeat;background-position:center left;padding-left:19px}div.other-search-options ul li a:hover{font-weight:bold}div.other-search-options ul li a{background-image:url(data:image/gif;base64,R0lGODlhDQAMAJEAAAAAAP///39/f////yH5BAEAAAMALAAAAAANAAwAAAIX3ISZdurSnkwhTFUvtTpfP4HaE03MZRQAOw==)}/*!
+ * jQuery UI CSS Framework 1.11.2
+ * http://jqueryui.com
+ *
+ * Copyright 2014 jQuery Foundation and other contributors
+ * Released under the MIT license.
+ * http://jquery.org/license
+ *
+ * http://api.jqueryui.com/category/theming/
+ *
+ * To view and modify this theme, visit http://jqueryui.com/themeroller/?ffDefault=Trebuchet%2520MS%252CTahoma%252CVerdana%252CArial%252Csans-serif&amp;amp;fwDefault=bold&amp;amp;fsDefault=1.1em&amp;amp;cornerRadius=4px&amp;amp;bgColorHeader=f6a828&amp;amp;bgTextureHeader=gloss_wave&amp;amp;bgImgOpacityHeader=35&amp;amp;borderColorHeader=e78f08&amp;amp;fcHeader=ffffff&amp;amp;iconColorHeader=ffffff&amp;amp;bgColorContent=eeeeee&amp;amp;bgTextureContent=highlight_soft&amp;amp;bgImgOpacityContent=100&amp;amp;borderColorContent=dddddd&amp;amp;fcContent=333333&amp;amp;iconColorContent=222222&amp;amp;bgColorDefault=f6f6f6&amp;amp;bgTextureDefault=glass&amp;amp;bgImgOpacityDefault=100&amp;amp;borderColorDefault=cccccc&amp;amp;fcDefault=1c94c4&amp;amp;iconColorDefault=ef8c08&amp;amp;bgColorHover=fdf5ce&amp;amp;bgTextureHover=glass&amp;amp;bgImgOpacityHover=100&amp;amp;borderColorHover=fbcb09&amp;amp;fcHover=c77405&amp;amp;iconColorHover=ef8c08&amp;amp;bgColorActive=ffffff&amp;amp;bgTextureActive=glass&amp;amp;bgImgOpacityActive=65&amp;amp;borderColorActive=fbd850&amp;amp;fcActive=eb8f00&amp;amp;iconColorActive=ef8c08&amp;amp;bgColorHighlight=ffe45c&amp;amp;bgTextureHighlight=highlight_soft&amp;amp;bgImgOpacityHighlight=75&amp;amp;borderColorHighlight=fed22f&amp;amp;fcHighlight=363636&amp;amp;iconColorHighlight=228ef1&amp;amp;bgColorError=b81900&amp;amp;bgTextureError=diagonals_thick&amp;amp;bgImgOpacityError=18&amp;amp;borderColorError=cd0a0a&amp;amp;fcError=ffffff&amp;amp;iconColorError=ffd27a&amp;amp;bgColorOverlay=666666&amp;amp;bgTextureOverlay=diagonals_thick&amp;amp;bgImgOpacityOverlay=20&amp;amp;opacityOverlay=50&amp;amp;bgColorShadow=000000&amp;amp;bgTextureShadow=flat&amp;amp;bgImgOpacityShadow=10&amp;amp;opacityShadow=20&amp;amp;thicknessShadow=5px&amp;amp;offsetTopShadow=-5px&amp;amp;offsetLeftShadow=-5px&amp;amp;cornerRadiusShadow=5px
+ */.treeChildNode{font-size:10pt;color:White;font-family:Verdana,&amp;quot;Microsoft Sans Serif&amp;quot;,Arial,Sans-Serif}</style>
+<style>%23T_PrimeTreeview{overflow:visible!important}</style>
+<meta name=referrer content=no-referrer><style>.sf-hidden{display:none!important}</style><meta http-equiv=content-security-policy content=&amp;quot;default-src 'none'; font-src 'self' data:; img-src 'self' data:; style-src 'unsafe-inline'; media-src 'self' data:; script-src 'unsafe-inline' data:; object-src 'self' data:; frame-src 'self' data:; form-action 'none'; base-uri 'none';&amp;quot;></head>
+<body class=left-frame>
+ <form name=frmLeftForm method=post action=&amp;quot;./MMSLeftFrame.aspx?qs=f8_IHFm3VFnxDz_LcI8Vyeu3tMFvyFOlYcLia33Zcd1eC6QHMG-6JTRAjmhSu4dY&amp;quot; id=frmLeftForm autocomplete=off>
+<div>
+<input type=hidden>
+<input type=hidden>
+<input type=hidden>
+<input type=hidden>
+</div>
+<script></script>
+<script></script>
+<script></script>
+<script></script>
+<script></script> 
+<style class=sf-hidden><!----></style>
+<script></script>
+<script></script>
+<div>
+ <input type=hidden>
+</div>
+ <script></script>
+ 
+<script></script>
+<div class=search-box>
+ <select name=ctlSearch$ddlSearchOptions id=ctlSearch_ddlSearchOptions>
+	<option value=F_NUMBERX>Account</option>
+	<option selected value=M_NUMBERX>Location</option>
+
+</select><br>
+ <a id=ctlSearch_btnFind tabindex=2 class=find href=javascript:void(0)>Find</a>
+ <div id=ctlSearch_update>
+ 
+ <input name=ctlSearch$txtfind type=text value=001000357218 maxlength=25 id=ctlSearch_txtfind accesskey=4 tabindex=1>
+ 
+</div>
+ <div class=other-search-options>
+ <ul>
+ <li><a id=ctlSearch_btnAdvSearch tabindex=3 href=http://10.172.10.104/PRIME4/WebApplications/Merchants/WebForms/MMSAdvanceSearch.aspx target=MerchantMainPage>Advanced Search</a></li>
+ 
+ <li></li>
+ </ul>
+ </div>
+</div>
+<input type=hidden>
+ <hr class=clear>
+ 
+ <input type=hidden><span style=display:none></span>
+<style class=sf-hidden><!----></style>
+<div title id=T_PrimeTreeview tabindex=0 clr2=true class=PrimeTreeview style=overflow:auto;color:Silver;cursor:pointer;cursor:Hand><nobr><div align=left id=M_PrimeTreeview><div id=PrimeTreeview_1><span igl=1><img style=vertical-align:middle src=&amp;quot;data:image/gif;base64,R0lGODlhEwAUAIcAAAAAAHt7e4SEhP8A/////////////////////////////////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAMAAAMALAAAAAATABQAAAhRAAcIHEiwoMGDCBMqXMiwocOHEAcEEDCxIkWFAgho3EhAgMIAGwFsDIAx5EaPCUECWLmSAMmXEglm1ChSI0qEIGmOLMnR5keKQCtGHEq0KMKAADs=&amp;quot; imgtype=exp></span><img igimg=1 align=absmiddle src=&amp;quot;data:image/gif;base64,R0lGODlhEAAQAPcAAAAAAIAAAACAAICAAAAAgIAAgACAgMDAwMDcwKbK8EAgAGAgAIAgAKAgAMAgAOAgAABAACBAAEBAAGBAAIBAAKBAAMBAAOBAAABgACBgAEBgAGBgAIBgAKBgAMBgAOBgAACAACCAAECAAGCAAICAAKCAAMCAAOCAAACgACCgAECgAGCgAICgAKCgAMCgAOCgAADAACDAAEDAAGDAAIDAAKDAAMDAAODAAADgACDgAEDgAGDgAIDgAKDgAMDgAODgAAAAQCAAQEAAQGAAQIAAQKAAQMAAQOAAQAAgQCAgQEAgQGAgQIAgQKAgQMAgQOAgQABAQCBAQEBAQGBAQIBAQKBAQMBAQOBAQABgQCBgQEBgQGBgQIBgQKBgQMBgQOBgQACAQCCAQECAQGCAQICAQKCAQMCAQOCAQACgQCCgQECgQGCgQICgQKCgQMCgQOCgQADAQCDAQEDAQGDAQIDAQKDAQMDAQODAQADgQCDgQEDgQGDgQIDgQKDgQMDgQODgQAAAgCAAgEAAgGAAgIAAgKAAgMAAgOAAgAAggCAggEAggGAggIAggKAggMAggOAggABAgCBAgEBAgGBAgIBAgKBAgMBAgOBAgABggCBggEBggGBggIBggKBggMBggOBggACAgCCAgECAgGCAgICAgKCAgMCAgOCAgACggCCggECggGCggICggKCggMCggOCggADAgCDAgEDAgGDAgIDAgKDAgMDAgODAgADggCDggEDggGDggIDggKDggMDggODggAAAwCAAwEAAwGAAwIAAwKAAwMAAwOAAwAAgwCAgwEAgwGAgwIAgwKAgwMAgwOAgwABAwCBAwEBAwGBAwIBAwKBAwMBAwOBAwABgwCBgwEBgwGBgwIBgwKBgwMBgwOBgwACAwCCAwECAwGCAwICAwKCAwMCAwOCAwACgwCCgwECgwGCgwICgwKCgwMCgwOCgwADAwCDAwEDAwGDAwIDAwKDAwP/78KCgpICAgP8AAAD/AP//AAAA//8A/wD//////yH5BAEAAPoALAAAAAAQABAAAAiTAPUJHEiwYEEMCgAoSCgBhkF9GhRomJBwAwQFDgnCmKABwAaPADgqOOhx4QYFECQkLIgCpQQAADbd2yTJIIaJ9/5t+vcugbuMAzHA3PKvaFFXggrCCDlBktFNnjAY9LhBitF/k4AShACgaIJVkqQ8FKjFqDupY2Fg6WTrny0AaSGhwgNDQ1a0BYHx21sQwti/AgMCADs=&amp;quot;><span style=width:4px>&amp;amp;nbsp;</span><span igtxt=1 class=treeChildNode>Merchants</span></div><div id=M_PrimeTreeview_1 style=display:none></div></div></nobr><input type=text id=PrimeTreeview_tb style=overflow:hidden;position:absolute;left:0px;top:0px;cursor:text;border:indent;border-width:1;display:none value></div>
+ 
+<script></script></form>
+&quot; frameborder=0 scrolling=auto sandbox=&quot;allow-popups allow-top-navigation-by-user-activation allow-scripts allow-modals allow-popups allow-downloads allow-pointer-lock allow-presentation&quot;>
+ <frame id=MerchantMainPage marginheight=5 marginwidth=10 name=MerchantMainPage src=&quot;data:text/html,<!DOCTYPE html PUBLIC &amp;quot;-//W3C//DTD XHTML 1.0 Transitional//EN&amp;quot; &amp;quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&amp;quot;> <html xmlns=http://www.w3.org/1999/xhtml><head id=ctl00_Head1><meta charset=utf-8><title>
+ Transaction Management
+</title>
+<style>/*! jQuery UI - v1.12.1 - 2016-09-14
+* http://jqueryui.com
+* Includes: core.css, accordion.css, autocomplete.css, menu.css, button.css, controlgroup.css, checkboxradio.css, datepicker.css, dialog.css, draggable.css, resizable.css, progressbar.css, selectable.css, selectmenu.css, slider.css, sortable.css, spinner.css, tabs.css, tooltip.css, theme.css
+* To view and modify this theme, visit http://jqueryui.com/themeroller/?ffDefault=Verdana%252CArial%252Csans-serif&amp;amp;fwDefault=normal&amp;amp;fsDefault=8pt&amp;amp;cornerRadius=0&amp;amp;bgColorHeader=6699cc&amp;amp;bgTextureHeader=flat&amp;amp;bgImgOpacityHeader=100&amp;amp;borderColorHeader=6699cc&amp;amp;fcHeader=ffffff&amp;amp;iconColorHeader=ffffff&amp;amp;bgColorContent=ffffe0&amp;amp;bgTextureContent=flat&amp;amp;bgImgOpacityContent=100&amp;amp;borderColorContent=6699cc&amp;amp;fcContent=000000&amp;amp;iconColorContent=000000&amp;amp;bgColorDefault=dedbd6&amp;amp;bgTextureDefault=flat&amp;amp;bgImgOpacityDefault=100&amp;amp;borderColorDefault=000000&amp;amp;fcDefault=000000&amp;amp;iconColorDefault=000000&amp;amp;bgColorHover=cccccc&amp;amp;bgTextureHover=flat&amp;amp;bgImgOpacityHover=100&amp;amp;borderColorHover=000000&amp;amp;fcHover=000000&amp;amp;iconColorHover=000000&amp;amp;bgColorActive=ffffe0&amp;amp;bgTextureActive=flat&amp;amp;bgImgOpacityActive=100&amp;amp;borderColorActive=6699cc&amp;amp;fcActive=000000&amp;amp;iconColorActive=000000&amp;amp;bgColorHighlight=ffffe0&amp;amp;bgTextureHighlight=flat&amp;amp;bgImgOpacityHighlight=100&amp;amp;borderColorHighlight=6699cc&amp;amp;fcHighlight=000000&amp;amp;iconColorHighlight=6699cc&amp;amp;bgColorError=ffffe0&amp;amp;bgTextureError=flat&amp;amp;bgImgOpacityError=100&amp;amp;borderColorError=ff0000&amp;amp;fcError=ff0000&amp;amp;iconColorError=ff0000&amp;amp;bgColorOverlay=aaaaaa&amp;amp;bgTextureOverlay=flat&amp;amp;bgImgOpacityOverlay=0&amp;amp;opacityOverlay=30&amp;amp;bgColorShadow=aaaaaa&amp;amp;bgTextureShadow=flat&amp;amp;bgImgOpacityShadow=0&amp;amp;opacityShadow=30&amp;amp;thicknessShadow=8px&amp;amp;offsetTopShadow=-8px&amp;amp;offsetLeftShadow=-8px&amp;amp;cornerRadiusShadow=8px
+* Copyright jQuery Foundation and other contributors; Licensed MIT */.ui-helper-hidden-accessible{border:0;clip:rect(0 0 0 0);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px}.ui-front{z-index:100}.ui-icon{vertical-align:middle;margin-top:-.25em}.ui-menu{list-style:none;display:block;outline:0}.ui-menu .ui-menu{position:absolute}.ui-menu .ui-menu-item{cursor:pointer;list-style-image:url(data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7)}.ui-menu .ui-menu-item-wrapper{position:relative}.ui-menu .ui-icon{top:0;bottom:0;margin:auto 0}.ui-menu .ui-menu-icon{left:auto;right:0}input.ui-button::-moz-focus-inner,button.ui-button::-moz-focus-inner{border:0;padding:0}.ui-dialog{position:absolute;top:0;left:0;outline:0}.ui-widget.ui-widget-content{border:1px solid %23c5c5c5}.ui-widget{font-family:Verdana,Arial,sans-serif;font-size:8pt}.ui-widget-content{color:%23000}.ui-menu .ui-menu-item{margin:0;padding:0;width:100%25}.ui-menu .ui-menu-item a{text-decoration:none;display:block;padding:2px .4em;line-height:1.5;font-weight:400}.ui-icon{display:block;text-indent:-99999px;overflow:hidden;background-repeat:no-repeat}</style>
+<meta http-equiv=XFrame-Options content=sameorigin><style>html,body,div,span,h1,a,ul,li,fieldset,form,label,legend{margin:0;padding:0;border:0;outline:0;font-size:100%25;vertical-align:baseline;background:transparent}ul{list-style:none}:focus{outline:0}html{-moz-box-sizing:border-box;-webkit-box-sizing:border-box;box-sizing:border-box}*,*:before,*:after{-moz-box-sizing:inherit;-webkit-box-sizing:inherit;box-sizing:inherit}body{line-height:1;color:black;background-color:%23ffffe0;font:normal 8pt Verdana,&amp;quot;Microsoft Sans Serif&amp;quot;,Arial,Sans-Serif}input{height:24px}.field-text{display:inline-block;min-height:24px;padding:5px 1px 6px 0;font-weight:bold}.field-text.empty{font-weight:normal;color:%23d9d9d9}.field-container{display:inline-block;position:relative}.field-container:after{content:&amp;quot;&amp;quot;;display:table;clear:both}.field-container.fcol2.full{width:101%25;margin-left:-1%25}input[type=checkbox]{height:16px;width:16px;padding:0;margin:0;display:inline-block;position:relative;top:4px}input[type=checkbox]+label{float:none;display:inline-block;padding:0;margin:0 6px 0 2px}input[type=submit],input[type=button]{border-top:solid 1px %23BBB;border-right:solid 1px %23BBB;border-bottom:solid 1px %23999;border-left:solid 1px %23BBB;cursor:pointer;color:%23333;filter:progid:DXImageTransform.Microsoft.Gradient(GradientType=0, StartColorStr='%23F5F5F5', EndColorStr='%23D9D9D9');background:white linear-gradient(%23F5F5F5,%23D9D9D9);text-align:center;text-decoration:none;margin:0 3px;padding:0 5px;height:24px;width:130px;white-space:normal}.prime-menu input[type=submit],.prime-menu input[type=button],.button-group input[type=submit],.button-group input[type=button]{margin:0 0 4px;min-height:24px;height:auto;white-space:normal;border-radius:3px}.button-group .ui-menu{margin:0 0 4px}input[type=submit]:hover,input[type=button]:hover{filter:progid:DXImageTransform.Microsoft.Gradient(GradientType=0, StartColorStr='%23EFEFEF', EndColorStr='%23CFCFCF');background:white linear-gradient(%23EFEFEF,%23CFCFCF)}input[type=button]:disabled,input[type=submit]:disabled{color:%23808080;cursor:default}.box{min-width:960px}.box.max{max-width:1200px}.box-content{margin:12px 154px 12px 12px;min-width:840px}fieldset{margin:0 0 12px 0;padding:0;border:1px solid %23bbb;background-color:%23ffffe0}fieldset fieldset+fieldset{margin-top:12px}fieldset legend{width:100%25;margin:auto -1px;padding-bottom:3px;border:solid 1px %23ccc;color:%23FFFFFF;background-color:%236699cc;-moz-box-sizing:content-box;-webkit-box-sizing:content-box;box-sizing:content-box}fieldset fieldset legend{filter:progid:DXImageTransform.Microsoft.Gradient(GradientType=1, StartColorStr='%23EEEEDD', EndColorStr='%23DADAC9');background:linear-gradient(to right,rgba(238,238,221,1)0,rgba(218,218,201,1) 100%25);color:%23333}fieldset legend span{font-size:1.2em;font-weight:bold}fieldset ul{list-style-type:none}fieldset ul:after{content:&amp;quot; &amp;quot;;font-size:0;visibility:hidden;display:block;clear:both;height:0}fieldset ul li{float:left;min-height:24px;padding:0;margin:4px 0 4px calc(12px);line-height:normal;text-align:left}.fixed-spacing fieldset legend span{margin-left:12px}.fixed-spacing fieldset.full ul>li{width:100%25;margin-left:0;margin-right:0}.fixed-spacing fieldset>fieldset,.fixed-spacing fieldset.full>ul{margin:12px}fieldset>legend>span{display:inline;line-height:normal}fieldset ul>li>label:first-child,fieldset ul li span.field-group,fieldset ul li>span.field-text,fieldset ul li>span.field-text{width:50%25}fieldset ul li a{color:%233300FF}fieldset ul li a:hover{color:%23000000}fieldset ul>li>label:first-child{padding:5px 2px 6px 0;min-height:24px;float:left;text-align:left}.page-header{background-color:%23564b99;color:silver;padding:6px 12px;line-height:22px;min-height:55px;width:100%25}.page-header h1{color:%23FFFFFF;font-size:18px;padding:0;margin:0}.page-header span{font-weight:bold}/*!
+ * jQuery UI CSS Framework 1.11.2
+ * http://jqueryui.com
+ *
+ * Copyright 2014 jQuery Foundation and other contributors
+ * Released under the MIT license.
+ * http://jquery.org/license
+ *
+ * http://api.jqueryui.com/category/theming/
+ *
+ * To view and modify this theme, visit http://jqueryui.com/themeroller/?ffDefault=Trebuchet%2520MS%252CTahoma%252CVerdana%252CArial%252Csans-serif&amp;amp;fwDefault=bold&amp;amp;fsDefault=1.1em&amp;amp;cornerRadius=4px&amp;amp;bgColorHeader=f6a828&amp;amp;bgTextureHeader=gloss_wave&amp;amp;bgImgOpacityHeader=35&amp;amp;borderColorHeader=e78f08&amp;amp;fcHeader=ffffff&amp;amp;iconColorHeader=ffffff&amp;amp;bgColorContent=eeeeee&amp;amp;bgTextureContent=highlight_soft&amp;amp;bgImgOpacityContent=100&amp;amp;borderColorContent=dddddd&amp;amp;fcContent=333333&amp;amp;iconColorContent=222222&amp;amp;bgColorDefault=f6f6f6&amp;amp;bgTextureDefault=glass&amp;amp;bgImgOpacityDefault=100&amp;amp;borderColorDefault=cccccc&amp;amp;fcDefault=1c94c4&amp;amp;iconColorDefault=ef8c08&amp;amp;bgColorHover=fdf5ce&amp;amp;bgTextureHover=glass&amp;amp;bgImgOpacityHover=100&amp;amp;borderColorHover=fbcb09&amp;amp;fcHover=c77405&amp;amp;iconColorHover=ef8c08&amp;amp;bgColorActive=ffffff&amp;amp;bgTextureActive=glass&amp;amp;bgImgOpacityActive=65&amp;amp;borderColorActive=fbd850&amp;amp;fcActive=eb8f00&amp;amp;iconColorActive=ef8c08&amp;amp;bgColorHighlight=ffe45c&amp;amp;bgTextureHighlight=highlight_soft&amp;amp;bgImgOpacityHighlight=75&amp;amp;borderColorHighlight=fed22f&amp;amp;fcHighlight=363636&amp;amp;iconColorHighlight=228ef1&amp;amp;bgColorError=b81900&amp;amp;bgTextureError=diagonals_thick&amp;amp;bgImgOpacityError=18&amp;amp;borderColorError=cd0a0a&amp;amp;fcError=ffffff&amp;amp;iconColorError=ffd27a&amp;amp;bgColorOverlay=666666&amp;amp;bgTextureOverlay=diagonals_thick&amp;amp;bgImgOpacityOverlay=20&amp;amp;opacityOverlay=50&amp;amp;bgColorShadow=000000&amp;amp;bgTextureShadow=flat&amp;amp;bgImgOpacityShadow=10&amp;amp;opacityShadow=20&amp;amp;thicknessShadow=5px&amp;amp;offsetTopShadow=-5px&amp;amp;offsetLeftShadow=-5px&amp;amp;cornerRadiusShadow=5px
+ */.ui-widget{font:normal 12px/18px Verdana,Tahoma,Arial,sand-serif!important}.ui-widget .ui-widget{font-size:1em}.ui-dialog.ui-widget-content{background:%23eeeeee url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAABkEAAAAAAy19n/AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0T//xSrMc0AAABYSURBVBjTxcK9DUBAAIDRjxk0dBQaE4gR7KFVM4rEDBIjEKVV7s79OZ0teHk8FR/NCAehJ6TcK3eD3/EtbsPV2AVbYmZMgh7RMdfAFaEmVIE8kR0yR4gfv1IulNTJHsTLAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDE0LTEwLTE2VDExOjI5OjM1LTA0OjAw9uSj2AAAACV0RVh0ZGF0ZTptb2RpZnkAMjAxNC0xMC0xNlQxMToyOTozNS0wNDowMIe5G2QAAAAASUVORK5CYII=)50%25top repeat-x;color:%23333333}.ui-icon{width:16px;height:16px}.ui-icon,.ui-widget-content .ui-icon{background-image:url(data:image/png;base64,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)}.ui-icon-carat-1-w{background-position:-96px 0}.ui-corner-all{border-top-left-radius:3px}.ui-corner-all{border-top-right-radius:3px}.ui-corner-all{border-bottom-left-radius:3px}.ui-corner-all{border-bottom-right-radius:3px}.ui-dialog{padding:0}.ui-dialog.ui-widget-content{border:2px solid %23DDD}.ui-dialog.ui-widget.ui-widget-content{background-color:%23ffffe0}.field-group{overflow:hidden;display:table}.field-group>*:not(.field-group){display:table-cell}.field-group>*:not(.field-addon){width:100%25}.field-addon{width:0!important;vertical-align:middle;margin:0 0 0 2px;padding:0;line-height:normal;white-space:nowrap}.field-addon{position:static;top:auto}.field-addon>*{margin:0 0 0 2px!important}.prime-menu{width:130px;float:right;margin-right:12px}.prime-menu:after{content:&amp;quot;&amp;quot;;display:table;clear:both}.ui-menu{-moz-box-sizing:border-box;-webkit-box-sizing:border-box;box-sizing:border-box;border-top:solid 1px %23BBB;border-right:solid 1px %23BBB;border-bottom:solid 1px %23999;border-left:solid 1px %23BBB;border-radius:3px;padding:0;width:130px;filter:progid:DXImageTransform.Microsoft.Gradient(GradientType=0, StartColorStr='%23F5F5F5', EndColorStr='%23D9D9D9');background:white linear-gradient(%23F5F5F5,%23D9D9D9);font-size:9pt}.ui-menu .ui-menu{width:200px;min-width:130px;margin:0;background:%23F5F5F5;filter:initial}.ui-menu .ui-menu-item a{min-height:24px;text-align:center;color:%23333}.ui-menu.ui-menu-expand-left>.ui-menu-item>a{padding-left:0.8em;padding-right:0.8em}.ui-menu-expand-left .ui-menu-icon{float:left;position:relative}div.grid-layout{display:table;table-layout:fixed;width:100%25;border-collapse:collapse}div.grid-layout>div{display:table-cell;padding:0 6px}div.grid-layout>div:first-child{padding-left:0}div.grid-layout>div:last-child{padding-right:0}.row:after{content:&amp;quot;&amp;quot;;display:table;clear:both}.row>*{float:left;height:100%25}.row>*:first-child{padding-right:6px}.row>*:last-child{padding-left:6px}.row .col6{width:50%25}</style>
+<meta name=referrer content=no-referrer><style>.sf-hidden{display:none!important}</style><meta http-equiv=content-security-policy content=&amp;quot;default-src 'none'; font-src 'self' data:; img-src 'self' data:; style-src 'unsafe-inline'; media-src 'self' data:; script-src 'unsafe-inline' data:; object-src 'self' data:; frame-src 'self' data:; form-action 'none'; base-uri 'none';&amp;quot;></head>
+<body marginwidth=10 marginheight=5>
+ <form name=aspnetForm method=post action=&amp;quot;./TMIssuerMerDetail.aspx?qs=xnXj6AVenAlrzjAOUP0EH3p1uipJYHClhNXKh-M5aXZNO6z-AuwNeFAiPdE2QX06BJK-HjTUTrs0I_RHL33wSSKImMlps0SFbb9ACYbQ2E_18UlzEJTYKxLHPKyHaeUf&amp;amp;amp;_navman_=http%253a%252f%252f10.172.10.104%252fPRIME4%252fWebApplications%252fMerchants%252fWebForms%252fMMSTransactionList.aspx%253fqs%253dljKI-H_-WkfsTRhstM4w9Kw5LjJbuZqWFVKvLjqZ68M.&amp;quot; id=aspnetForm autocomplete=off>
+<div>
+<input type=hidden>
+<input type=hidden>
+<input type=hidden>
+<input type=hidden>
+<input type=hidden>
+</div>
+<script></script>
+<script></script>
+<script></script>
+<script></script>
+<script></script>
+<script></script>
+<script></script>
+<script></script>
+<script></script>
+<script></script>
+<script></script>
+<script></script>
+<script></script>
+<div>
+ <input type=hidden>
+</div>
+ <script></script>
+ 
+<div class=page-header>
+ <div class=&amp;quot;grid-layout entity-title&amp;quot;>
+ <div>
+ <h1>
+ Transaction Details
+ </h1>
+ </div>
+ </div>
+ <div class=&amp;quot;grid-layout entity-attributes&amp;quot;>
+ <div>
+ <span id=ctl00_header_lblEntityNumber1>Merchant Account Number</span>
+ <span id=ctl00_header_txtEntityNumber1>784501305493 </span>
+ </div>
+ <div>
+ <span id=ctl00_header_lblEntityNumber2>Merchant ID</span>
+ <span id=ctl00_header_txtEntityNumber2>001000357218 </span>
+ </div>
+ <div>
+ <span id=ctl00_header_lblEntityNumber3>Merchant Name</span>
+ <span id=ctl00_header_txtEntityNumber3>LEGAL8360 AE </span>
+ </div>
+ <div style=text-align:right>
+ <span id=ctl00_header_lblSerno>Serno</span>
+ <span id=ctl00_header_txtSerno>4113996778</span>
+ </div>
+ </div>
+</div>
+ <div class=&amp;quot;box max&amp;quot;>
+ <div class=notification-message id=ctl00_notificationBar>
+</div>
+ 
+ 
+ <script></script>
+<div id=ctl00_sideBar_menuSide_divActions class=prime-menu>
+ <div class=button-group>
+ <input name=ctl00$sideBar$menuSide$btnBack type=button id=ctl00_sideBar_menuSide_btnBack value=Back>
+ <div class=&amp;quot;field-container fcol2 full&amp;quot;>
+ 
+ 
+ </div>
+ </div>
+ <div class=button-group>
+ 
+ 
+ <input name=ctl00$sideBar$menuSide$btnRaw type=button id=ctl00_sideBar_menuSide_btnRaw value=Raw>
+ <input name=ctl00$sideBar$menuSide$btnHistory type=button id=ctl00_sideBar_menuSide_btnHistory value=History>
+ 
+ <input name=ctl00$sideBar$menuSide$btnGL type=button id=ctl00_sideBar_menuSide_btnGL value=GL>
+ <input name=ctl00$sideBar$menuSide$btnMemo type=button id=ctl00_sideBar_menuSide_btnMemo value=Memo>
+ 
+ <input name=ctl00$sideBar$menuSide$btnExtensions type=button id=ctl00_sideBar_menuSide_btnExtensions value=Extensions>
+ <input type=submit name=ctl00$sideBar$menuSide$btnServices value=Services id=ctl00_sideBar_menuSide_btnServices>
+ 
+ <input type=button name=ctl00$sideBar$menuSide$btnPrintPreview value=Print id=ctl00_sideBar_menuSide_btnPrintPreview>
+ <ul id=ctl00_sideBar_menuSide_menuLinks class=&amp;quot;ui-menu-expand-left ui-menu ui-widget ui-widget-content&amp;quot; role=menu tabindex=0>
+ <li class=ui-menu-item><a href=javascript:void(0) aria-haspopup=true id=ui-id-2 tabindex=-1 role=menuitem class=ui-menu-item-wrapper><span class=&amp;quot;ui-menu-icon ui-icon ui-icon-carat-1-w&amp;quot;></span>Navigate To</a><ul role=menu aria-hidden=true aria-expanded=false class=&amp;quot;ui-menu ui-widget ui-widget-content ui-front&amp;quot; style=display:none>
+ 
+ </ul></li>
+</ul>
+ <ul id=ctl00_sideBar_menuSide_menuActions class=&amp;quot;ui-menu-expand-left ui-menu ui-widget ui-widget-content&amp;quot; role=menu tabindex=0>
+ <li class=ui-menu-item><a href=javascript:void(0) aria-haspopup=true id=ui-id-4 tabindex=-1 role=menuitem class=ui-menu-item-wrapper><span class=&amp;quot;ui-menu-icon ui-icon ui-icon-carat-1-w&amp;quot;></span>Take Action</a><ul role=menu aria-hidden=true aria-expanded=false class=&amp;quot;ui-menu ui-widget ui-widget-content ui-front&amp;quot; style=display:none>
+ 
+ </ul></li>
+</ul>
+ </div>
+</div>
+ <div id=ctl00_divBox class=&amp;quot;fixed-spacing box-content&amp;quot;>
+ 
+ 
+ <input type=submit name=ctl00$mainContent$btnLink value id=ctl00_mainContent_btnLink class=&amp;quot;hidden sf-hidden&amp;quot;>
+ <input type=submit name=ctl00$mainContent$btnUpdate value id=ctl00_mainContent_btnUpdate class=&amp;quot;hidden sf-hidden&amp;quot;>
+ <input type=hidden>
+ <div class=notification-message id=ctl00_mainContent_notificationBar>
+</div>
+ <div class=row>
+ <div class=col6>
+ <fieldset class=&amp;quot;fixed-spacing full&amp;quot;>
+ <legend>
+ <span id=ctl00_mainContent_lblGeneralDetails>General Details</span></legend>
+ <ul>
+ <li>
+ <label for=ctl00_mainContent_txtFinancialEffect id=ctl00_mainContent_lblFinancialEffect>Financial Effect</label>
+ <span id=ctl00_mainContent_txtFinancialEffect class=field-text>Credit</span>
+ </li>
+ <li>
+ <label for=ctl00_mainContent_txtOriginalMsgType id=ctl00_mainContent_lblOriginalMsgType>Original Message Type</label>
+ <span id=ctl00_mainContent_txtOriginalMsgType class=field-text>TX </span>
+ </li>
+ <li>
+ <label for=ctl00_mainContent_txtOriginator id=ctl00_mainContent_lblOriginator>Originator</label>
+ <span id=ctl00_mainContent_txtOriginator class=field-text>POS File (5.3)</span>
+ </li>
+ <li>
+ <label for=ctl00_mainContent_txtMsgType id=ctl00_mainContent_lblMsgType>Message Type</label>
+ <span id=ctl00_mainContent_txtMsgType class=field-text title=&amp;quot;Financial, Purchase, First Presentment&amp;quot;>Financial, Purchase,...</span>
+ </li>
+ </ul>
+ </fieldset>
+ <fieldset class=&amp;quot;fixed-spacing full&amp;quot;>
+ <legend><span>Transaction Current Status</span></legend>
+ <ul>
+ <li>
+ <label>Status</label>
+ <span id=ctl00_mainContent_txtTrxnStatus class=field-text title=&amp;quot;POST: Posted Transaction&amp;quot;>POST: Posted Transac...</span>
+ </li>
+ <li>
+ <label>Reason</label>
+ <span id=ctl00_mainContent_txtTrxnReason class=field-text>normal </span>
+ </li>
+ <li>
+ <label for=ctl00_mainContent_lstReason id=ctl00_mainContent_lblReason>Reason List</label>
+ 
+ </li>
+ </ul>
+ </fieldset>
+ <fieldset class=&amp;quot;fixed-spacing full&amp;quot;>
+ <legend><span>Amounts and Currencies</span></legend>
+ <ul>
+ <li>
+ <label>Transaction</label>
+ <span id=ctl00_mainContent_txtTrxnAmt class=field-text>AED 2,368.02</span>
+ </li>
+ <li>
+ <label>Settle</label>
+ <span id=ctl00_mainContent_txtSettleAmt class=field-text>AED 2,368.02</span>
+ </li>
+ <li>
+ <label>Billing</label>
+ <span id=ctl00_mainContent_txtBillAmt class=field-text>AED 2,368.02</span>
+ </li>
+ <li>
+ <label>Fee</label>
+ <span id=ctl00_mainContent_txtFeeAmt class=field-text>AED 0.00</span>
+ </li>
+ <li>
+ <label>Center</label>
+ <span id=ctl00_mainContent_txtCenterAmount class=field-text>AED 2,368.02</span>
+ </li>
+ <li>
+ <label>Cashback</label>
+ <span id=ctl00_mainContent_txtCashBack class=field-text>AED 0.00</span>
+ </li>
+ <li>
+ <label>Tip</label>
+ <span id=ctl00_mainContent_txtTips class=field-text>0.00</span>
+ </li>
+ <li>
+ <label>In Billing Currency</label>
+ <span id=ctl00_mainContent_txtInBilling class=field-text>0.00</span>
+ </li>
+ <li>
+ <label>Exchange rate to Settlement</label>
+ <span id=ctl00_mainContent_txtExRateTrxnToSettlement class=&amp;quot;field-text empty&amp;quot;>no value</span>
+ </li>
+ </ul>
+ 
+ </fieldset>
+ <fieldset class=&amp;quot;fixed-spacing full&amp;quot;>
+ <legend><span>Dates</span></legend>
+ <ul>
+ <li>
+ <label>Transaction</label>
+ <span id=ctl00_mainContent_txtTrxnDate class=field-text>27/10/2026</span>
+ </li>
+ <li>
+ <label>Time</label>
+ <span id=ctl00_mainContent_txtTime class=field-text>08:09:34</span>
+ </li>
+ <li>
+ <label>Settlement</label>
+ <span id=ctl00_mainContent_txtSettleDate class=&amp;quot;field-text empty&amp;quot;>no value</span>
+ </li>
+ <li>
+ <label>Loaded</label>
+ <span id=ctl00_mainContent_txtLoadedDate class=field-text>26/10/2026</span>
+ </li>
+ <li>
+ <label>Posted</label>
+ <span id=ctl00_mainContent_txtPostedDate class=field-text>26/10/2026</span>
+ </li>
+ <li>
+ <label>Merchant Payment</label>
+ <span id=ctl00_mainContent_txtMerchantPayment class=field-text>26/10/2026</span>
+ </li>
+ </ul>
+ </fieldset>
+ <fieldset class=&amp;quot;fixed-spacing full&amp;quot;>
+ <legend><span>Billing Statements</span></legend>
+ <ul>
+ <li>
+ <label>Generated On</label>
+ <span id=ctl00_mainContent_txtBillGenerate class=field-text>27/10/2026</span>
+ </li>
+ <li>
+ <span disabled><input id=ctl00_mainContent_chkBilled type=checkbox name=ctl00$mainContent$chkBilled checked disabled value=on><label for=ctl00_mainContent_chkBilled>Billed</label></span>
+ </li>
+ </ul>
+ </fieldset>
+ <fieldset class=&amp;quot;fixed-spacing full&amp;quot;>
+ <legend><span>Interchange</span></legend>
+ <ul>
+ <li>
+ <label>Region</label>
+ <span id=ctl00_mainContent_txtInterchangeRegion class=field-text>Domestic</span>
+ </li>
+ <li>
+ <label>Valid Until</label>
+ <span id=ctl00_mainContent_txtValidUntil class=field-text>30/10/2026 08:09:34</span>
+ </li>
+ <li>
+ <label>Fee Indicator</label>
+ <span id=ctl00_mainContent_txtFeeIndicator class=field-text>B</span>
+ </li>
+ <li>
+ <label>Fee Program Indicator</label>
+ <span id=ctl00_mainContent_txtFeeProgramInd class=&amp;quot;field-text empty&amp;quot;>no value</span>
+ </li>
+ <li>
+ <label>Descriptor</label>
+ <span id=ctl00_mainContent_txtInterchangeDescriptor class=field-text>Infinite POS CR</span>
+ </li>
+ <li>
+ <label>Rate</label>
+ <span id=ctl00_mainContent_txtInterchangeRate class=field-text>2.10</span>
+ </li>
+ <li>
+ <label>Fee Flat Amount</label>
+ <span id=ctl00_mainContent_txtInterchangeFeeFlatAmount class=field-text>AED 0.00</span>
+ </li>
+ <li>
+ <label>Fee Amount</label>
+ <span id=ctl00_mainContent_txtInterchangeFeeAmount class=field-text>AED 49.72842</span>
+ </li>
+ <li>
+ <label>Daily Assessment Fee Amount</label>
+ <span id=ctl00_mainContent_txtDailyAssessmentFeeAmount class=field-text>AED 0</span>
+ </li>
+ <li>
+ <label>Monthly Assessment Fee Amount</label>
+ <span id=ctl00_mainContent_txtMonthlyAssessmentFeeAmount class=field-text>AED 0.0330507</span>
+ </li>
+ <li>
+ <label>Quarterly Assessment Fee Amount</label>
+ <span id=ctl00_mainContent_txtQuarterlyAssessmentFeeAmount class=field-text>AED 1.68515625</span>
+ </li>
+ </ul>
+ </fieldset>
+ <fieldset class=&amp;quot;fixed-spacing full&amp;quot;>
+ <legend><span>Fraudguard</span></legend>
+ <ul>
+ <li>
+ <label>Call Mode</label>
+ <span id=ctl00_mainContent_txtFGCallMode class=&amp;quot;field-text empty&amp;quot;>no value</span>
+ </li>
+ <li>
+ <label>Call Result</label>
+ <span id=ctl00_mainContent_txtFGCallResult class=&amp;quot;field-text empty&amp;quot;>no value</span>
+ </li>
+ <li>
+ <label>Reason Code</label>
+ <span id=ctl00_mainContent_txtFGReasonCode class=&amp;quot;field-text empty&amp;quot;>no value</span>
+ </li>
+ </ul>
+ </fieldset>
+ </div>
+ <div class=col6>
+ <fieldset class=&amp;quot;fixed-spacing full&amp;quot;>
+ <legend><span>POS</span></legend>
+ <ul>
+ <li>
+ <label>ID</label>
+ <span id=ctl00_mainContent_txtPosID class=field-text>10120177</span>
+ </li>
+ <li>
+ <label>Entry</label>
+ <span id=ctl00_mainContent_txtPosEntry class=field-text>051 </span>
+ </li>
+ <li>
+ <label>Condition</label>
+ <span id=ctl00_mainContent_txtPosCond class=field-text>00</span>
+ </li>
+ <li>
+ <label>Geographical Data</label>
+ <span id=ctl00_mainContent_txtPosGeoData class=field-text>1 </span>
+ </li>
+ <li>
+ <label>EDC Flag</label>
+ <span id=ctl00_mainContent_txtEdcFlag class=field-text>Y - To be captured transaction</span>
+ </li>
+ <li>
+ <label>Terminal Batch Number</label>
+ <span id=ctl00_mainContent_txtTermBatchNumber class=field-text>0000000019</span>
+ </li>
+ </ul>
+ <fieldset class=&amp;quot;fixed-spacing full&amp;quot;>
+ <legend><span>Transactions</span></legend>
+ <ul>
+ <li>
+ <label>Amount To Pay</label>
+ <span id=ctl00_mainContent_txtTrxnPayAmt class=field-text>2,330.72</span>
+ </li>
+ <li>
+ <label>Due to Pay on</label>
+ <span id=ctl00_mainContent_txtTrxnDuePay class=field-text>Posting date </span>
+ </li>
+ <li>
+ <label>Non CashBack Commission</label>
+ <span id=ctl00_mainContent_txtNonCashBackCommission class=field-text>AED 35.52 CR</span>
+ </li>
+ <li>
+ <label>CashBack Commission</label>
+ <span id=ctl00_mainContent_txtCashBackCommission class=field-text>AED 0.00</span>
+ </li>
+ <li>
+ <label>Commission</label>
+ <span class=field-group>
+ <span id=ctl00_mainContent_txtTrxnComm class=field-text>AED 37.30 CR</span>
+ <span class=field-addon>
+ <a id=ctl00_mainContent_lbCommissionDetails href=javascript:void(0)>Details</a>
+ </span>
+ </span>
+ </li>
+ </ul>
+ </fieldset>
+ <fieldset class=&amp;quot;fixed-spacing full&amp;quot;>
+ <legend><span>Payment&amp;amp;nbsp;System</span></legend>
+ <ul>
+ <li>
+ <label>Name</label>
+ <span id=ctl00_mainContent_txtPayName class=field-text>VISA </span>
+ </li>
+ <li>
+ <label>Channel</label>
+ <span id=ctl00_mainContent_txtPayChannel class=field-text>VISA ONUS </span>
+ </li>
+ <li>
+ <label>Sent</label>
+ <span id=ctl00_mainContent_txtPaySent class=field-text>27/10/2026 13:22:53</span>
+ </li>
+ </ul>
+ </fieldset>
+ <fieldset class=&amp;quot;fixed-spacing full&amp;quot;>
+ <legend><span>Reference</span></legend>
+ <ul>
+ <li>
+ <label>ARN</label>
+ <span id=ctl00_mainContent_txtMerArn class=field-text>74548996299610270163610</span>
+ </li>
+ <li>
+ <label>Ret Ref Number</label>
+ <span id=ctl00_mainContent_txtMerRefNum class=field-text>261027016361</span>
+ </li>
+ <li>
+ <label>Trace</label>
+ <span id=ctl00_mainContent_txtMerTrace class=field-text>663117</span>
+ </li>
+ <li>
+ <label>External Transaction Id</label>
+ <span id=ctl00_mainContent_txtExternalTrxnId class=&amp;quot;field-text empty&amp;quot;>no value</span>
+ </li>
+ </ul>
+ </fieldset>
+ </fieldset>
+ <fieldset class=&amp;quot;fixed-spacing full&amp;quot;>
+ <legend><span>Card/Token</span></legend>
+ <ul>
+ <li>
+ <label>Number</label>
+ <span id=ctl00_mainContent_txtCardNumber class=field-text>4198682424200664 </span>
+ </li>
+ <li>
+ <label>Exp Date</label>
+ <span id=ctl00_mainContent_txtCardExpDate class=field-text>31/12/2030</span>
+ </li>
+ <li>
+ <label>Sequence</label>
+ <span id=ctl00_mainContent_txtCardSeq class=field-text>000</span>
+ </li>
+ <li>
+ <label>Auth ID</label>
+ <span id=ctl00_mainContent_txtCardAuthID class=field-text>552106</span>
+ </li>
+ <li>
+ <label>Reason Code</label>
+ <span id=ctl00_mainContent_txtCardReason class=&amp;quot;field-text empty&amp;quot;>no value</span>
+ </li>
+ <li>
+ <label>Issuer Country</label>
+ <span id=ctl00_mainContent_txtIssuerCountry class=field-text>784 - UNITED ARAB EMIRATES</span>
+ </li>
+ <li>
+ <label>Token Number</label>
+ <span id=ctl00_mainContent_txtTokenNumber class=&amp;quot;field-text empty&amp;quot;>no value</span>
+ </li>
+ <li>
+ <label>Token Assurance Level</label>
+ <span id=ctl00_mainContent_txtTokenAssuranceLevel class=&amp;quot;field-text empty&amp;quot;>no value</span>
+ </li>
+ <li>
+ <label>Token Requestor ID</label>
+ <span id=ctl00_mainContent_txtTokenRequestorID class=&amp;quot;field-text empty&amp;quot;>no value</span>
+ </li>
+ </ul>
+ </fieldset>
+ <fieldset class=&amp;quot;fixed-spacing full&amp;quot;>
+ <legend>
+ <span id=ctl00_mainContent_lblMerchant>Merchant</span></legend>
+ <ul>
+ <li>
+ <label>Merchant ID</label>
+ <span id=ctl00_mainContent_txtMerID class=field-text>001000357218 </span>
+ </li>
+ <li>
+ <label>Merchant Name</label>
+ <span id=ctl00_mainContent_txtMerName class=field-text>LEGAL8360 AE </span>
+ </li>
+ <li>
+ <label>Text Message</label>
+ <span id=ctl00_mainContent_txtTextMessage class=&amp;quot;field-text empty&amp;quot;>no value</span>
+ </li>
+ <li id=ctl00_mainContent_liPaymentFacilitator>
+ <label>[Payment Facilitator]</label>
+ <span id=ctl00_mainContent_txtPaymentFacilitator class=&amp;quot;field-text empty&amp;quot;>no value</span>
+ </li>
+ 
+ </ul>
+ </fieldset>
+ <fieldset class=&amp;quot;fixed-spacing full&amp;quot;>
+ <legend><span>Transaction Types</span></legend>
+ <ul>
+ <li>
+ <label>Commission</label>
+ <span id=ctl00_mainContent_txtCommType class=field-text title=&amp;quot;SOVPEC-SD ONUS VISA Prim POE Cr&amp;quot;>SOVPEC-SD ONUS VISA ...</span>
+ </li>
+ <li>
+ <label>Fees</label>
+ <span id=ctl00_mainContent_txtFeeType class=field-text title=&amp;quot;Original And Reversals&amp;quot;>Original And Reversa...</span>
+ </li>
+ <li>
+ <label>Reports</label>
+ <span id=ctl00_mainContent_txtReportType class=field-text>Sales Draft</span>
+ </li>
+ <li>
+ <label>General Ledger</label>
+ <span id=ctl00_mainContent_txtLedgerType class=field-text title=&amp;quot;POS Pres1 ONUS VISA CRD NET&amp;quot;>POS Pres1 ONUS VISA ...</span>
+ </li>
+ <li>
+ <label>Routing</label>
+ <span id=ctl00_mainContent_txtRouteType class=&amp;quot;field-text empty&amp;quot;>no value</span>
+ </li>
+ </ul>
+ </fieldset>
+ <fieldset class=&amp;quot;fixed-spacing full&amp;quot;>
+ <legend><span>VAT</span></legend>
+ <ul>
+ <li>
+ <label>VAT Amount</label>
+ <span id=ctl00_mainContent_txtVATAmount class=field-text>0.00</span>
+ </li>
+ <li>
+ <label>VAT Settlement Amount</label>
+ <span id=ctl00_mainContent_txtVatSettlementAmount class=field-text>0.00</span>
+ </li>
+ <li>
+ <label>VAT Billing Amount</label>
+ <span id=ctl00_mainContent_txtVatBillingAmount class=field-text>0.00</span>
+ </li>
+ <li>
+ <label>VAT Commission Amount</label>
+ <span id=ctl00_mainContent_txtVatCommissionAmount class=field-text>1.78</span>
+ </li>
+ <li>
+ <label>Effective Date</label>
+ <span id=ctl00_mainContent_txtEffectiveDate class=field-text>01/01/2018</span>
+ </li>
+ <li>
+ <label>Date Indicator</label>
+ <span id=ctl00_mainContent_txtEffectiveDateInd class=field-text>P</span>
+ </li>
+ </ul>
+ </fieldset>
+ <fieldset id=ctl00_mainContent_ctlInstalment_fldContainer class=full>
+ <legend><span>Installment Details</span></legend>
+ <ul>
+ <li>
+ <label for=ctl00_mainContent_ctlInstalment_txtInstType id=ctl00_mainContent_ctlInstalment_lblType>Type</label>
+ <span id=ctl00_mainContent_ctlInstalment_txtInstType class=&amp;quot;field-text empty&amp;quot;>no value</span>
+ </li>
+ <li>
+ <label for=ctl00_mainContent_ctlInstalment_txtInstSequence id=ctl00_mainContent_ctlInstalment_lblSequence>Sequence</label>
+ <span id=ctl00_mainContent_ctlInstalment_txtInstSequence class=&amp;quot;field-text empty&amp;quot;>no value</span>
+ </li>
+ <li>
+ <label for=ctl00_mainContent_ctlInstalment_txtInstCount id=ctl00_mainContent_ctlInstalment_lblCount>Count</label>
+ <span id=ctl00_mainContent_ctlInstalment_txtInstCount class=field-text>0</span>
+ </li>
+ <li>
+ <label for=ctl00_mainContent_ctlInstalment_txtInstalmentPlanType id=ctl00_mainContent_ctlInstalment_lblInstalmentPlanType>Installment Plan Type</label>
+ <span id=ctl00_mainContent_ctlInstalment_txtInstalmentPlanType class=&amp;quot;field-text empty&amp;quot;>no value</span>
+ </li>
+ </ul>
+</fieldset>
+ </div>
+ </div>
+ 
+ 
+ </div>
+ </div>
+ 
+<script></script><div tabindex=-1 role=dialog class=&amp;quot;ui-dialog ui-corner-all ui-widget ui-widget-content ui-front primewebui-dialogwindow ui-dialog-buttons ui-draggable&amp;quot; aria-describedby=ctl00_mainContent_dlgCommissionBreakdown aria-labelledby=ui-id-1 style=display:none></div>
+</form><div role=log aria-live=assertive aria-relevant=additions class=ui-helper-hidden-accessible></div><div role=log aria-live=assertive aria-relevant=additions class=ui-helper-hidden-accessible></div><div role=log aria-live=assertive aria-relevant=additions class=ui-helper-hidden-accessible></div><div role=log aria-live=assertive aria-relevant=additions class=ui-helper-hidden-accessible></div><div role=log aria-live=assertive aria-relevant=additions class=ui-helper-hidden-accessible></div>
+&quot; scrolling=auto frameborder=0 sandbox=&quot;allow-popups allow-top-navigation-by-user-activation allow-scripts allow-modals allow-popups allow-downloads allow-pointer-lock allow-presentation&quot;>
+ <noframes class=sf-hidden>
+ <body>
+ <p>
+ In order to use this page, your browser must support frames.
+ </p>
+ <p>
+ Download <a href=&quot;http://www.microsoft.com/ie&quot;>Internet Explorer</a>
+ </p>
+ </body>
+ </noframes>
+</frameset>
+"></iframe>
+ </div>
+ 
+ 
+ 
+ <div id=pnlMenu class="nodisplay sf-hidden">
+ 
+</div>
+ 
+ <div id=divShade class="nodisplay sf-hidden">&nbsp;</div>
+ 
+ <div id=btnAlertsPanel><div class="alerts sf-hidden"></div></div>
+ 
+ 
+ 
+ <script></script>
+ <script></script>
+ 
+<script></script>
+</form><div tabindex=-1 role=dialog class="ui-dialog ui-corner-all ui-widget ui-widget-content ui-front ui-draggable" aria-describedby=dialog-confirm aria-labelledby=ui-id-1 style=display:none></div>
