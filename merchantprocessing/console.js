@@ -1,73 +1,124 @@
-(async function () {
-    const tableId = "transactionTable";
-    const testdata = "purchase||cash||velocity";
 
-    const values = testdata.split("||")
-        .map(v => v.trim())
-        .filter(Boolean);
+(async function (page, reqElement, xpathval, testdata, timeoutsec, expect) {
+    try {
+        const values = String(testdata ?? "")
+            .split("||")
+            .map(v => v.trim())
+            .filter(Boolean);
 
-    function findTable(doc, path = "Main Page") {
-        const table = doc.getElementById(tableId);
+        const timeout = (Number(timeoutsec) || 30) * 1000;
 
-        if (table) {
-            return { table, path };
+        const xpath = String(xpathval || "").trim();
+
+        if (!xpath) {
+            throw new Error("Table XPath is required");
         }
 
-        const frames = doc.querySelectorAll("iframe, frame");
+        const selector = xpath.startsWith("xpath=")
+            ? xpath
+            : `xpath=${xpath}`;
 
-        for (let i = 0; i < frames.length; i++) {
-            try {
-                const frameDoc = frames[i].contentDocument;
+        console.log("\n========== TABLE VALIDATION ==========");
+        console.log(`Table XPath : ${xpath}`);
+        console.log(`Validation  : ${values.length ? "TABLE VALUES" : "TABLE PRESENCE"}`);
 
-                if (!frameDoc) continue;
+        // Detect table in main page or nested frames
+        async function findTable() {
+            const deadline = Date.now() + timeout;
 
-                const result = findTable(
-                    frameDoc,
-                    `${path} > Frame ${i}`
-                );
+            do {
+                const frames = page.frames();
 
-                if (result) return result;
+                for (let i = 0; i < frames.length; i++) {
+                    const frame = frames[i];
 
-            } catch (e) {
-                console.warn(`Cannot access frame ${i}: ${e.message}`);
+                    try {
+                        const table = frame.locator(selector).first();
+
+                        if (await table.isVisible()) {
+                            console.log(
+                                `Table Found | Frame: ${i} | URL: ${frame.url()}`
+                            );
+
+                            return table;
+                        }
+                    } catch (err) {
+                        // Ignore detached or navigating frames
+                    }
+                }
+
+                if (Date.now() < deadline) {
+                    await page.waitForTimeout(300);
+                }
+
+            } while (Date.now() < deadline);
+
+            throw new Error(
+                `Table not found in main page or any iframe: ${xpath}`
+            );
+        }
+
+        const table = await findTable();
+
+        // CASE 1: No testdata - validate table presence only
+        if (values.length === 0) {
+            console.log("PASS | Table is present and visible");
+            console.log("Overall Result: PASS");
+            console.log("======================================");
+            return true;
+        }
+
+        // CASE 2: Testdata provided - validate table values
+        const cells = table.locator("th, td");
+        const cellTexts = await cells.allTextContents();
+
+        const actualValues = cellTexts.map(text =>
+            text.replace(/\s+/g, " ").trim().toLowerCase()
+        );
+
+        let passed = 0;
+        let failed = 0;
+        const missing = [];
+
+        console.log(`Test Data : ${values.join(" || ")}`);
+        console.log("---------- VALIDATION RESULTS ----------");
+
+        for (const value of values) {
+            const expectedValue = value
+                .replace(/\s+/g, " ")
+                .toLowerCase();
+
+            const found = actualValues.some(actual =>
+                actual.includes(expectedValue)
+            );
+
+            if (found) {
+                passed++;
+                console.log(`PASS | ${value} | Found`);
+            } else {
+                failed++;
+                missing.push(value);
+                console.log(`FAIL | ${value} | Not Found`);
             }
         }
 
-        return null;
+        console.log("----------------------------------------");
+        console.log(`Total   : ${values.length}`);
+        console.log(`Passed  : ${passed}`);
+        console.log(`Failed  : ${failed}`);
+        console.log(`Overall : ${failed === 0 ? "PASS" : "FAIL"}`);
+        console.log("========================================");
+
+        if (failed > 0) {
+            throw new Error(
+                `Missing table values: ${missing.join(" || ")}`
+            );
+        }
+
+        return true;
+
+    } catch (e) {
+        console.error(`TABLE VALIDATION FAILED: ${e.message}`);
+        throw e;
     }
-
-    const result = findTable(document);
-
-    if (!result) {
-        console.error(`FAIL | Table not found: ${tableId}`);
-        return false;
-    }
-
-    console.log(`Table Found In: ${result.path}`);
-
-    const actualValues = Array.from(
-        result.table.querySelectorAll("th, td")
-    ).map(cell =>
-        cell.innerText.replace(/\s+/g, " ").trim().toLowerCase()
-    );
-
-    const results = values.map(value => {
-        const found = actualValues.some(actual =>
-            actual.includes(value.toLowerCase())
-        );
-
-        return {
-            Value: value,
-            Status: found ? "PASS" : "FAIL",
-            Result: found ? "Found" : "Not Found"
-        };
-    });
-
-    console.table(results);
-
-    const allPassed = results.every(r => r.Status === "PASS");
-
-    console.log(`Overall Result: ${allPassed ? "PASS" : "FAIL"}`);
-
-    return allPassed;
-})();
+})
