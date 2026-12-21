@@ -41,6 +41,10 @@
 
 testdata = UAE VISA DEBIT PURCHASE / Purchases :: UAE VISA DEBIT PURCHASE / Purchases
 
+
+compare||{{mdm value}}::{{mdm value}}
+
+
 global.retvalue = true
 
 */
