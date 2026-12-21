@@ -9,6 +9,24 @@ nova.wv_trimValue___$Trim_string_from_start_index_to_end_index$ = (value, startI
 };
 
 
+//addyears
+
+nova.wv_ConvertDate___$split_date_from_text$ = (inputText, yearsToAdd = 0) => {
+    return (function (text, addYears) {
+        const match = text.match(/Business Date \((\d{2})\/(\d{2})\/(\d{4})\)/);
+
+        if (match) {
+            const [, month, day, year] = match;
+            const newYear = parseInt(year, 10) + Number(addYears);
+
+            // Format as yyyymmdd
+            return `${newYear}${month}${day}`;
+        }
+
+        return null; // Fallback if no match is found
+    })(inputText, yearsToAdd);
+};
+
 // Expiry Date (MM/YYYY -> Last Day of Month)
 nova.wv_generateExpiryDate___$Generate_last_day_of_selected_month$ = (monthYear) => {
 
